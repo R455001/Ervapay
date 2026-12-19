@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BizzMoney — Verification In Review (B6)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-[#060B26] text-white min-h-screen relative overflow-x-hidden antialiased flex flex-col justify-between">
+  <!-- Glowing Abstract Background Elements -->
+  <div class="fixed inset-0 pointer-events-none z-0">
+    <div class="absolute top-[10%] left-[50%] -translate-x-1/2 w-[700px] h-[500px] rounded-full bg-[#0075FF]/15 blur-[160px]"></div>
+    <div class="absolute bottom-[-10%] left-[20%] w-[500px] h-[500px] rounded-full bg-[#2CD9FF]/10 blur-[140px]"></div>
+  </div>
+
+  <!-- Slim Top Bar -->
+  <header class="relative z-10 w-full border-b border-white/10 bg-[#0B1437]/60 backdrop-blur-md px-8 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#0075FF] to-[#2CD9FF] flex items-center justify-center font-bold text-white shadow-lg shadow-[#0075FF]/30 text-sm">
+        BM
+      </div>
+      <span class="text-lg font-bold tracking-tight text-white">BizzMoney</span>
+      <span class="ml-3 text-xs uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[#A0AEC0]">Application Underwriting</span>
+    </div>
+    <div>
+      <button class="px-4 py-2 text-sm font-medium text-[#A0AEC0] hover:text-white rounded-xl border border-white/10 hover:border-white/20 hover:bg-white/5 transition-all">
+        Save &amp; exit
+      </button>
+    </div>
+  </header>
+
+  <!-- Centered Glass Card Main -->
+  <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-12">
+    <div class="max-w-xl w-full bg-[#0B1437]/64 border border-white/10 rounded-[20px] p-8 sm:p-10 backdrop-blur-md shadow-2xl relative text-center">
+      
+      <!-- Top Decorative Glow / Status Icon -->
+      <div class="relative mx-auto w-20 h-20 mb-6 flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-[#0075FF] to-[#2CD9FF] opacity-25 blur-xl"></div>
+        <div class="relative w-16 h-16 rounded-2xl bg-[#0B1437] border border-[#0075FF]/40 flex items-center justify-center shadow-lg shadow-[#0075FF]/30">
+          <svg class="w-8 h-8 text-[#2CD9FF] animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Heading & Explanatory Copy -->
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Your business is under review</h1>
+      <p class="text-sm text-[#A0AEC0] mt-3 leading-relaxed max-w-md mx-auto">
+        This usually takes 1–2 business days. We'll email you when it's done.
+      </p>
+
+      <!-- Vertical Timeline Card -->
+      <div class="mt-8 text-left bg-[#060B26]/60 border border-white/10 rounded-2xl p-6">
+        <p class="text-xs font-semibold uppercase tracking-wider text-[#A0AEC0] mb-5">Verification Progress</p>
+        
+        <div class="relative pl-7 space-y-6 before:absolute before:left-3 before:top-2 before:bottom-2 before:w-[2px] before:bg-white/10">
+          
+          <!-- Item 1: Submitted (Done, with date) -->
+          <div class="relative">
+            <div class="absolute -left-7 top-0.5 w-6 h-6 rounded-full bg-[#01B574] text-white flex items-center justify-center shadow-sm shadow-[#01B574]/40">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-white">Application submitted</span>
+                <span class="text-xs text-[#01B574] font-medium uppercase tracking-wider">Completed</span>
+              </div>
+              <p class="text-xs text-[#A0AEC0] mt-0.5 tabular-nums">Today, Oct 28 at 2:45 PM ET</p>
+            </div>
+          </div>
+
+          <!-- Item 2: Identity check (In progress) -->
+          <div class="relative">
+            <div class="absolute -left-7 top-0.5 w-6 h-6 rounded-full bg-[#0075FF] text-white flex items-center justify-center ring-4 ring-[#0075FF]/20 shadow-md shadow-[#0075FF]/50">
+              <div class="w-2 h-2 rounded-full bg-[#2CD9FF] animate-ping"></div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-white">Identity &amp; KYB check</span>
+                <span class="text-xs text-[#2CD9FF] font-medium uppercase tracking-wider">In progress</span>
+              </div>
+              <p class="text-xs text-[#A0AEC0] mt-0.5">Automated screening of officers, entity standing &amp; registries.</p>
+            </div>
+          </div>
+
+          <!-- Item 3: Account setup (Upcoming) -->
+          <div class="relative">
+            <div class="absolute -left-7 top-0.5 w-6 h-6 rounded-full bg-[#0B1437] border border-white/20 text-[#A0AEC0] flex items-center justify-center text-[10px] font-bold">
+              3
+            </div>
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium text-[#A0AEC0]">Corporate wallet setup</span>
+                <span class="text-xs text-[#A0AEC0]/70 uppercase tracking-wider">Upcoming</span>
+              </div>
+              <p class="text-xs text-[#A0AEC0]/70 mt-0.5">Assigning dedicated commercial routing, float limits &amp; cards.</p>
+            </div>
+          </div>
+
+          <!-- Item 4: Ready to use (Upcoming) -->
+          <div class="relative">
+            <div class="absolute -left-7 top-0.5 w-6 h-6 rounded-full bg-[#0B1437] border border-white/20 text-[#A0AEC0] flex items-center justify-center text-[10px] font-bold">
+              4
+            </div>
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium text-[#A0AEC0]">Ready to use</span>
+                <span class="text-xs text-[#A0AEC0]/70 uppercase tracking-wider">Upcoming</span>
+              </div>
+              <p class="text-xs text-[#A0AEC0]/70 mt-0.5">Instant virtual card issuing and treasury disbursement access.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Action Buttons & Link -->
+      <div class="mt-8 space-y-3">
+        <button type="button" class="w-full py-3 px-6 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-semibold text-white transition-all">
+          Contact support
+        </button>
+        <div>
+          <a href="#" onclick="event.preventDefault();" class="inline-block text-xs text-[#2CD9FF] hover:text-[#0075FF] transition-colors underline-offset-4 hover:underline">
+            Edit submitted details
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-center gap-2 text-xs text-[#A0AEC0]">
+        <svg class="w-4 h-4 text-[#A0AEC0]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        <span>Notifications will be sent to <span class="text-white font-medium">alex.vance@apexmedia.co</span></span>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Clean Bottom Margin Buffer -->
+  <footer class="relative z-10 py-4 text-center text-xs text-[#A0AEC0]/60">
+    Apex Growth Media LLC · Application Ref: BZ-KYB-98412
+  </footer>
+</body>
+</html>

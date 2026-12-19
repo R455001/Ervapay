@@ -1,0 +1,274 @@
+/* Settings — docs/design/stitch/d2-branding-settings (fixes in its README). */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* ---------- Tabs (links) ---------- */
+.tabs {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+  align-self: flex-start;
+  max-width: 100%;
+  background: color-mix(in oklab, var(--surface) var(--glass-opacity), transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+.tab {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--fs-14);
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  transition:
+    color var(--transition),
+    background-color var(--transition);
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab[aria-current="page"] {
+  color: #fff;
+  background: var(--brand-fill);
+  box-shadow: 0 2px 10px color-mix(in oklab, var(--brand) 40%, transparent);
+}
+
+/* ---------- Shared ---------- */
+.grid {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (width >= 1100px) {
+  .grid {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.row2 {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (width >= 640px) {
+  .row2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.formFoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+
+.formFootEnd {
+  display: flex;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+.muted {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.sectionLabel {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* key/value facts (business details) */
+.facts {
+  display: flex;
+  flex-direction: column;
+}
+
+.facts > div {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: space-between;
+  padding: var(--space-3) 0;
+  font-size: var(--fs-14);
+  border-top: 1px solid var(--border);
+}
+
+.facts > div:first-child {
+  border-top: 0;
+}
+
+.facts dt {
+  color: var(--text-muted);
+}
+
+.facts dd {
+  min-width: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* switch rows (notifications) */
+.toggles {
+  display: flex;
+  flex-direction: column;
+}
+
+.toggle {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--border);
+}
+
+.toggle:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.toggleText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.toggleTitle {
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+/* ---------- Security ---------- */
+.statusRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.statusIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--success);
+  background: color-mix(in oklab, var(--success) 14%, transparent);
+  border-radius: var(--radius-md);
+}
+
+.statusText {
+  display: flex;
+  flex: 1;
+  gap: var(--space-3);
+  align-items: center;
+  min-width: 220px;
+}
+
+.statusText > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.actionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.sessions {
+  display: flex;
+  flex-direction: column;
+}
+
+.session {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--border);
+}
+
+.session:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.sessionIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--text-muted);
+  background: color-mix(in oklab, var(--text) 6%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+.sessionText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.sessionText strong {
+  font-size: var(--fs-14);
+}
+
+/* New recovery codes (Security → two-factor) */
+.codes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: rgb(0 0 0 / 20%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.codes li {
+  padding: var(--space-2);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.04em;
+  background: color-mix(in oklab, var(--text) 4%, transparent);
+  border-radius: var(--radius-sm);
+}

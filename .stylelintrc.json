@@ -1,0 +1,46 @@
+{
+  "extends": [
+    "stylelint-config-standard"
+  ],
+  "rules": {
+    "selector-class-pattern": [
+      "^(bm_[a-z0-9_]+|fs_[0-9]+|fw_[0-9]+|[a-z][a-zA-Z0-9]*|recharts-[a-z-]+)$",
+      {
+        "message": "Use bm_snake_case for global classes, fs_*/fw_* for font helpers, camelCase in CSS Modules"
+      }
+    ],
+    "keyframes-name-pattern": "^[a-z][a-zA-Z0-9]*$",
+    "color-named": "never",
+    "declaration-no-important": [
+      true,
+      {
+        "severity": "warning"
+      }
+    ],
+    "selector-pseudo-class-no-unknown": [
+      true,
+      {
+        "ignorePseudoClasses": [
+          "global"
+        ]
+      }
+    ],
+    "at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": [
+          "theme",
+          "source",
+          "utility",
+          "variant",
+          "custom-variant",
+          "apply",
+          "reference",
+          "config",
+          "plugin"
+        ]
+      }
+    ],
+    "import-notation": "string"
+  }
+}

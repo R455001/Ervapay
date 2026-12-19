@@ -1,0 +1,226 @@
+/* Client app home — docs/design/stitch/e5-client-app-home (fixes in its README). */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  container: client-home / inline-size;
+}
+
+.title {
+  font-size: var(--fs-32);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+@media (width < 640px) {
+  .title {
+    font-size: var(--fs-24);
+  }
+}
+
+.text,
+.meta {
+  font-size: var(--fs-14);
+  color: var(--text-muted);
+}
+
+.meta {
+  font-size: var(--fs-12);
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+@container client-home (width >= 520px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container client-home (width >= 1000px) {
+  .kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+
+.platform {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+  padding: var(--space-4);
+  background: color-mix(in oklab, var(--text) 3%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.platform[data-on] {
+  border-color: color-mix(in oklab, var(--success) 40%, transparent);
+}
+
+.platformTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.platformMark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+  font-weight: 800;
+  background: color-mix(in oklab, var(--text) 8%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+.check {
+  color: var(--success);
+}
+
+.platformMeta {
+  font-size: var(--fs-12);
+  color: var(--success);
+}
+
+.split {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@container client-home (width >= 960px) {
+  .split {
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  }
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-ink);
+}
+
+.link:hover {
+  color: var(--text);
+}
+
+.table {
+  width: 100%;
+  font-size: var(--fs-14);
+  border-collapse: collapse;
+}
+
+.table th {
+  padding: var(--space-3) 0;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--border);
+}
+
+.table td {
+  padding: var(--space-3) 0;
+  vertical-align: middle;
+  border-bottom: 1px solid color-mix(in oklab, var(--text) 4%, transparent);
+}
+
+.table th + th,
+.table td + td {
+  padding-left: var(--space-4);
+}
+
+.table .right {
+  text-align: right;
+}
+
+@container client-home (width < 520px) {
+  .hideNarrow {
+    display: none;
+  }
+}
+
+.campaign {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.cardItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--space-4);
+  font-size: 13px;
+  background: color-mix(in oklab, var(--text) 3%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-14);
+}
+
+.track {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  background: var(--chart-track);
+  border-radius: var(--radius-full);
+}
+
+.track > span {
+  display: block;
+  height: 100%;
+  background: var(--brand-fill);
+  border-radius: inherit;
+}
+
+.score {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.scoreValue {
+  font-size: var(--fs-24);
+  font-weight: 800;
+}
+
+.scoreText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--fs-14);
+}

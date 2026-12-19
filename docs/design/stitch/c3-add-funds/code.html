@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BizzMoney — Add Funds Modal</title>
+<!-- Tailwind CSS v3 with Forms & Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#060B26',
+              blue: '#0075FF',
+              glass: 'rgba(11, 20, 55, 0.85)',
+              card: 'rgba(11, 20, 55, 0.65)',
+              darkCard: '#070C27',
+              gray: '#A0AEC0',
+              success: '#01B574',
+              danger: '#E31A1A',
+              warning: '#FFB547',
+              cyan: '#2CD9FF'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<!-- Google Font: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style data-purpose="custom-scroll-and-glass">
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #060B26;
+      color: #FFFFFF;
+      overflow-x: hidden;
+    }
+    /* Smooth glass container styling */
+    .glass-panel {
+      background: rgba(11, 20, 55, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .modal-glass {
+      background: rgba(11, 20, 55, 0.90);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+  </style>
+</head>
+<body class="bg-[#060B26] text-white antialiased min-h-screen relative flex selection:bg-[#0075FF]/30 selection:text-white">
+<!-- BEGIN: DesktopSidebar -->
+<!-- Left static desktop sidebar matching Screenshot 2 -->
+<aside class="w-[260px] h-screen sticky top-0 bg-[#060B26] border-r border-white/5 flex flex-col justify-between p-5 select-none shrink-0" data-purpose="sidebar-navigation">
+<div>
+<!-- Brand Logo Tile -->
+<div class="flex items-center gap-3 px-2 py-3 mb-6" data-purpose="brand-header">
+<div class="w-10 h-10 rounded-xl bg-[#0075FF] flex items-center justify-center font-extrabold text-white text-base shadow-[0_4px_12px_rgba(0,117,255,0.4)]">
+          BM
+        </div>
+<span class="text-lg font-bold tracking-tight text-white">BizzMoney</span>
+</div>
+<!-- Navigation Links -->
+<nav class="space-y-1.5 text-sm font-medium" data-purpose="navigation-menu">
+<!-- Home -->
+<a class="flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-brand-gray hover:text-white hover:bg-white/5 transition-colors" href="#">
+<svg class="w-4 h-4 text-brand-gray" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Home</span>
+</a>
+<!-- Wallet (Expanded & Active) -->
+<div class="pt-1">
+<button class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-white font-semibold transition-colors">
+<div class="flex items-center gap-3.5">
+<svg class="w-4 h-4 text-[#0075FF]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Wallet</span>
+</div>
+<svg class="w-3.5 h-3.5 text-brand-gray transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</button>
+<!-- Submenu -->
+<div class="mt-1 ml-4 pl-4 border-l border-white/10 space-y-1">
+<!-- Balance (Active highlighted blue pill) -->
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#0075FF] text-white text-xs font-semibold shadow-[0_4px_14px_rgba(0,117,255,0.4)]" href="#">
+<span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+<span>Balance</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-brand-gray hover:text-white text-xs transition-colors" href="#">
+<span class="w-1.5 h-1.5 rounded-full bg-transparent"></span>
+<span>Funding</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-brand-gray hover:text-white text-xs transition-colors" href="#">
+<span class="w-1.5 h-1.5 rounded-full bg-transparent"></span>
+<span>Banks</span>
+</a>
+</div>
+</div>
+<!-- Cards -->
+<a class="flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-brand-gray hover:text-white hover:bg-white/5 transition-colors" href="#">
+<svg class="w-4 h-4 text-brand-gray" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Cards</span>
+</a>
+<!-- Transactions -->
+<a class="flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-brand-gray hover:text-white hover:bg-white/5 transition-colors" href="#">
+<svg class="w-4 h-4 text-brand-gray" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Transactions</span>
+</a>
+<!-- Media Hub -->
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-brand-gray hover:text-white hover:bg-white/5 transition-colors" href="#">
+<div class="flex items-center gap-3.5">
+<svg class="w-4 h-4 text-brand-gray" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Media Hub</span>
+</div>
+<svg class="w-3.5 h-3.5 text-brand-gray" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+<!-- Marketplaces -->
+<a class="flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-brand-gray hover:text-white hover:bg-white/5 transition-colors" href="#">
+<svg class="w-4 h-4 text-brand-gray" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Marketplaces</span>
+</a>
+<!-- Rewards -->
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-brand-gray hover:text-white hover:bg-white/5 transition-colors" href="#">
+<div class="flex items-center gap-3.5">
+<svg class="w-4 h-4 text-brand-gray" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Rewards</span>
+</div>
+<svg class="w-3.5 h-3.5 text-brand-gray" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+<!-- Invoices -->
+<a class="flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-brand-gray hover:text-white hover:bg-white/5 transition-colors" href="#">
+<svg class="w-4 h-4 text-brand-gray" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Invoices</span>
+</a>
+<!-- Team & Access -->
+<a class="flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-brand-gray hover:text-white hover:bg-white/5 transition-colors" href="#">
+<svg class="w-4 h-4 text-brand-gray" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Team &amp; Access</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Bottom Docs & Profile -->
+<div class="space-y-4">
+<!-- Help widget -->
+<div class="bg-brand-card/70 border border-white/5 rounded-2xl p-4">
+<div class="w-7 h-7 rounded-full bg-[#0075FF]/20 flex items-center justify-center text-[#0075FF] mb-2">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<p class="text-xs font-semibold text-white">Need help?</p>
+<p class="text-[11px] text-brand-gray mb-3">Check our documentation</p>
+<button class="w-full py-2 bg-white/5 hover:bg-white/10 text-white rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors">
+          View Docs
+        </button>
+</div>
+<!-- User card -->
+<div class="flex items-center justify-between p-2 rounded-xl bg-white/[0.02]">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-[#0075FF] flex items-center justify-center text-white">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-semibold text-white">Alex Vance</span>
+<span class="text-[9px] uppercase px-1.5 py-0.5 rounded bg-[#0075FF]/20 text-[#0075FF] font-bold">Admin</span>
+</div>
+<p class="text-[10px] text-brand-gray">Apex Growth Media</p>
+</div>
+</div>
+<button class="text-brand-gray hover:text-white p-1">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</div>
+</aside>
+<!-- END: DesktopSidebar -->
+<!-- BEGIN: MainContentArea -->
+<!-- Underlying Wallet/Balance Screen background -->
+<main class="flex-1 min-w-0 p-8 overflow-y-auto" data-purpose="underlying-dashboard-page">
+<!-- Top Navigation Header -->
+<header class="flex items-center justify-between mb-8" data-purpose="dashboard-header">
+<div>
+<div class="text-xs text-brand-gray mb-1">BizzMoney / Wallet / Balance</div>
+<h1 class="text-2xl font-bold text-white tracking-tight">Balance</h1>
+</div>
+<div class="flex items-center gap-4">
+<!-- Search bar -->
+<div class="relative w-72">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-brand-gray">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<input class="w-full bg-[#070C27]/80 text-xs border border-white/10 rounded-xl pl-9 pr-8 py-2 text-white placeholder-brand-gray focus:outline-none" placeholder="Search..." readonly="" type="text"/>
+<span class="absolute inset-y-0 right-0 pr-2.5 flex items-center text-[10px] text-brand-gray font-mono">⌘K</span>
+</div>
+<!-- Notification icon -->
+<button class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-brand-gray">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<!-- Settings icon -->
+<button class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-brand-gray">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<!-- Profile avatar button -->
+<div class="w-9 h-9 rounded-full bg-[#0075FF] flex items-center justify-center text-white text-xs font-semibold">
+          AV
+        </div>
+</div>
+</header>
+<!-- Top Balance Highlight Banner -->
+<div class="flex items-center justify-between mb-8" data-purpose="balance-quick-overview">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-[#01B574]"></span>
+<span class="text-xs uppercase tracking-wider font-semibold text-brand-gray">Available Balance</span>
+<span class="text-xs text-brand-gray font-medium">• Live USD</span>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="text-4xl font-extrabold tracking-tight tabular-nums text-white">$53,000.00</span>
+<span class="text-xs font-semibold text-[#01B574] flex items-center gap-0.5">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M5 15l7-7 7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+            +8.4% this week
+          </span>
+</div>
+</div>
+<!-- Main Action Buttons -->
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0075FF] text-white text-sm font-semibold shadow-[0_4px_16px_rgba(0,117,255,0.4)]">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+          Add funds
+        </button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm font-medium">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+          Withdraw
+        </button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-brand-gray text-sm font-medium">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+          Transfer
+        </button>
+</div>
+</div>
+<!-- Three Summary Metric Cards -->
+<div class="grid grid-cols-3 gap-6 mb-8" data-purpose="metric-cards">
+<!-- Inflow -->
+<div class="glass-panel p-5 rounded-2xl flex items-start gap-4">
+<div class="w-10 h-10 rounded-xl bg-[#0075FF]/20 flex items-center justify-center text-[#0075FF] shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="text-[11px] uppercase tracking-wider text-brand-gray font-semibold mb-1">Pending Inflow</div>
+<div class="text-2xl font-bold tabular-nums text-white">$2,400.00</div>
+<div class="text-xs text-brand-gray mt-1">Clearing in 1–2 business days</div>
+</div>
+</div>
+<!-- Card Reserves -->
+<div class="glass-panel p-5 rounded-2xl flex items-start gap-4">
+<div class="w-10 h-10 rounded-xl bg-[#2CD9FF]/20 flex items-center justify-center text-[#2CD9FF] shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="text-[11px] uppercase tracking-wider text-brand-gray font-semibold mb-1">Reserved for Cards</div>
+<div class="text-2xl font-bold tabular-nums text-white">$8,000.00</div>
+<div class="text-xs text-brand-gray mt-1">Allocated to active ad spend</div>
+</div>
+</div>
+<!-- Net Assets -->
+<div class="glass-panel p-5 rounded-2xl flex items-start gap-4">
+<div class="w-10 h-10 rounded-xl bg-[#01B574]/20 flex items-center justify-center text-[#01B574] shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="text-[11px] uppercase tracking-wider text-brand-gray font-semibold mb-1">Total Net Assets</div>
+<div class="text-2xl font-bold tabular-nums text-white">$63,400.00</div>
+<div class="text-xs text-[#01B574] font-medium mt-1">+14.2% overall this quarter</div>
+</div>
+</div>
+</div>
+<!-- Account Details Card Banner -->
+<div class="glass-panel p-6 rounded-2xl mb-8" data-purpose="account-details-banner">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-[#0075FF]/20 flex items-center justify-center text-[#0075FF]">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<h2 class="text-base font-bold text-white">BizzMoney Operational Account Details</h2>
+<p class="text-xs text-brand-gray">Use these verified treasury credentials for domestic wires, ACH credits, and marketplace payouts.</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#01B574]/15 border border-[#01B574]/30 text-xs font-semibold text-[#01B574]">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+          FDIC Insured Up To $250,000
+        </span>
+</div>
+</div>
+</main>
+<!-- END: MainContentArea -->
+<!-- BEGIN: ModalOverlay -->
+<!-- Dimmed and blurred dark translucent backdrop overlay (rgba(6, 11, 38, 0.80) with backdrop-blur-md) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-[#060B26]/80 backdrop-blur-md p-4 overflow-y-auto" data-purpose="modal-backdrop">
+<!-- BEGIN: AddFundsModal -->
+<div class="modal-glass w-full max-w-[540px] rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-6 space-y-5 animate-in fade-in zoom-in-95 duration-150" data-purpose="add-funds-modal-card">
+<!-- Modal Header -->
+<div class="flex items-start justify-between">
+<div>
+<h2 class="text-xl font-bold text-white tracking-tight">Add funds</h2>
+<p class="text-xs text-brand-gray mt-0.5">Choose deposit method and transfer amount to your working balance</p>
+</div>
+<!-- Close Button (Subtle glass circle) -->
+<button class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-white/60 hover:text-white flex items-center justify-center transition-colors">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+<!-- Deposit Method Radio Cards -->
+<div class="space-y-2.5" data-purpose="deposit-method-selection">
+<!-- Option 1 (Active/Selected ACH pull) -->
+<div class="flex items-center justify-between p-3.5 rounded-xl border-2 border-[#0075FF] bg-[#0075FF]/10 cursor-pointer transition-colors" data-purpose="radio-card-active">
+<div class="flex items-center gap-3.5">
+<!-- Bank SVG Icon Tile -->
+<div class="w-10 h-10 rounded-lg bg-[#0075FF]/20 flex items-center justify-center text-[#0075FF] shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="text-sm font-semibold text-white">ACH pull from linked bank</div>
+<div class="text-xs text-[#01B574] font-medium">1–3 business days • Free</div>
+</div>
+</div>
+<!-- Selected Radio Dot -->
+<div class="w-5 h-5 rounded-full border-2 border-[#0075FF] flex items-center justify-center shrink-0">
+<div class="w-2.5 h-2.5 rounded-full bg-[#0075FF]"></div>
+</div>
+</div>
+<!-- Option 2 (Wire Transfer) -->
+<div class="flex items-center justify-between p-3.5 rounded-xl border border-white/10 bg-[#070C27]/50 hover:bg-[#070C27]/80 cursor-pointer transition-colors" data-purpose="radio-card-inactive">
+<div class="flex items-center gap-3.5">
+<!-- Wire/Lightning SVG Icon Tile -->
+<div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-brand-gray shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="text-sm font-semibold text-white">Wire transfer</div>
+<div class="text-xs text-brand-gray">Same day • Free</div>
+</div>
+</div>
+<!-- Inactive Radio Dot -->
+<div class="w-5 h-5 rounded-full border-2 border-white/20 shrink-0"></div>
+</div>
+<!-- Option 3 (Card Top-up) -->
+<div class="flex items-center justify-between p-3.5 rounded-xl border border-white/10 bg-[#070C27]/50 hover:bg-[#070C27]/80 cursor-pointer transition-colors" data-purpose="radio-card-inactive">
+<div class="flex items-center gap-3.5">
+<!-- Credit Card SVG Icon Tile -->
+<div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-brand-gray shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="text-sm font-semibold text-white">Card top-up</div>
+<div class="text-xs text-brand-gray">≈2 business days • 3% fee</div>
+</div>
+</div>
+<!-- Inactive Radio Dot -->
+<div class="w-5 h-5 rounded-full border-2 border-white/20 shrink-0"></div>
+</div>
+</div>
+<!-- Source Account Selector -->
+<div data-purpose="source-account-field">
+<label class="block text-xs uppercase tracking-wider text-brand-gray font-semibold mb-1.5">Source Account</label>
+<div class="bg-[#070C27]/70 border border-white/10 rounded-xl p-3 flex items-center justify-between text-white cursor-pointer hover:border-white/20 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-[#0075FF]/20 flex items-center justify-center text-[#0075FF] shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="text-sm font-semibold text-white">Chase Commercial •••• 6789</div>
+<div class="text-xs text-brand-gray">Available: $142,500.00</div>
+</div>
+</div>
+<svg class="w-4 h-4 text-brand-gray" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- Deposit Amount Input -->
+<div data-purpose="amount-input-group">
+<label class="block text-xs uppercase tracking-wider text-brand-gray font-semibold mb-1.5">Deposit Amount</label>
+<div class="relative bg-[#070C27]/80 border border-white/10 focus-within:border-[#0075FF] rounded-xl px-4 py-3 flex items-center transition-colors">
+<span class="text-brand-gray text-2xl font-bold mr-2 select-none">$</span>
+<input class="w-full bg-transparent border-0 p-0 text-white text-2xl font-bold tabular-nums focus:ring-0 focus:outline-none" type="text" value="5,000.00"/>
+<span class="text-xs text-brand-gray font-semibold uppercase tracking-wider ml-2">USD</span>
+</div>
+<!-- Quick Amount Chips -->
+<div class="flex items-center gap-2 mt-2.5">
+<button class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-white/20 text-xs font-medium text-white transition-colors">
+            $1,000
+          </button>
+<button class="px-3.5 py-1.5 rounded-lg bg-[#0075FF] text-xs font-semibold text-white shadow-[0_2px_10px_rgba(0,117,255,0.4)]">
+            $5,000
+          </button>
+<button class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-white/20 text-xs font-medium text-white transition-colors">
+            $10,000
+          </button>
+<button class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-white/20 text-xs font-medium text-brand-gray hover:text-white transition-colors">
+            + Custom
+          </button>
+</div>
+</div>
+<!-- Summary Box -->
+<div class="rounded-xl bg-[#070C27]/60 border border-white/5 p-3.5 space-y-2 text-xs" data-purpose="transfer-summary">
+<div class="flex justify-between items-center">
+<span class="text-brand-gray">Amount</span>
+<span class="text-white tabular-nums font-medium">$5,000.00</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-brand-gray">Transfer Fee</span>
+<span class="text-[#01B574] tabular-nums font-semibold">$0.00 (Free)</span>
+</div>
+<div class="flex justify-between items-center pt-1 border-t border-white/5">
+<span class="text-brand-gray font-medium">You'll receive</span>
+<span class="text-white font-bold text-sm tabular-nums">$5,000.00</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-brand-gray">Expected arrival</span>
+<span class="text-white font-medium">Tomorrow, by 12:00 PM ET</span>
+</div>
+</div>
+<!-- Modal Footer Action Buttons -->
+<div class="flex items-center justify-end gap-3 pt-2" data-purpose="modal-footer-actions">
+<button class="px-5 py-2.5 rounded-xl text-sm font-medium text-brand-gray hover:text-white hover:bg-white/5 transition-colors">
+          Cancel
+        </button>
+<button class="px-6 py-2.5 rounded-xl bg-[#0075FF] hover:bg-[#0060d0] text-white text-sm font-semibold shadow-[0_4px_14px_rgba(0,117,255,0.45)] transition-colors">
+          Add $5,000
+        </button>
+</div>
+</div>
+<!-- END: AddFundsModal -->
+</div>
+<!-- END: ModalOverlay -->
+</body></html>

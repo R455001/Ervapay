@@ -1,0 +1,280 @@
+/* Rewards — docs/design/stitch/g4-cashback + g5-refer-earn (fixes in its README). */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  container: rewards / inline-size;
+}
+
+.top,
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@container rewards (width >= 900px) {
+  .top,
+  .split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-6);
+}
+
+.label {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.big {
+  font-size: var(--fs-40);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--success);
+  letter-spacing: -0.02em;
+}
+
+.muted {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.split2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: auto;
+}
+
+.split2 > div {
+  padding: var(--space-3) var(--space-4);
+  background: color-mix(in oklab, var(--text) 3%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+.split2 dt {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.split2 dd {
+  font-size: var(--fs-18);
+  font-weight: 700;
+}
+
+.rowBetween {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tierTrack {
+  position: relative;
+  display: block;
+  height: 10px;
+  margin: var(--space-2) 0;
+  background: var(--chart-track);
+  border-radius: var(--radius-full);
+}
+
+.tierTrack > span {
+  display: block;
+  height: 100%;
+  background: var(--brand-fill);
+  border-radius: inherit;
+}
+
+.tierTrack > i {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--text-muted);
+}
+
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.tiers li {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3);
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.tiers li[data-current] {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}
+
+.tiers strong {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.toggleTitle {
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.max {
+  padding: 4px 10px;
+  font-size: var(--fs-12);
+  font-weight: 700;
+  color: var(--brand-ink);
+  border-radius: 6px;
+}
+
+.earned {
+  color: var(--success);
+}
+
+.link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-ink);
+}
+
+/* ---------- Refer ---------- */
+.linkPanel {
+  display: grid;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-6);
+}
+
+@container rewards (width >= 900px) {
+  .linkPanel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+}
+
+.title {
+  font-size: var(--fs-24);
+  font-weight: 700;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.linkRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.linkBox {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  font-size: 13px;
+  background: rgb(0 0 0 / 25%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@container rewards (width >= 760px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.steps li {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  font-size: var(--fs-14);
+}
+
+.stepNumber {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--brand-fill);
+  border-radius: 8px;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+@container rewards (width >= 520px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container rewards (width >= 1000px) {
+  .kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 140px;
+  font-size: 13px;
+}
+
+.track {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  background: var(--chart-track);
+  border-radius: var(--radius-full);
+}
+
+.track > span {
+  display: block;
+  height: 100%;
+  background: var(--brand-fill);
+}

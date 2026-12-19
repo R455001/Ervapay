@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BizzMoney — Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #060B26;
+      color: #FFFFFF;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .glass-card {
+      background: rgba(11, 20, 55, 0.64);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 20px;
+    }
+    .glass-input {
+      background: rgba(6, 11, 38, 0.70);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      color: #FFFFFF;
+      transition: all 0.2s ease;
+    }
+    .glass-input:focus {
+      outline: none;
+      border-color: #0075FF;
+      box-shadow: 0 0 0 3px rgba(0, 117, 255, 0.25);
+    }
+    .glass-input-error {
+      background: rgba(6, 11, 38, 0.70);
+      border: 1px solid #E31A1A;
+      border-radius: 12px;
+      color: #FFFFFF;
+    }
+    .glass-input-error:focus {
+      outline: none;
+      border-color: #E31A1A;
+      box-shadow: 0 0 0 3px rgba(227, 26, 26, 0.25);
+    }
+    .ambient-glow {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(130px);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#060B26] text-white flex flex-col justify-between relative overflow-hidden select-none">
+  <!-- Dynamic Background Glow Elements -->
+  <div class="ambient-glow w-[580px] h-[580px] bg-[#0075FF]/20 -top-32 -left-20"></div>
+  <div class="ambient-glow w-[520px] h-[520px] bg-[#2CD9FF]/10 top-1/2 left-1/4 -translate-y-1/2"></div>
+  <div class="ambient-glow w-[600px] h-[600px] bg-[#0075FF]/15 bottom-0 right-0"></div>
+
+  <main class="w-full min-h-screen flex flex-col lg:flex-row relative z-10">
+    <!-- Left Hero Art Section (55%) -->
+    <section class="lg:w-[55%] p-8 lg:p-14 flex flex-col justify-between relative overflow-hidden">
+      <!-- Top Brand Lockup -->
+      <header class="flex items-center gap-3 relative z-10">
+        <div class="w-11 h-11 rounded-[12px] bg-[#0075FF] flex items-center justify-center font-bold text-white text-lg shadow-[0_0_24px_rgba(0,117,255,0.45)]">
+          BM
+        </div>
+        <span class="text-2xl font-bold tracking-tight text-white">BizzMoney</span>
+      </header>
+
+      <!-- Center Dynamic Graphic Artwork (Pure Vector Glows & Mesh Lines) -->
+      <div class="my-auto py-12 flex flex-col items-center justify-center relative">
+        <div class="relative w-full max-w-[560px] h-[360px] flex items-center justify-center">
+          <!-- Flowing Glowing Graphic Ribbons -->
+          <svg class="absolute inset-0 w-full h-full filter drop-shadow-[0_0_36px_rgba(0,117,255,0.5)]" viewBox="0 0 560 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="streamGrad1" x1="20" y1="40" x2="520" y2="320" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2CD9FF" stop-opacity="0.8"/>
+                <stop offset="50%" stop-color="#0075FF" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#060B26" stop-opacity="0.1"/>
+              </linearGradient>
+              <linearGradient id="streamGrad2" x1="500" y1="60" x2="60" y2="300" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0075FF" stop-opacity="0.9"/>
+                <stop offset="60%" stop-color="#2CD9FF" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#01B574" stop-opacity="0.05"/>
+              </linearGradient>
+            </defs>
+            <path d="M 40,240 C 130,80 220,310 340,150 C 420,50 490,120 530,90" stroke="url(#streamGrad1)" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M 30,280 C 140,160 210,340 330,200 C 430,90 480,210 540,150" stroke="url(#streamGrad2)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 6"/>
+            <path d="M 70,310 C 180,240 250,290 350,110 C 430,-20 490,80 520,60" stroke="#0075FF" stroke-opacity="0.3" stroke-width="1.5"/>
+          </svg>
+
+          <!-- Core Glowing Concentric Discs / Tech Rings -->
+          <div class="relative z-10 w-48 h-48 rounded-full border border-[#2CD9FF]/30 flex items-center justify-center shadow-[0_0_60px_rgba(0,117,255,0.4)] bg-[#0B1437]/40 backdrop-blur-md">
+            <div class="w-36 h-36 rounded-full border border-[#0075FF]/60 flex items-center justify-center shadow-[inset_0_0_30px_rgba(0,117,255,0.4)]">
+              <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-[#0075FF] to-[#2CD9FF] flex items-center justify-center shadow-[0_0_40px_rgba(0,117,255,0.8)]">
+                <svg class="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+            </div>
+            <!-- Orbiting Particle Badges -->
+            <div class="absolute -top-3 right-6 px-3 py-1 rounded-full bg-[#0B1437] border border-[#2CD9FF]/40 text-xs font-semibold text-[#2CD9FF] shadow-[0_0_15px_rgba(44,217,255,0.4)] flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#01B574]"></span>
+              Instant Virtual Cards
+            </div>
+            <div class="absolute -bottom-2 -left-4 px-3 py-1 rounded-full bg-[#0B1437] border border-[#0075FF]/40 text-xs font-semibold text-white shadow-[0_0_15px_rgba(0,117,255,0.4)] flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0075FF]"></span>
+              1.5% Unlimited Cashback
+            </div>
+          </div>
+        </div>
+
+        <!-- Tagline & Narrative -->
+        <div class="max-w-[480px] text-left mt-8">
+          <h1 class="text-4xl font-bold tracking-tight text-white leading-tight">
+            Business money, cards and ad spend — in one place.
+          </h1>
+          <p class="mt-4 text-sm text-[#A0AEC0] leading-relaxed">
+            Centralized corporate liquidity, multi-currency treasury management, and high-limit virtual commercial cards engineered for high-growth teams.
+          </p>
+        </div>
+      </div>
+
+      <!-- Left Bottom Security Proof -->
+      <footer class="flex items-center gap-6 text-xs text-[#A0AEC0]">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-[#01B574]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          <span>SOC2 Type II Certified</span>
+        </div>
+        <span>•</span>
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-[#0075FF]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>256-bit Bank Grade Encryption</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Right Form Section (45%) -->
+    <section class="lg:w-[45%] flex items-center justify-center p-6 lg:p-12 relative">
+      <div class="glass-card w-full max-w-[460px] p-8 lg:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative z-20">
+        <!-- Form Header -->
+        <header class="mb-8">
+          <h2 class="text-2xl font-bold text-white tracking-tight">Welcome back</h2>
+          <p class="text-sm text-[#A0AEC0] mt-1.5">Sign in to your BizzMoney account</p>
+        </header>
+
+        <!-- Form Body -->
+        <form class="space-y-5" onsubmit="return false;">
+          <!-- Email Input -->
+          <div>
+            <label class="block text-xs uppercase font-semibold text-[#A0AEC0] tracking-wider mb-2">
+              Work Email
+            </label>
+            <input 
+              type="email" 
+              value="alex.vance@apexmedia.co"
+              placeholder="name@company.com" 
+              class="glass-input w-full px-4 py-3 text-sm focus:outline-none"
+            />
+          </div>
+
+          <!-- Password Input with Error State -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="block text-xs uppercase font-semibold text-[#A0AEC0] tracking-wider">
+                Password
+              </label>
+              <a href="#" class="text-xs font-medium text-[#0075FF] hover:underline">
+                Forgot password?
+              </a>
+            </div>
+            <div class="relative">
+              <input 
+                type="password" 
+                value="••••••••••••" 
+                placeholder="Enter your password" 
+                class="glass-input-error w-full px-4 py-3 text-sm pr-11 focus:outline-none"
+              />
+              <button type="button" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#A0AEC0] hover:text-white transition-colors" title="Toggle password visibility">
+                <!-- Eye Off Icon -->
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+                </svg>
+              </button>
+            </div>
+            <!-- Wrong password message under field -->
+            <p class="mt-2 text-xs text-[#E31A1A] flex items-center gap-1.5 font-medium">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Incorrect password. Please verify your credentials or reset your password.
+            </p>
+          </div>
+
+          <!-- Remember Me Toggle -->
+          <div class="flex items-center justify-between pt-1">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" checked class="w-4 h-4 rounded bg-[#060B26] border-white/20 text-[#0075FF] focus:ring-[#0075FF] focus:ring-offset-0 accent-[#0075FF]">
+              <span class="text-xs text-[#A0AEC0]">Remember me for 30 days</span>
+            </label>
+          </div>
+
+          <!-- Primary Sign in Button -->
+          <button 
+            type="submit" 
+            class="w-full py-3.5 px-4 rounded-[12px] bg-[#0075FF] hover:bg-[#0075FF]/90 text-white font-semibold text-sm shadow-[0_0_20px_rgba(0,117,255,0.4)] transition-all flex items-center justify-center gap-2 active:scale-[0.99]"
+          >
+            <span>Sign in</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </button>
+        </form>
+
+        <!-- Divider & Create Account Link -->
+        <div class="mt-7 pt-6 border-t border-white/10 text-center">
+          <p class="text-xs text-[#A0AEC0]">
+            New to BizzMoney? 
+            <a href="#" class="text-[#0075FF] font-semibold hover:underline ml-1">Create an account</a>
+          </p>
+        </div>
+
+        <!-- Footer Terms & Privacy -->
+        <footer class="mt-8 text-center text-xs text-[#A0AEC0] flex items-center justify-center gap-3">
+          <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+          <span>·</span>
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <span>·</span>
+          <a href="#" class="hover:text-white transition-colors">Compliance</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,390 @@
+/* Team & access — docs/design/stitch/d1-team-access (fixes in its README). */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.headText {
+  max-width: 60ch;
+  font-size: var(--fs-14);
+  color: var(--text-muted);
+}
+
+.headActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.seatsFull {
+  font-size: 13px;
+  color: var(--warning);
+}
+
+/* ---------- Seats + roles ---------- */
+.stats {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (width >= 900px) {
+  .stats {
+    grid-template-columns: minmax(260px, 1fr) 2fr;
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-6);
+}
+
+.eyebrow,
+.groupLabel {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.seatCount {
+  font-size: var(--fs-16);
+}
+
+.seatCount strong {
+  font-size: var(--fs-32);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.statNote {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.track {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  background: var(--chart-track);
+  border-radius: var(--radius-full);
+}
+
+.track > span {
+  display: block;
+  height: 100%;
+  background: var(--brand-fill);
+  border-radius: inherit;
+}
+
+/* Role colors: chart series (not status colors — amber means pending). */
+:is(.rolePill, .roleChip)[data-role="admin"] {
+  --role: var(--chart-1);
+}
+
+:is(.rolePill, .roleChip)[data-role="sub_admin"] {
+  --role: var(--chart-2);
+}
+
+:is(.rolePill, .roleChip)[data-role="finance"] {
+  --role: var(--chart-3);
+}
+
+:is(.rolePill, .roleChip)[data-role="ad_manager"] {
+  --role: var(--chart-4);
+}
+
+.roleChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.roleChip {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  height: 36px;
+  padding: 0 var(--space-3);
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+.roleChip:hover {
+  background: color-mix(in oklab, var(--text) 5%, transparent);
+}
+
+.roleChip[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--role) 18%, transparent);
+  border-color: var(--role);
+}
+
+.roleDot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--role);
+  border-radius: 50%;
+}
+
+.roleCount {
+  min-width: 20px;
+  padding: 0 6px;
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+  background: color-mix(in oklab, var(--text) 8%, transparent);
+  border-radius: var(--radius-full);
+}
+
+/* ---------- Table panel ---------- */
+.tablePanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-5) var(--space-6);
+}
+
+@media (width < 640px) {
+  .tablePanel,
+  .stat {
+    padding: var(--space-4);
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search {
+  position: relative;
+  display: flex;
+  flex: 0 1 360px;
+  align-items: center;
+  min-width: 0;
+}
+
+@media (width < 640px) {
+  .search {
+    flex-basis: 100%;
+  }
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px 0 40px;
+  font-size: 13px;
+  background: rgb(0 0 0 / 25%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.searchInput:focus-visible {
+  border-color: var(--brand);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand) 25%, transparent);
+}
+
+.member {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-width: 0;
+}
+
+.avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand), color-mix(in oklab, var(--brand) 40%, var(--info)));
+  border-radius: var(--radius-md);
+}
+
+.avatar[data-invited] {
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px dashed var(--border-strong);
+}
+
+.memberText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.memberName {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  align-items: baseline;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.memberTitle {
+  font-size: var(--fs-12);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* Emails have no spaces: let them break anywhere so a narrow table never overflows. */
+.memberEmail {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.memberSub {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.ownerTag {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+}
+
+.rolePill {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: 3px 10px;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  white-space: nowrap;
+  background: color-mix(in oklab, var(--role) 14%, transparent);
+  border: 1px solid color-mix(in oklab, var(--role) 40%, transparent);
+  border-radius: var(--radius-full);
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 140px;
+  font-size: 13px;
+}
+
+.pendingText {
+  color: var(--warning);
+}
+
+.actions {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.resend {
+  padding: 4px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-ink);
+  border-radius: var(--radius-sm);
+}
+
+/* On phones Resend lives in the ⋮ menu only. */
+@media (width < 640px) {
+  .resend {
+    display: none;
+  }
+}
+
+.resend:hover {
+  background: color-mix(in oklab, var(--brand) 12%, transparent);
+}
+
+/* ---------- Dialogs ---------- */
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.limitBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: color-mix(in oklab, var(--text) 3%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.limitHead {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.limitIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--brand-ink);
+  background: var(--brand-soft);
+  border-radius: var(--radius-sm);
+}
+
+.limitText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.limitTitle {
+  font-size: var(--fs-14);
+  font-weight: 600;
+}

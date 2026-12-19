@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<title>BizzMoney - Web Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "tertiary-container": "#00a56a",
+          "error": "#ffb4ab",
+          "surface": "#0c112c",
+          "surface-container-high": "#232844",
+          "surface-tint": "#afc6ff",
+          "on-tertiary-container": "#00311c",
+          "on-tertiary": "#003921",
+          "surface-container": "#191e39",
+          "outline-variant": "#414755",
+          "primary-container": "#518dff",
+          "outline": "#8b90a1",
+          "secondary": "#88e4ff",
+          "inverse-surface": "#dee1ff",
+          "on-primary": "#002d6c",
+          "on-secondary": "#003641",
+          "background": "#0c112c",
+          "on-surface": "#dee1ff",
+          "tertiary": "#4fdf99",
+          "primary-fixed-dim": "#afc6ff",
+          "surface-container-highest": "#2e334f",
+          "on-primary-fixed": "#001a43",
+          "tertiary-fixed": "#6ffcb4",
+          "on-secondary-fixed-variant": "#004e5e",
+          "tertiary-fixed-dim": "#4fdf99",
+          "on-tertiary-fixed-variant": "#005232",
+          "surface-dim": "#0c112c",
+          "on-secondary-container": "#005363",
+          "on-error-container": "#ffdad6",
+          "primary": "#afc6ff",
+          "surface-bright": "#323754",
+          "on-error": "#690005",
+          "surface-container-lowest": "#070c27",
+          "on-tertiary-fixed": "#002111",
+          "error-container": "#93000a",
+          "inverse-on-surface": "#2a2f4b",
+          "surface-variant": "#2e334f",
+          "on-primary-fixed-variant": "#004397",
+          "inverse-primary": "#0059c6",
+          "secondary-container": "#00cdf2",
+          "on-surface-variant": "#c1c6d7",
+          "surface-container-low": "#141a35",
+          "secondary-fixed-dim": "#2ad8fe",
+          "on-background": "#dee1ff",
+          "on-primary-container": "#00275f",
+          "primary-fixed": "#d9e2ff",
+          "on-secondary-fixed": "#001f27",
+          "secondary-fixed": "#b0ecff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-lg": "1.5rem",
+          "space-xl": "2rem",
+          "space-xs": "0.25rem",
+          "gutter": "1.5rem",
+          "space-sm": "0.5rem",
+          "space-md": "1rem",
+          "margin": "2rem"
+        },
+        "fontFamily": {
+          "headline-xl": ["Plus Jakarta Sans"],
+          "headline-lg": ["Plus Jakarta Sans"],
+          "body-sm": ["Plus Jakarta Sans"],
+          "label-lg": ["Plus Jakarta Sans"],
+          "body-md": ["Plus Jakarta Sans"],
+          "headline-md": ["Plus Jakarta Sans"],
+          "label-md": ["Plus Jakarta Sans"],
+          "headline-sm": ["Plus Jakarta Sans"],
+          "body-lg": ["Plus Jakarta Sans"],
+          "label-sm": ["Plus Jakarta Sans"]
+        },
+        "fontSize": {
+          "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+          "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+          "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+          "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+          "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+          "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+          "headline-sm": ["18px", {"lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600"}],
+          "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+          "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+        }
+      }
+    }
+  };
+</script>
+<style>
+  @layer base {
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-feature-settings: 'tnum' on, 'lnum' on;
+    }
+    body {
+      overscroll-behavior: none;
+    }
+  }
+  ::-webkit-scrollbar {
+    display: none;
+  }
+  .glass-card {
+    background-color: rgba(11, 20, 55, 0.64);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+  }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+  }
+</style>
+</head>
+<body class="bg-[#060B26] text-white min-h-screen relative selection:bg-[#0075FF] selection:text-white antialiased">
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute -top-[10%] left-[8%] w-[550px] h-[550px] rounded-full bg-[#0075FF]/20 blur-[130px]"></div>
+<div class="absolute top-[28%] right-[8%] w-[650px] h-[650px] rounded-full bg-[#0075FF]/15 blur-[150px]"></div>
+<div class="absolute -bottom-[10%] left-[22%] w-[600px] h-[600px] rounded-full bg-[#0075FF]/18 blur-[140px]"></div>
+</div>
+<div class="relative z-10 w-full min-h-screen">
+<aside class="fixed left-5 top-5 bottom-5 w-[260px] z-50 flex flex-col glass-card overflow-hidden">
+<div class="px-5 pt-6 pb-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-[12px] bg-[#0075FF] flex items-center justify-center shrink-0 shadow-[0_4px_14px_rgba(0,117,255,0.45)]">
+<span class="font-bold text-lg text-white tracking-tight">BM</span>
+</div>
+<span class="font-bold text-lg text-white tracking-tight">BizzMoney</span>
+</div>
+<div class="flex-1 overflow-y-auto px-4 py-2">
+<nav class="flex flex-col gap-1.5" data-active-classes="bg-[#0075FF] text-white font-semibold shadow-[0_4px_14px_rgba(0,117,255,0.45)]">
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="home-dashboard" href="#">Home</a>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="wallet" href="#">Wallet</a>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="cards" href="#">Cards</a>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="transactions" href="#">Transactions</a>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="media-hub" href="#">Media Hub</a>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="marketplaces" href="#">Marketplaces</a>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="rewards" href="#">Rewards</a>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="invoices" href="#">Invoices</a>
+<a aria-current="page" class="flex items-center px-3.5 py-2.5 rounded-[12px] transition-all bg-[#0075FF] text-white font-semibold shadow-[0_4px_14px_rgba(0,117,255,0.45)]" data-path="clients" href="#">Clients</a>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="team-access" href="#">Team &amp; Access</a>
+</nav>
+</div>
+<div class="p-3.5 flex flex-col gap-2.5">
+<div class="p-3.5 rounded-[16px] bg-white/[0.04] border border-white/[0.06] relative">
+<div class="w-7 h-7 rounded-[10px] bg-[#0075FF]/20 flex items-center justify-center text-[#0075FF] mb-2">
+<span class="material-symbols-outlined text-[16px]">help</span>
+</div>
+<span class="text-white text-sm font-semibold block leading-tight">Need help?</span>
+<span class="text-[#A0AEC0] text-xs block mt-0.5 mb-2.5">Check our documentation</span>
+<a class="block text-center py-1.5 px-3 rounded-[8px] bg-white/[0.08] hover:bg-white/[0.12] text-white text-xs font-semibold uppercase tracking-wider transition-colors" href="#">View Docs</a>
+</div>
+<div class="flex items-center justify-between p-2 rounded-[14px] bg-white/[0.03] border border-white/[0.05]">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-full bg-[#0075FF] flex items-center justify-center shrink-0 font-bold text-xs text-white shadow-[0_2px_8px_rgba(0,117,255,0.4)]">
+            AV
+          </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-sm font-semibold text-white truncate">Alex Vance</span>
+<span class="px-1.5 py-0.5 rounded bg-[#0075FF]/25 text-[#0075FF] text-[9px] font-bold uppercase tracking-wider">ADMIN</span>
+</div>
+<span class="text-xs text-[#A0AEC0] truncate">Apex Growth Media</span>
+</div>
+</div>
+<a class="text-[#A0AEC0] hover:text-white p-1 rounded-lg hover:bg-white/[0.06] transition-colors shrink-0" href="#" title="Logout">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+</a>
+</div>
+</div>
+</aside>
+<div class="pl-[290px] pr-5 py-5 min-h-screen flex flex-col">
+<header class="h-[72px] glass-card px-6 flex items-center justify-between sticky top-5 z-40 mb-6">
+<div class="flex items-center gap-2">
+<span class="text-xs text-[#A0AEC0] font-medium tracking-wide uppercase">BizzMoney Operations Platform</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-[#A0AEC0] text-[18px] pointer-events-none">search</span>
+<input class="w-64 bg-black/25 text-white placeholder:text-[#A0AEC0] text-sm pl-10 pr-12 py-2 rounded-[12px] border border-white/10 focus:outline-none focus:border-[#0075FF] transition-all" placeholder="Search..." type="text"/>
+<span class="absolute right-3 px-1.5 py-0.5 rounded bg-white/[0.08] text-[#A0AEC0] text-[10px] font-semibold border border-white/[0.08] pointer-events-none">⌘K</span>
+</div>
+<button aria-label="Notifications" class="relative p-2 rounded-[10px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.06] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#0075FF] ring-2 ring-[#0B1437]"></span>
+</button>
+<button aria-label="Settings" class="p-2 rounded-[10px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.06] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<button aria-label="Profile" class="w-8 h-8 rounded-full bg-[#0075FF] flex items-center justify-center shrink-0 font-bold text-xs text-white shadow-[0_2px_8px_rgba(0,117,255,0.4)] hover:brightness-110 transition-all" type="button">
+          AV
+        </button>
+</div>
+</header>
+<main class="flex-1 flex flex-col gap-6 pt-[72px]"><div class="flex flex-col w-full">
+<!-- Top Context Header Area -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 text-xs font-semibold text-[#A0AEC0] uppercase tracking-wider">
+<span>BizzMoney</span>
+<span class="text-white/30">/</span>
+<span class="text-[#0075FF]">Clients</span>
+</div>
+<h1 class="text-2xl font-bold tracking-tight text-white mt-1">Clients</h1>
+<p class="text-sm text-[#A0AEC0]">Brands you manage. Give each one a wallet, cards and credit.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0075FF] hover:bg-[#0075FF]/90 text-white font-semibold text-sm shadow-[0_4px_14px_rgba(0,117,255,0.45)] transition-all active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Invite client</span>
+</button>
+</div>
+</div>
+<!-- KPI Cards Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+<!-- Card 1: Active Clients -->
+<div class="bg-[#0B1437]/64 backdrop-blur-[20px] rounded-2xl p-5 border border-white/10 flex flex-col justify-between relative overflow-hidden group hover:border-[#0075FF]/40 transition-all">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs uppercase tracking-wider font-semibold text-[#A0AEC0]">Active clients</span>
+<div class="w-10 h-10 rounded-xl bg-[#0075FF] flex items-center justify-center shadow-[0_4px_12px_rgba(0,117,255,0.35)]">
+<span class="material-symbols-outlined text-white text-[20px]">corporate_fare</span>
+</div>
+</div>
+<div>
+<div class="text-2xl font-bold text-white tracking-tight mb-2">18</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-[#01B574]/15 text-[#01B574]">
+            +3 this month
+          </span>
+<span class="text-xs text-[#A0AEC0]">from 15 last mo</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Total in Wallets -->
+<div class="bg-[#0B1437]/64 backdrop-blur-[20px] rounded-2xl p-5 border border-white/10 flex flex-col justify-between relative overflow-hidden group hover:border-[#0075FF]/40 transition-all">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs uppercase tracking-wider font-semibold text-[#A0AEC0]">Total in client wallets</span>
+<div class="w-10 h-10 rounded-xl bg-[#0075FF] flex items-center justify-center shadow-[0_4px_12px_rgba(0,117,255,0.35)]">
+<span class="material-symbols-outlined text-white text-[20px]">account_balance_wallet</span>
+</div>
+</div>
+<div>
+<div class="text-2xl font-bold text-[#01B574] tracking-tight mb-2">$84,250.00</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-[#01B574]/15 text-[#01B574]">
+            +12.4% vs last mo
+          </span>
+</div>
+</div>
+</div>
+<!-- Card 3: Card Spend -->
+<div class="bg-[#0B1437]/64 backdrop-blur-[20px] rounded-2xl p-5 border border-white/10 flex flex-col justify-between relative overflow-hidden group hover:border-[#0075FF]/40 transition-all">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs uppercase tracking-wider font-semibold text-[#A0AEC0]">Client card spend this mo</span>
+<div class="w-10 h-10 rounded-xl bg-[#0075FF] flex items-center justify-center shadow-[0_4px_12px_rgba(0,117,255,0.35)]">
+<span class="material-symbols-outlined text-white text-[20px]">credit_card</span>
+</div>
+</div>
+<div>
+<div class="text-2xl font-bold text-white tracking-tight mb-2">$142,890.00</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-[#01B574]/15 text-[#01B574]">
+            +8.2%
+          </span>
+<span class="text-xs text-[#A0AEC0]">velocity peak</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Credit in Use -->
+<div class="bg-[#0B1437]/64 backdrop-blur-[20px] rounded-2xl p-5 border border-white/10 flex flex-col justify-between relative overflow-hidden group hover:border-[#0075FF]/40 transition-all">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs uppercase tracking-wider font-semibold text-[#A0AEC0]">Credit in use</span>
+<div class="w-10 h-10 rounded-xl bg-[#0075FF] flex items-center justify-center shadow-[0_4px_12px_rgba(0,117,255,0.35)]">
+<span class="material-symbols-outlined text-white text-[20px]">speed</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline justify-between mb-2">
+<span class="text-2xl font-bold text-white tracking-tight">$35,000.00</span>
+<span class="text-xs font-medium text-[#2CD9FF]">35%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden mb-1.5">
+<div class="h-full rounded-full bg-[#2CD9FF]" style="width: 35%;"></div>
+</div>
+<div class="text-xs text-[#A0AEC0]">$65,000 available line</div>
+</div>
+</div>
+</div>
+<!-- Filter & Action Toolbar -->
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-4">
+<div class="flex flex-wrap items-center gap-3">
+<!-- Search Input -->
+<div class="relative flex-1 sm:w-80">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#A0AEC0] text-[18px]">search</span>
+<input class="w-full bg-[#0B1437]/80 text-white placeholder:text-[#A0AEC0] text-sm pl-10 pr-4 py-2 rounded-xl border border-white/10 focus:outline-none focus:border-[#0075FF] transition-colors" placeholder="Search client, domain, or email..." type="text"/>
+</div>
+<!-- Filter Chips -->
+<div class="flex items-center gap-1.5 bg-[#0B1437]/80 p-1 rounded-xl border border-white/10">
+<button class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0075FF] text-white shadow-[0_2px_8px_rgba(0,117,255,0.35)]" type="button">
+          All (22)
+        </button>
+<button class="px-3 py-1.5 rounded-lg text-xs font-medium text-[#A0AEC0] hover:text-white hover:bg-white/5 transition-colors" type="button">
+          Active (18)
+        </button>
+<button class="px-3 py-1.5 rounded-lg text-xs font-medium text-[#A0AEC0] hover:text-white hover:bg-white/5 transition-colors" type="button">
+          Invited (3)
+        </button>
+<button class="px-3 py-1.5 rounded-lg text-xs font-medium text-[#A0AEC0] hover:text-white hover:bg-white/5 transition-colors" type="button">
+          Paused (1)
+        </button>
+</div>
+</div>
+<!-- Export Action -->
+<div class="flex items-center justify-end gap-3">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-white text-xs font-semibold uppercase tracking-wider border border-white/10 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-[#A0AEC0]">file_download</span>
+        Export CSV
+      </button>
+</div>
+</div>
+<!-- Client Data Table Container -->
+<div class="bg-[#0B1437]/64 backdrop-blur-[20px] rounded-2xl border border-white/10 overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.37)] mb-4">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-white/[0.08] text-[#A0AEC0] text-xs font-semibold uppercase tracking-wider">
+<th class="py-4 px-5">Client</th>
+<th class="py-4 px-4">Status</th>
+<th class="py-4 px-4">Wallet Balance</th>
+<th class="py-4 px-4">Cards</th>
+<th class="py-4 px-4">Spend This Month</th>
+<th class="py-4 px-4">Connected Ad Platforms</th>
+<th class="py-4 px-4">BizzScore</th>
+<th class="py-4 px-5 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/[0.05] text-sm">
+<!-- Row 1: Northwind Outdoor -->
+<tr class="hover:bg-white/[0.03] transition-colors group">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#0052B4] to-[#2CD9FF] flex items-center justify-center text-white font-bold text-xs tracking-wider shrink-0 shadow-[0_2px_8px_rgba(44,217,255,0.25)]">
+                  NW
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-white tracking-tight truncate group-hover:text-[#0075FF] transition-colors">Northwind Outdoor</span>
+<span class="text-xs text-[#A0AEC0] truncate">clara@northwindoutdoor.com</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#01B574]/15 text-[#01B574]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#01B574]"></span>
+                Active
+              </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="text-sm font-semibold text-[#01B574] tabular-nums">$4,200.00</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="text-sm text-white">6 active</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="font-semibold text-white tabular-nums">$18,450.00</span>
+<span class="inline-flex items-center text-xs font-semibold text-[#01B574]">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                  +14%
+                </span>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-1.5">
+<div class="w-6 h-6 rounded-full bg-[#1877F2]/20 border border-[#1877F2]/40 flex items-center justify-center text-[10px] font-bold text-[#1877F2]" title="Meta Ads">M</div>
+<div class="w-6 h-6 rounded-full bg-[#EA4335]/20 border border-[#EA4335]/40 flex items-center justify-center text-[10px] font-bold text-[#EA4335]" title="Google Ads">G</div>
+<div class="w-6 h-6 rounded-full bg-[#00F2FE]/20 border border-[#00F2FE]/40 flex items-center justify-center text-[10px] font-bold text-[#00F2FE]" title="TikTok">T</div>
+<div class="w-6 h-6 rounded-full bg-[#E60023]/20 border border-[#E60023]/40 flex items-center justify-center text-[10px] font-bold text-[#E60023]" title="Pinterest">P</div>
+<span class="text-xs text-[#A0AEC0] ml-1">4 connected</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="font-bold text-white tabular-nums">742</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#01B574]/15 text-[#01B574]">Good</span>
+</div>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<div class="relative inline-block text-left">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-[#A0AEC0] hover:text-white hover:bg-white/[0.08] transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Veloce Racing Gear -->
+<tr class="hover:bg-white/[0.03] transition-colors group">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#7928CA] to-[#FF0080] flex items-center justify-center text-white font-bold text-xs tracking-wider shrink-0 shadow-[0_2px_8px_rgba(121,40,202,0.25)]">
+                  VR
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-white tracking-tight truncate group-hover:text-[#0075FF] transition-colors">Veloce Racing Gear</span>
+<span class="text-xs text-[#A0AEC0] truncate">marcus@velocegear.io</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#01B574]/15 text-[#01B574]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#01B574]"></span>
+                Active
+              </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="text-sm font-semibold text-[#01B574] tabular-nums">$12,800.00</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="text-sm text-white">4 active</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="font-semibold text-white tabular-nums">$24,110.00</span>
+<span class="inline-flex items-center text-xs font-semibold text-[#01B574]">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                  +5%
+                </span>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-1.5">
+<div class="w-6 h-6 rounded-full bg-[#1877F2]/20 border border-[#1877F2]/40 flex items-center justify-center text-[10px] font-bold text-[#1877F2]" title="Meta Ads">M</div>
+<div class="w-6 h-6 rounded-full bg-[#EA4335]/20 border border-[#EA4335]/40 flex items-center justify-center text-[10px] font-bold text-[#EA4335]" title="Google Ads">G</div>
+<div class="w-6 h-6 rounded-full bg-[#00F2FE]/20 border border-[#00F2FE]/40 flex items-center justify-center text-[10px] font-bold text-[#00F2FE]" title="TikTok">T</div>
+<div class="w-6 h-6 rounded-full bg-[#FFFC00]/20 border border-[#FFFC00]/40 flex items-center justify-center text-[10px] font-bold text-[#FFFC00]" title="Snapchat">S</div>
+<span class="text-xs text-[#A0AEC0] ml-1">4 connected</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="font-bold text-white tabular-nums">790</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#01B574]/15 text-[#01B574]">Excellent</span>
+</div>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-[#A0AEC0] hover:text-white hover:bg-white/[0.08] transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Aura Living Deco -->
+<tr class="hover:bg-white/[0.03] transition-colors group">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#FFB547] to-[#FF4565] flex items-center justify-center text-white font-bold text-xs tracking-wider shrink-0 shadow-[0_2px_8px_rgba(255,181,71,0.25)]">
+                  AL
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-white tracking-tight truncate group-hover:text-[#0075FF] transition-colors">Aura Living Deco</span>
+<span class="text-xs text-[#A0AEC0] truncate">elena@auraliving.co</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#01B574]/15 text-[#01B574]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#01B574]"></span>
+                Active
+              </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="text-sm font-semibold text-[#01B574] tabular-nums">$1,650.00</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="text-sm text-white">2 active</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="font-semibold text-white tabular-nums">$9,340.00</span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-1.5">
+<div class="w-6 h-6 rounded-full bg-[#1877F2]/20 border border-[#1877F2]/40 flex items-center justify-center text-[10px] font-bold text-[#1877F2]" title="Meta Ads">M</div>
+<div class="w-6 h-6 rounded-full bg-[#E60023]/20 border border-[#E60023]/40 flex items-center justify-center text-[10px] font-bold text-[#E60023]" title="Pinterest">P</div>
+<div class="w-6 h-6 rounded-full bg-[#EA4335]/20 border border-[#EA4335]/40 flex items-center justify-center text-[10px] font-bold text-[#EA4335]" title="Google Ads">G</div>
+<span class="text-xs text-[#A0AEC0] ml-1">3 connected</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="font-bold text-white tabular-nums">680</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#FFB547]/15 text-[#FFB547]">Fair</span>
+</div>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-[#A0AEC0] hover:text-white hover:bg-white/[0.08] transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Solstice Tech Audio -->
+<tr class="hover:bg-white/[0.03] transition-colors group">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#0075FF] to-[#00E5FF] flex items-center justify-center text-white font-bold text-xs tracking-wider shrink-0 shadow-[0_2px_8px_rgba(0,117,255,0.25)]">
+                  ST
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-white tracking-tight truncate group-hover:text-[#0075FF] transition-colors">Solstice Tech Audio</span>
+<span class="text-xs text-[#A0AEC0] truncate">david@solsticetech.com</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#01B574]/15 text-[#01B574]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#01B574]"></span>
+                Active
+              </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="text-sm font-semibold text-[#01B574] tabular-nums">$8,900.00</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="text-sm text-white">5 active</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="font-semibold text-white tabular-nums">$31,200.00</span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-1.5">
+<div class="w-6 h-6 rounded-full bg-[#1877F2]/20 border border-[#1877F2]/40 flex items-center justify-center text-[10px] font-bold text-[#1877F2]" title="Meta Ads">M</div>
+<div class="w-6 h-6 rounded-full bg-[#EA4335]/20 border border-[#EA4335]/40 flex items-center justify-center text-[10px] font-bold text-[#EA4335]" title="Google Ads">G</div>
+<div class="w-6 h-6 rounded-full bg-[#0A66C2]/20 border border-[#0A66C2]/40 flex items-center justify-center text-[10px] font-bold text-[#0A66C2]" title="LinkedIn">in</div>
+<span class="text-xs text-[#A0AEC0] ml-1">3 connected</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="font-bold text-white tabular-nums">815</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#01B574]/15 text-[#01B574]">Excellent</span>
+</div>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-[#A0AEC0] hover:text-white hover:bg-white/[0.08] transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 5: Kinetic Zen Apparel -->
+<tr class="hover:bg-white/[0.03] transition-colors group">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#01B574] to-[#B0ECFF] flex items-center justify-center text-white font-bold text-xs tracking-wider shrink-0 shadow-[0_2px_8px_rgba(1,181,116,0.25)]">
+                  KZ
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-white tracking-tight truncate group-hover:text-[#0075FF] transition-colors">Kinetic Zen Apparel</span>
+<span class="text-xs text-[#A0AEC0] truncate">maya@kineticzen.com</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FFB547]/15 text-[#FFB547]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#FFB547]"></span>
+                Invited
+              </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-white/70 tabular-nums">$5,000.00</span>
+<span class="text-[11px] text-[#A0AEC0]">Pending</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="text-sm text-[#A0AEC0]">1 pending</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="font-semibold text-[#A0AEC0] tabular-nums">$0.00</span>
+</td>
+<td class="py-4 px-4">
+<span class="text-xs text-[#A0AEC0] italic">Pending setup</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="text-sm text-[#A0AEC0] font-semibold">—</span>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-[#A0AEC0] hover:text-white hover:bg-white/[0.08] transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 6: Orbit Peak Nutrition -->
+<tr class="hover:bg-white/[0.03] transition-colors group">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#4A5568] to-[#CBD5E1] flex items-center justify-center text-white font-bold text-xs tracking-wider shrink-0 shadow-[0_2px_8px_rgba(74,85,104,0.25)]">
+                  OP
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-white tracking-tight truncate group-hover:text-[#0075FF] transition-colors">Orbit Peak Nutrition</span>
+<span class="text-xs text-[#A0AEC0] truncate">liam@orbitpeak.io</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#E31A1A]/15 text-[#E31A1A]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#E31A1A]"></span>
+                Paused
+              </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="text-sm font-semibold text-[#01B574] tabular-nums">$340.00</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="text-sm text-[#E31A1A]">3 frozen</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="font-semibold text-white tabular-nums">$1,120.00</span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-1.5 opacity-60">
+<div class="w-6 h-6 rounded-full bg-[#1877F2]/20 border border-[#1877F2]/40 flex items-center justify-center text-[10px] font-bold text-[#1877F2]" title="Meta Ads">M</div>
+<div class="w-6 h-6 rounded-full bg-[#EA4335]/20 border border-[#EA4335]/40 flex items-center justify-center text-[10px] font-bold text-[#EA4335]" title="Google Ads">G</div>
+<span class="text-xs text-[#A0AEC0] ml-1">2 connected</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="font-bold text-white tabular-nums">590</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#E31A1A]/15 text-[#E31A1A]">Needs Review</span>
+</div>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-[#A0AEC0] hover:text-white hover:bg-white/[0.08] transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="p-4 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+<span class="text-[#A0AEC0]">Showing <span class="font-semibold text-white">1</span> to <span class="font-semibold text-white">6</span> of <span class="font-semibold text-white">22</span> clients</span>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-[#A0AEC0] hover:text-white hover:bg-white/[0.08] transition-colors disabled:opacity-30 disabled:pointer-events-none" disabled="" type="button">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center font-semibold bg-[#0075FF] text-white shadow-[0_2px_8px_rgba(0,117,255,0.4)]" type="button">
+          1
+        </button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center font-medium text-[#A0AEC0] hover:text-white hover:bg-white/[0.08] transition-colors" type="button">
+          2
+        </button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center font-medium text-[#A0AEC0] hover:text-white hover:bg-white/[0.08] transition-colors" type="button">
+          3
+        </button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center font-medium text-[#A0AEC0] hover:text-white hover:bg-white/[0.08] transition-colors" type="button">
+          4
+        </button>
+<button class="px-2.5 h-8 rounded-lg flex items-center gap-1 text-[#A0AEC0] hover:text-white hover:bg-white/[0.08] font-medium transition-colors" type="button">
+<span>Next</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Operational Insights Bottom Module -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-[#0B1437]/64 backdrop-blur-[20px] rounded-2xl p-5 border border-white/10 flex items-start gap-4">
+<div class="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-[#0075FF] shrink-0">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</div>
+<div>
+<h4 class="text-sm font-semibold text-white mb-1">Instant Limits Adjustment</h4>
+<p class="text-xs text-[#A0AEC0] leading-relaxed">Allocate and reclaim real-time budget balances across managed ad spend channels in one click.</p>
+</div>
+</div>
+<div class="bg-[#0B1437]/64 backdrop-blur-[20px] rounded-2xl p-5 border border-white/10 flex items-start gap-4">
+<div class="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-[#2CD9FF] shrink-0">
+<span class="material-symbols-outlined text-[20px]">credit_card_heart</span>
+</div>
+<div>
+<h4 class="text-sm font-semibold text-white mb-1">Dedicated Client Cards</h4>
+<p class="text-xs text-[#A0AEC0] leading-relaxed">Issue dedicated virtual or physical cards per advertiser to isolate ad accounts and prevent billing pauses.</p>
+</div>
+</div>
+<div class="bg-[#0B1437]/64 backdrop-blur-[20px] rounded-2xl p-5 border border-white/10 flex items-start gap-4">
+<div class="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-[#01B574] shrink-0">
+<span class="material-symbols-outlined text-[20px]">query_stats</span>
+</div>
+<div>
+<h4 class="text-sm font-semibold text-white mb-1">BizzScore Monitoring</h4>
+<p class="text-xs text-[#A0AEC0] leading-relaxed">Continuous spend velocity and account health scoring calibrated for modern programmatic ad operations.</p>
+</div>
+</div>
+</div>
+</div></main>
+</div>
+</div>
+</body></html>

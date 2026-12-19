@@ -1,0 +1,75 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 1200px;
+  padding: var(--space-8) var(--space-6);
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-size: var(--fs-14);
+  font-weight: 700;
+  color: #fff;
+  background: var(--brand-fill);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-glow);
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-5);
+}
+
+.kpi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5);
+}
+
+.iconTile {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  background: var(--brand-fill);
+  border-radius: var(--radius-md);
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-8);
+}
+
+.panel code {
+  padding: 1px 6px;
+  font-size: 0.9em;
+  background: var(--brand-soft);
+  border-radius: 6px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}

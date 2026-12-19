@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-tertiary-container":"#00311c","on-background":"#dee1ff","surface-container-lowest":"#070c27","outline":"#8b90a1","on-primary-fixed-variant":"#004397","surface-tint":"#afc6ff","on-secondary-container":"#005363","on-tertiary-fixed-variant":"#005232","secondary-fixed":"#b0ecff","on-surface":"#dee1ff","surface-bright":"#323754","inverse-surface":"#dee1ff","on-primary":"#002d6c","error-container":"#93000a","primary-fixed-dim":"#afc6ff","on-tertiary":"#003921","background":"#0c112c","tertiary-container":"#00a56a","primary":"#afc6ff","primary-fixed":"#d9e2ff","primary-container":"#518dff","tertiary-fixed-dim":"#4fdf99","tertiary-fixed":"#6ffcb4","on-secondary-fixed-variant":"#004e5e","on-secondary":"#003641","on-primary-fixed":"#001a43","surface-container-high":"#232844","secondary-container":"#00cdf2","surface-container-low":"#141a35","secondary":"#88e4ff","surface-container-highest":"#2e334f","on-surface-variant":"#c1c6d7","outline-variant":"#414755","on-tertiary-fixed":"#002111","tertiary":"#4fdf99","on-error-container":"#ffdad6","surface-variant":"#2e334f","secondary-fixed-dim":"#2ad8fe","inverse-primary":"#0059c6","surface-dim":"#0c112c","surface":"#0c112c","on-error":"#690005","surface-container":"#191e39","error":"#ffb4ab","inverse-on-surface":"#2a2f4b","on-primary-container":"#00275f","on-secondary-fixed":"#001f27"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"1.5rem","space-lg":"1.5rem","space-md":"1rem","space-xs":"0.25rem","margin":"2rem","space-sm":"0.5rem","space-xl":"2rem"},"fontFamily":{"headline-lg":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"]},"fontSize":{"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"700"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.005em","fontWeight":"600"}],"label-sm":["10px",{"lineHeight":"14px","letterSpacing":"0.05em","fontWeight":"700"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-xl":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low/60 backdrop-blur-xl z-50 flex flex-col justify-between py-6 px-4 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col gap-6"><div class="flex items-center gap-3 px-2"><div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center shadow-[0_4px_14px_rgba(0,117,255,0.39)]"><span class="font-headline-sm text-headline-sm text-on-primary-container font-bold">BM</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">BizzMoney</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Agency OS</span></div></div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-xl"><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-[20px]">home</span><span class="font-label-md text-label-md">Home</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="wallet" href="#"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span class="font-label-md text-label-md">Wallet</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="cards" href="#"><span class="material-symbols-outlined text-[20px]">credit_card</span><span class="font-label-md text-label-md">Cards</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="transactions" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="font-label-md text-label-md">Transactions</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="media-hub" href="#"><span class="material-symbols-outlined text-[20px]">hub</span><span class="font-label-md text-label-md">Media Hub</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="ads" href="#"><span class="material-symbols-outlined text-[20px]">campaign</span><span class="font-label-md text-label-md">Ads</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="marketplaces" href="#"><span class="material-symbols-outlined text-[20px]">storefront</span><span class="font-label-md text-label-md">Marketplaces</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="rewards" href="#"><span class="material-symbols-outlined text-[20px]">military_tech</span><span class="font-label-md text-label-md">Rewards</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="invoices" href="#"><span class="material-symbols-outlined text-[20px]">request_quote</span><span class="font-label-md text-label-md">Invoices</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="clients" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span class="font-label-md text-label-md">Clients</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="team-and-access" href="#"><span class="material-symbols-outlined text-[20px]">admin_panel_settings</span><span class="font-label-md text-label-md">Team &amp; Access</span></a></nav></div><div class="flex flex-col gap-4"><div class="p-3.5 rounded-xl bg-surface-container/70 backdrop-blur-md"><div class="flex items-center gap-2 mb-1.5"><span class="material-symbols-outlined text-primary text-[18px]">help</span><span class="font-label-md text-label-md text-on-surface font-semibold">Need help?</span></div><p class="font-body-sm text-body-sm text-on-surface-variant mb-2.5 leading-snug">Check our documentation for guides and API specs.</p><a class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:text-on-surface transition-colors" data-path="documentation" href="#">View Docs <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a></div><div class="p-2.5 rounded-xl bg-surface-container-high/40 flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="font-label-md text-label-md font-bold text-on-primary">AV</span></div><div class="flex flex-col min-w-0"><span class="font-label-md text-label-md text-on-surface font-semibold truncate">Alex Vance</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">ADMIN • Apex Growth Media</span></div></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-low/70 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-space-xl flex items-center justify-between gap-6"><div class="flex items-center gap-6"><span class="font-label-lg text-label-lg font-bold tracking-wider text-on-surface uppercase">BIZZMONEY OPERATIONS PLATFORM</span></div><div class="flex items-center gap-4"><div class="relative flex items-center w-72"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px]">search</span><input class="w-full bg-surface-container-lowest/80 text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm pl-10 pr-4 py-2 rounded-xl focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search campaigns, cards, ledger..." type="text"/></div><button class="w-9 h-9 rounded-xl bg-surface-container/60 hover:bg-surface-container-high hover:text-on-surface text-on-surface-variant flex items-center justify-center transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><button class="w-9 h-9 rounded-xl bg-surface-container/60 hover:bg-surface-container-high hover:text-on-surface text-on-surface-variant flex items-center justify-center transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">settings</span></button><div class="flex items-center gap-3 pl-2"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden xl:flex flex-col"><span class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Alex Vance</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Apex Growth Media</span></div></div></div></div></header><main class="relative pt-16 w-full px-space-xl min-h-screen bg-background"><div class="flex flex-col w-full pb-16">
+<!-- Subtle ambient decorative glow strictly contained -->
+<div class="relative w-full">
+<div class="absolute -top-10 right-1/4 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-48 left-10 w-80 h-80 bg-secondary-container/5 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<!-- Header & Breadcrumb Strip -->
+<div class="flex flex-col gap-2 mb-8">
+<div class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="hover:text-on-surface transition-colors cursor-pointer">BizzMoney</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="hover:text-on-surface transition-colors cursor-pointer">Credit</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-semibold">Client credit</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Client credit</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage lending rules, set client credit limits from agency treasury, and monitor repayments.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container-high/60 backdrop-blur-md">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface font-medium">Pool Status: Fully Funded</span>
+</div>
+<button class="px-4 py-2.5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg font-semibold shadow-[0_4px_14px_rgba(0,117,255,0.35)] hover:bg-primary-fixed hover:text-on-primary-fixed transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Assign New Credit</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Section 1: 4 Glass KPI Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter mb-8">
+<!-- KPI 1 -->
+<div class="p-space-lg rounded-2xl bg-surface-container/70 backdrop-blur-xl flex flex-col justify-between shadow-lg relative overflow-hidden group hover:bg-surface-container-high/80 transition-all">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Credit given (total limits)</span>
+<div class="w-10 h-10 rounded-xl bg-primary/20 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight [font-feature-settings:'tnum']">$98,000</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Allocated across 5 active accounts</span>
+</div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="p-space-lg rounded-2xl bg-surface-container/70 backdrop-blur-xl flex flex-col justify-between shadow-lg relative overflow-hidden group hover:bg-surface-container-high/80 transition-all">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">In use</span>
+<div class="w-10 h-10 rounded-xl bg-secondary/20 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+</div>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight [font-feature-settings:'tnum']">$19,600</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-label-sm font-semibold">20% Pool utilization</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">drawn currently</span>
+</div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="p-space-lg rounded-2xl bg-surface-container/70 backdrop-blur-xl flex flex-col justify-between shadow-lg relative overflow-hidden group hover:bg-surface-container-high/80 transition-all">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Repaid this month</span>
+<div class="w-10 h-10 rounded-xl bg-tertiary/20 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</div>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-tertiary font-bold tracking-tight [font-feature-settings:'tnum']">$12,300</div>
+<div class="flex items-center gap-1.5 mt-2">
+<span class="material-symbols-outlined text-tertiary text-[16px]">verified</span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">100% on-time repayment rate</span>
+</div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="p-space-lg rounded-2xl bg-surface-container/70 backdrop-blur-xl flex flex-col justify-between shadow-lg relative overflow-hidden group hover:bg-surface-container-high/80 transition-all">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Overdue</span>
+<div class="w-10 h-10 rounded-xl bg-tertiary-container/30 text-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">format_image_left</span>
+</div>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-tertiary font-bold tracking-tight [font-feature-settings:'tnum']">$0</div>
+<div class="flex items-center gap-1.5 mt-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Zero default or late accounts</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: 'Your credit rules' Card -->
+<div class="rounded-2xl bg-surface-container/80 backdrop-blur-xl p-space-xl shadow-xl mb-8">
+<!-- Treasury Funding Origin Callout Banner -->
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-space-md rounded-xl bg-surface-container-highest/60 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+</div>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface font-bold">Treasury funding source: Apex Growth Main Wallet</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Available agency liquidity for allocation: <span class="text-tertiary font-semibold [font-feature-settings:'tnum']">$53,000.00</span></div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-3.5 py-1.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-bright text-label-sm font-label-sm font-semibold transition-colors">
+            Manage Treasury
+          </button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Configuration Controls (Left 7 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">tune</span>
+              Credit Policy Rules
+            </h2>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant">Policy v3.4 Active</span>
+</div>
+<!-- Control 1: Min BizzScore -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface font-medium">Minimum BizzScore to qualify for credit</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Agency threshold</span>
+</div>
+<div class="grid grid-cols-3 gap-2 p-1 rounded-xl bg-surface-container-lowest/80">
+<button class="py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-1.5" type="button">
+<span>550</span>
+<span class="font-label-sm text-label-sm text-outline">(Fair)</span>
+</button>
+<button class="py-2.5 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary-container font-semibold shadow-md transition-all flex items-center justify-center gap-1.5" type="button">
+<span>650</span>
+<span class="font-label-sm text-label-sm text-on-primary-container font-bold">(Good)</span>
+</button>
+<button class="py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-1.5" type="button">
+<span>750</span>
+<span class="font-label-sm text-label-sm text-outline">(Excellent)</span>
+</button>
+</div>
+</div>
+<!-- Control 2: Auto-Approve Limit -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Auto-approve suggested limits</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Auto-allocate credit recommendations under defined ceiling</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-surface-container-lowest px-3 py-1.5 rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant mr-1.5">Up to</span>
+<span class="font-label-md text-label-md text-on-surface font-bold [font-feature-settings:'tnum']">$10,000</span>
+</div>
+<!-- Active switch -->
+<div class="w-11 h-6 bg-primary-container rounded-full relative cursor-pointer shadow-[0_0_10px_rgba(81,141,255,0.4)] flex items-center">
+<div class="w-5 h-5 bg-on-primary-container rounded-full ml-5 transition-transform"></div>
+</div>
+</div>
+</div>
+<!-- Control 3: Fee & Repayment Cycle -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Platform Fee on credit used</label>
+<div class="flex items-center justify-between">
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold [font-feature-settings:'tnum']">1.2% <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">/ month</span></div>
+<button class="p-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Repayment Cycle Schedule</label>
+<div class="grid grid-cols-2 gap-1 p-1 rounded-lg bg-surface-container-lowest">
+<button class="py-1 rounded bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold text-center" type="button">Weekly</button>
+<button class="py-1 rounded text-on-surface-variant hover:text-on-surface font-label-md text-label-md text-center" type="button">Monthly</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Formula Reference Table (Right 5 cols) -->
+<div class="lg:col-span-5 p-space-md rounded-xl bg-surface-container-low flex flex-col gap-4">
+<div class="flex items-center justify-between pb-2">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">functions</span>
+              Limit Formula Matrix
+            </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Multiplier × Avg Spend</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Row 1 -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container/60 hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span class="font-label-md text-label-md text-on-surface font-medium">Excellent (750+)</span>
+</div>
+<span class="font-label-md text-label-md text-primary font-bold [font-feature-settings:'tnum']">1.5× monthly spend</span>
+</div>
+<!-- Row 2 -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-primary-container/10">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md text-on-surface font-medium">Good (650–749)</span>
+</div>
+<span class="font-label-md text-label-md text-secondary font-bold [font-feature-settings:'tnum']">1.0× monthly spend</span>
+</div>
+<!-- Row 3 -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container/60 hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="font-label-md text-label-md text-on-surface font-medium">Fair (550–649)</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant font-bold [font-feature-settings:'tnum']">0.5× monthly spend</span>
+</div>
+<!-- Row 4 -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container/40">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+<span class="font-label-md text-label-md text-outline font-medium">Building (&lt;550)</span>
+</div>
+<span class="font-label-md text-label-md text-outline font-semibold">None (Pre-fund only)</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-2 leading-relaxed">
+            Formula dynamically benchmarks trailing 60-day platform media ad spend across ad accounts.
+          </p>
+</div>
+</div>
+</div>
+<!-- Section 3: Clients Credit Table -->
+<div class="rounded-2xl bg-surface-container/70 backdrop-blur-xl p-space-lg shadow-xl mb-8 flex flex-col gap-4">
+<!-- Search & Filters -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="relative w-full sm:w-80">
+<span class="material-symbols-outlined absolute left-3.5 top-2.5 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full bg-surface-container-lowest/80 text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm pl-10 pr-4 py-2.5 rounded-xl focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Filter client name, score, or tier..." type="text"/>
+</div>
+<div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+<button class="px-3 py-2 rounded-xl bg-surface-container-high/60 hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+<span>All Bands</span>
+</button>
+<button class="px-3 py-2 rounded-xl bg-surface-container-high/60 hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</div>
+<!-- Table View -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider border-b border-surface-container-high/60">
+<th class="py-3 px-4">Client</th>
+<th class="py-3 px-4">BizzScore</th>
+<th class="py-3 px-4">Suggested Limit</th>
+<th class="py-3 px-4">Current Limit</th>
+<th class="py-3 px-4">Used</th>
+<th class="py-3 px-4">Next Repayment</th>
+<th class="py-3 px-4">Status</th>
+<th class="py-3 px-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high/30 font-body-md text-body-md text-on-surface">
+<!-- Row 1: Solstice Tech Audio -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-surface-container-highest flex items-center justify-center font-label-lg font-bold text-primary">ST</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Solstice Tech Audio</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Consumer Electronics</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md font-bold [font-feature-settings:'tnum'] text-on-surface">780</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary-fixed font-label-sm text-label-sm font-semibold">Excellent</span>
+</div>
+</td>
+<td class="py-4 px-4 font-semibold [font-feature-settings:'tnum'] text-on-surface">$35,000</td>
+<td class="py-4 px-4 font-semibold [font-feature-settings:'tnum'] text-on-surface">$30,000</td>
+<td class="py-4 px-4">
+<div class="flex flex-col gap-1 w-32">
+<div class="flex justify-between font-label-sm text-label-sm [font-feature-settings:'tnum']">
+<span>$8,400</span>
+<span class="text-on-surface-variant">28%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 28%"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 font-body-sm text-body-sm">
+<div>Dec 1</div>
+<div class="text-on-surface-variant text-label-sm [font-feature-settings:'tnum']">$2,800 due</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary/10 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  On track
+                </span>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm font-semibold transition-colors">Set limit</button>
+<button class="p-1.5 rounded-lg bg-surface-container-high/60 hover:bg-surface-bright text-on-surface-variant hover:text-error transition-colors" title="Pause credit">
+<span class="material-symbols-outlined text-[16px]">pause_circle</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Veloce Racing Gear (With Banner / Chip for above auto-approve) -->
+<tr class="hover:bg-surface-container-high/40 transition-colors bg-secondary-container/5">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-surface-container-highest flex items-center justify-center font-label-lg font-bold text-secondary">VR</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Veloce Racing Gear</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Motorsport Apparel</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md font-bold [font-feature-settings:'tnum'] text-on-surface">765</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary-fixed font-label-sm text-label-sm font-semibold">Excellent</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-col">
+<span class="font-semibold [font-feature-settings:'tnum'] text-secondary font-headline-sm">$27,700</span>
+<span class="inline-flex items-center gap-1 text-[11px] text-secondary font-medium mt-0.5">
+<span class="material-symbols-outlined text-[13px]">arrow_upward</span> Above $10k rule
+                  </span>
+</div>
+</td>
+<td class="py-4 px-4 font-semibold [font-feature-settings:'tnum'] text-on-surface">$15,000</td>
+<td class="py-4 px-4">
+<div class="flex flex-col gap-1 w-32">
+<div class="flex justify-between font-label-sm text-label-sm [font-feature-settings:'tnum']">
+<span>$4,200</span>
+<span class="text-on-surface-variant">28%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 28%"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 font-body-sm text-body-sm">
+<div>Dec 1</div>
+<div class="text-on-surface-variant text-label-sm [font-feature-settings:'tnum']">$1,400 due</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary/10 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  On track
+                </span>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-secondary text-on-secondary font-label-sm text-label-sm font-bold shadow-[0_2px_8px_rgba(0,205,242,0.3)] hover:brightness-110 transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span> Approve
+                  </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm font-semibold transition-colors">Set limit</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Northwind Outdoor (Focused for the open modal) -->
+<tr class="bg-primary-container/10 hover:bg-primary-container/15 transition-colors">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center font-label-lg font-bold">NW</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Northwind Outdoor</span>
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Clara Jensen · Performance Gear</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md font-bold [font-feature-settings:'tnum'] text-on-surface">742</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-label-sm font-semibold">Good</span>
+</div>
+</td>
+<td class="py-4 px-4 font-semibold [font-feature-settings:'tnum'] text-on-surface">$18,450</td>
+<td class="py-4 px-4 font-semibold [font-feature-settings:'tnum'] text-on-surface">$15,000</td>
+<td class="py-4 px-4">
+<div class="flex flex-col gap-1 w-32">
+<div class="flex justify-between font-label-sm text-label-sm [font-feature-settings:'tnum']">
+<span>$5,100</span>
+<span class="text-on-surface-variant">34%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 34%"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 font-body-sm text-body-sm">
+<div>Dec 1</div>
+<div class="text-on-surface-variant text-label-sm [font-feature-settings:'tnum']">$1,700 due</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary/10 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  On track
+                </span>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-semibold shadow-sm">Modifying...</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Aura Living Deco -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-surface-container-highest flex items-center justify-center font-label-lg font-bold text-primary">AL</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Aura Living Deco</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Home Goods &amp; Furnishing</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md font-bold [font-feature-settings:'tnum'] text-on-surface">685</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-label-sm font-semibold">Good</span>
+</div>
+</td>
+<td class="py-4 px-4 font-semibold [font-feature-settings:'tnum'] text-on-surface">$9,340</td>
+<td class="py-4 px-4 font-semibold [font-feature-settings:'tnum'] text-on-surface">$8,000</td>
+<td class="py-4 px-4">
+<div class="flex flex-col gap-1 w-32">
+<div class="flex justify-between font-label-sm text-label-sm [font-feature-settings:'tnum']">
+<span>$1,900</span>
+<span class="text-on-surface-variant">24%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 24%"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 font-body-sm text-body-sm">
+<div>Dec 3</div>
+<div class="text-on-surface-variant text-label-sm [font-feature-settings:'tnum']">$650 due</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary/10 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  On track
+                </span>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm font-semibold transition-colors">Set limit</button>
+<button class="p-1.5 rounded-lg bg-surface-container-high/60 hover:bg-surface-bright text-on-surface-variant hover:text-error transition-colors" title="Pause credit">
+<span class="material-symbols-outlined text-[16px]">pause_circle</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: KineticZen Apparel -->
+<tr class="hover:bg-surface-container-high/40 transition-colors opacity-80">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-surface-container-highest flex items-center justify-center font-label-lg font-bold text-outline">KZ</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">KineticZen Apparel</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Activewear &amp; Athleisure</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md font-bold [font-feature-settings:'tnum'] text-on-surface">610</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">Fair</span>
+</div>
+</td>
+<td class="py-4 px-4 font-semibold [font-feature-settings:'tnum'] text-on-surface-variant">$2,900</td>
+<td class="py-4 px-4 font-semibold [font-feature-settings:'tnum'] text-outline">$0</td>
+<td class="py-4 px-4 font-body-sm text-body-sm text-outline">—</td>
+<td class="py-4 px-4 font-body-sm text-body-sm text-outline">—</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                  Paused
+                </span>
+</td>
+<td class="py-4 px-4 text-right">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm font-semibold transition-colors">Set limit</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Section 4: 'Set Limit' Modal Panel (Integrated Overlay Experience) -->
+<div class="relative w-full rounded-2xl bg-surface-container-highest/95 backdrop-blur-2xl p-space-xl shadow-2xl overflow-hidden">
+<!-- Glow top subtle highlight -->
+<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-secondary to-primary"></div>
+<div class="flex flex-col lg:flex-row gap-8 items-start">
+<!-- Client Profile / Calculation Context -->
+<div class="w-full lg:w-5/12 flex flex-col gap-6">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center font-headline-md font-bold shadow-lg">
+              NW
+            </div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider">Adjustment Console</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Northwind Outdoor</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Contact: Clara Jensen (VP Marketing)</span>
+</div>
+</div>
+<!-- Score Card Pill -->
+<div class="p-4 rounded-xl bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center font-bold font-headline-sm">
+                742
+              </div>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-semibold">Current BizzScore: Good</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Consistent 6-month transaction track record</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px]">verified_user</span>
+</div>
+<!-- Formula Breakdown Callout -->
+<div class="p-4 rounded-xl bg-surface-container-low/70 flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Formula Breakdown</span>
+<div class="font-headline-sm text-headline-sm text-primary font-bold [font-feature-settings:'tnum']">Suggested: $18,450.00</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+              Good band tier · Trailing average monthly spend <span class="text-on-surface font-medium [font-feature-settings:'tnum']">$18,450</span> × 1.0 multiplier
+            </div>
+</div>
+<!-- Impact Summary Box -->
+<div class="p-4 rounded-xl bg-primary-container/10 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[22px] shrink-0 mt-0.5">account_balance</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Treasury Impact</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Current limit: $15,000.00 → Proposed: $18,450.00 (+ $3,450.00 allocated).<br/>
+                Available agency treasury after change: <span class="text-tertiary font-bold [font-feature-settings:'tnum']">$49,550.00</span>
+</p>
+</div>
+</div>
+</div>
+<!-- Form Inputs & Adjustments -->
+<div class="w-full lg:w-7/12 flex flex-col gap-5">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Set Credit Limit</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Configure line limit from agency treasury. Changes take effect on selected cycle date.</p>
+</div>
+<!-- Input 1: Credit Limit Value + Quick Chips -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface font-medium flex items-center justify-between">
+<span>New Credit Limit Amount</span>
+<span class="font-label-sm text-label-sm text-primary">Max available: $53,000</span>
+</label>
+<div class="relative">
+<span class="absolute left-4 top-3 text-on-surface-variant font-headline-sm font-semibold">$</span>
+<input class="w-full bg-surface-container-lowest text-on-surface font-headline-sm text-headline-sm font-bold pl-8 pr-4 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary [font-feature-settings:'tnum']" type="text" value="18,450.00"/>
+</div>
+<!-- Quick Chips -->
+<div class="flex flex-wrap items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Quick set:</span>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-bright font-label-sm text-label-sm font-semibold [font-feature-settings:'tnum']" type="button">$10,000</button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-bright font-label-sm text-label-sm font-semibold [font-feature-settings:'tnum']" type="button">$15,000</button>
+<button class="px-2.5 py-1 rounded-lg bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold [font-feature-settings:'tnum']" type="button">$18,450 (Suggested)</button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-bright font-label-sm text-label-sm font-semibold [font-feature-settings:'tnum']" type="button">$20,000</button>
+</div>
+</div>
+<!-- Input 2: Effective Date -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface font-medium">Effective Date</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-2.5 text-on-surface-variant text-[20px]">calendar_today</span>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md pl-11 pr-4 py-2.5 rounded-xl focus:outline-none focus:ring-1 focus:ring-primary" type="text" value="Dec 1"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Aligns automatically with Northwind Outdoor's weekly repayment cycle.</span>
+</div>
+<!-- Input 3: Agency Internal Note -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface font-medium">Agency Note (Internal Audit Log)</label>
+<textarea class="w-full bg-surface-container-lowest text-on-surface font-body-sm text-body-sm p-3.5 rounded-xl focus:outline-none focus:ring-1 focus:ring-primary leading-relaxed" rows="3">Increasing limit based on consistent Q4 campaign ROAS of 3.0× and prompt weekly repayments.</textarea>
+</div>
+<!-- Footer Action Buttons -->
+<div class="flex items-center justify-end gap-3 pt-3">
+<button class="px-5 py-2.5 rounded-xl bg-surface-container-high/80 hover:bg-surface-bright text-on-surface font-label-lg text-label-lg font-semibold transition-colors" type="button">
+              Cancel
+            </button>
+<button class="px-6 py-2.5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg font-bold shadow-[0_4px_18px_rgba(0,117,255,0.4)] hover:brightness-110 transition-all flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Update limit</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

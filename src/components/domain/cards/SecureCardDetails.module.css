@@ -1,0 +1,67 @@
+/* Full card details (demo) — card drawer reveal panel. */
+
+.panel {
+  position: relative;
+  padding: var(--space-4);
+  margin-top: var(--space-3);
+  background: color-mix(in oklab, var(--surface) 70%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.loading {
+  position: absolute;
+  inset: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3) var(--space-4);
+  visibility: hidden;
+}
+
+.grid[data-ready] {
+  visibility: visible;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.label {
+  display: block;
+  margin-bottom: 2px;
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.row {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.value {
+  display: block;
+  min-height: 24px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--fs-14);
+  line-height: 24px;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.row .value {
+  flex: 1;
+  min-width: 0;
+}
+
+.note {
+  margin-top: var(--space-3);
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}

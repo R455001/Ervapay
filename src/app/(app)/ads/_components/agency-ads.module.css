@@ -1,0 +1,107 @@
+/* Agency ads: all campaigns + reports (UI-9, built from the F10 patterns). */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  container: agency-ads / inline-size;
+}
+
+.headText {
+  font-size: var(--fs-14);
+  color: var(--text-muted);
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filters {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+@container agency-ads (width >= 720px) {
+  .filters {
+    justify-content: flex-end;
+  }
+}
+
+.search {
+  width: min(100%, 240px);
+}
+
+.cell {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-width: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.muted {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.link {
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+}
+
+.link:hover,
+.link:focus-visible {
+  text-decoration-color: currentcolor;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+@container agency-ads (width >= 520px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container agency-ads (width >= 1000px) {
+  .kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@container agency-ads (width >= 1080px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+}

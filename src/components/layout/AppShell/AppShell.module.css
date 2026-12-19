@@ -1,0 +1,51 @@
+.shell {
+  min-height: 100dvh;
+  padding: var(--shell-gap);
+}
+
+@media (width >= 1024px) {
+  .shell {
+    /* sidebar + its left inset + a gap the same size as every other shell gap
+       (20px; the Stitch design had 10px, widened at the user's request) */
+    padding-left: calc(var(--shell-gap) + var(--sidebar-width) + var(--shell-gap));
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--shell-gap);
+  min-height: calc(100dvh - 2 * var(--shell-gap));
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+
+  /* TEMPORARY: room for the demo-state pill so it never covers the last row */
+  padding-bottom: 64px;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.skipLink {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-toast);
+  padding: var(--space-2) var(--space-4);
+  font-weight: 600;
+  color: #fff;
+  background: var(--brand-fill);
+  border-radius: var(--radius-sm);
+  transform: translateY(-200%);
+  transition: transform var(--transition);
+}
+
+.skipLink:focus-visible {
+  transform: none;
+}

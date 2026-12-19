@@ -1,0 +1,223 @@
+/* Shared form styles for the auth screens (login, register, verify, 2FA). */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.submit {
+  width: 100%;
+}
+
+.link {
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--brand-ink);
+}
+
+.link:hover {
+  color: var(--text);
+}
+
+.switch {
+  padding-top: var(--space-5);
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+.legal {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.legal a:hover {
+  color: var(--text);
+}
+
+.error {
+  margin-top: var(--space-2);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: color-mix(in oklab, var(--danger) 70%, #fff);
+}
+
+.label {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.emailLine {
+  margin-top: calc(-1 * var(--space-3));
+  font-size: var(--fs-14);
+}
+
+.otpField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.resendRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.resendRow svg {
+  display: inline;
+  vertical-align: -2px;
+}
+
+/* ---------- 2FA ---------- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.step {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--border);
+}
+
+.step[data-state="current"] {
+  color: var(--text);
+  border-color: var(--brand);
+}
+
+.step[data-state="done"] {
+  color: var(--text);
+  border-color: color-mix(in oklab, var(--brand) 50%, transparent);
+}
+
+.stepNum {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 50%;
+}
+
+.step[data-state="current"] .stepNum,
+.step[data-state="done"] .stepNum {
+  color: #fff;
+  background: var(--brand-fill);
+  border-color: var(--brand);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: color-mix(in oklab, var(--text) 3%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.panelTitle {
+  font-size: var(--fs-16);
+  font-weight: 700;
+}
+
+.muted {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.qrRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.qr {
+  flex-shrink: 0;
+  padding: 14px;
+  background: #fff;
+  border-radius: var(--radius-md);
+}
+
+.qrSide {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.secret {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 10px 10px 14px;
+  font-size: var(--fs-16);
+  font-weight: 700;
+  color: var(--info);
+  letter-spacing: 0.08em;
+  background: rgb(0 0 0 / 25%);
+  border: 1px solid color-mix(in oklab, var(--info) 35%, transparent);
+  border-radius: var(--radius-md);
+}
+
+.codes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: rgb(0 0 0 / 20%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.codes li {
+  padding: var(--space-2);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.04em;
+  background: color-mix(in oklab, var(--text) 4%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rowEnd {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.foot {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+}

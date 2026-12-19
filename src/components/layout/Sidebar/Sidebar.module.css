@@ -1,0 +1,379 @@
+/* Measurements follow docs/design/stitch/a1-app-shell (approved). */
+
+/* ---------- Shell ---------- */
+.sidebar {
+  position: fixed;
+  inset: var(--shell-gap) auto var(--shell-gap) var(--shell-gap);
+  z-index: var(--z-sidebar);
+  display: none;
+  width: var(--sidebar-width);
+  overflow: hidden;
+}
+
+@media (width >= 1024px) {
+  .sidebar {
+    display: flex;
+  }
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ---------- Brand ---------- */
+.brand {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-6) var(--space-5) var(--space-4);
+  border-radius: var(--radius-md);
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: var(--fs-18);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.02em;
+  background: var(--brand-fill);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 14px color-mix(in oklab, var(--brand) 45%, transparent);
+}
+
+.wordmark {
+  font-size: var(--fs-18);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.wordmarkSub {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Super Admin console: a clear "this is internal" marker next to the name */
+.wordmarkTag {
+  padding: 1px 8px;
+  margin-left: var(--space-2);
+  font-size: 11px;
+  font-weight: 700;
+  color: color-mix(in oklab, var(--danger) 70%, #fff);
+  vertical-align: middle;
+  background: color-mix(in oklab, var(--danger) 16%, transparent);
+  border: 1px solid color-mix(in oklab, var(--danger) 45%, transparent);
+  border-radius: var(--radius-full);
+}
+
+.poweredBy {
+  margin-top: var(--space-3);
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.poweredBy strong {
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Uploaded workspace logo (Settings → Branding) */
+.logo {
+  width: auto;
+  max-width: 100%;
+  height: 40px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* ---------- Nav ---------- */
+.navScroll {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-2) var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.item {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  width: 100%;
+  padding: 10px 14px;
+  font-size: var(--fs-14);
+  font-weight: 500;
+  color: var(--text-muted);
+  text-align: left;
+  border-radius: var(--radius-md);
+  transition:
+    color var(--transition),
+    background-color var(--transition);
+}
+
+.item:hover {
+  color: var(--text);
+  background: color-mix(in oklab, var(--text) 4%, transparent);
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.chevron {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* Open group header sits a little tighter, as in the approved design */
+.item[aria-expanded="true"] {
+  padding-block: var(--space-2);
+}
+
+/* Current page (top-level link) */
+.item[aria-current="page"] {
+  font-weight: 600;
+  color: #fff;
+  background: var(--brand-fill);
+  box-shadow: 0 4px 14px color-mix(in oklab, var(--brand) 45%, transparent);
+}
+
+/* Group that holds the current page */
+.item[data-contains-active] {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.item[data-contains-active] .icon {
+  color: var(--brand-ink);
+}
+
+/* ---------- Group (collapsible) ---------- */
+.groupPanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.22s ease;
+}
+
+.groupPanel[data-open] {
+  grid-template-rows: 1fr;
+}
+
+.subList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 0;
+  padding-left: var(--space-4);
+  margin-left: var(--space-3);
+  overflow: hidden;
+  border-left: 1px solid var(--border);
+}
+
+.groupPanel[data-open] .subList {
+  padding-top: var(--space-1);
+}
+
+.subItem {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-radius: 10px;
+  transition:
+    color var(--transition),
+    background-color var(--transition);
+}
+
+.subItem:hover {
+  color: var(--text);
+  background: color-mix(in oklab, var(--text) 4%, transparent);
+}
+
+.dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  background: color-mix(in oklab, var(--text-muted) 40%, transparent);
+  border-radius: 50%;
+}
+
+.subItem[aria-current="page"] {
+  font-weight: 600;
+  color: #fff;
+  background: var(--brand-fill);
+  box-shadow: 0 4px 14px color-mix(in oklab, var(--brand) 45%, transparent);
+}
+
+.subItem[aria-current="page"] .dot {
+  background: #fff;
+}
+
+/* ---------- Footer: help + user ---------- */
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+
+.helpCard {
+  padding: 14px;
+  background: color-mix(in oklab, var(--text) 4%, transparent);
+  border: 1px solid color-mix(in oklab, var(--text) 6%, transparent);
+  border-radius: 16px;
+}
+
+.helpIcon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: var(--space-2);
+  color: color-mix(in oklab, var(--brand) 55%, #fff);
+  background: color-mix(in oklab, var(--brand) 25%, transparent);
+  border-radius: 10px;
+}
+
+.helpTitle {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: var(--lh-tight);
+}
+
+.helpText {
+  margin: 2px 0 10px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.helpButton {
+  display: block;
+  padding: 6px var(--space-3);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: color-mix(in oklab, var(--text) 8%, transparent);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition);
+}
+
+.helpButton:hover {
+  background: color-mix(in oklab, var(--text) 12%, transparent);
+}
+
+.userCard {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: var(--space-2);
+  background: color-mix(in oklab, var(--text) 3%, transparent);
+  border: 1px solid color-mix(in oklab, var(--text) 5%, transparent);
+  border-radius: var(--radius-sub);
+}
+
+.avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-size: var(--fs-12);
+  font-weight: 700;
+  color: #fff;
+  background: var(--brand-fill);
+  border-radius: 50%;
+}
+
+.userText {
+  flex: 1;
+  min-width: 0;
+}
+
+.userName {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.roleBadge {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  font-size: 9px;
+  font-weight: 700;
+  color: color-mix(in oklab, var(--brand) 55%, #fff);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: color-mix(in oklab, var(--brand) 25%, transparent);
+  border-radius: 4px;
+}
+
+.businessName {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.signOut {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  transition:
+    color var(--transition),
+    background-color var(--transition);
+}
+
+.signOut:hover:not(:disabled) {
+  color: var(--text);
+  background: color-mix(in oklab, var(--text) 6%, transparent);
+}
+
+/* ---------- Short screens (laptops up to ~1000px tall) ----------
+   Keep every nav item visible: drop the help card (Help is also in the
+   top bar → Settings / Support) and tighten the rows. */
+@media (height < 1000px) {
+  .helpCard {
+    display: none;
+  }
+
+  .brand {
+    padding-block: var(--space-5) var(--space-3);
+  }
+
+  .list {
+    gap: 2px;
+  }
+
+  .item {
+    padding-block: var(--space-2);
+  }
+
+  .subItem {
+    padding-block: 6px;
+  }
+}

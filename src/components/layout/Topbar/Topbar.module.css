@@ -1,0 +1,132 @@
+/* Measurements follow docs/design/stitch/a1-app-shell (approved). */
+
+.topbar {
+  position: sticky;
+  top: var(--shell-gap);
+  z-index: calc(var(--z-sidebar) - 1);
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  height: var(--topbar-height);
+  padding: 0 var(--space-4);
+}
+
+@media (width >= 768px) {
+  .topbar {
+    padding: 0 var(--space-6);
+  }
+}
+
+.left,
+.right {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.left {
+  gap: var(--space-3);
+}
+
+.right {
+  flex-shrink: 0;
+  gap: var(--space-2);
+}
+
+@media (width >= 768px) {
+  .right {
+    gap: var(--space-4);
+  }
+}
+
+/* ---------- Title ---------- */
+.titleBlock {
+  min-width: 0;
+}
+
+.breadcrumb {
+  display: flex;
+  gap: 6px;
+  margin-bottom: var(--space-1);
+  overflow: hidden;
+  font-size: var(--fs-12);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.breadcrumb li + li::before {
+  margin-right: 6px;
+  content: "/";
+  opacity: 0.6;
+}
+
+.breadcrumb a {
+  transition: color var(--transition);
+}
+
+.breadcrumb a:hover {
+  color: var(--text);
+}
+
+.title {
+  overflow: hidden;
+  font-size: var(--fs-18);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* ---------- Search ---------- */
+
+/* ---------- Actions ---------- */
+.iconButton {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--text-muted);
+  border-radius: 10px;
+  transition:
+    color var(--transition),
+    background-color var(--transition);
+}
+
+.iconButton:hover {
+  color: var(--text);
+  background: color-mix(in oklab, var(--text) 6%, transparent);
+}
+
+.hideOnMobile {
+  display: none;
+}
+
+@media (width >= 768px) {
+  .hideOnMobile {
+    display: grid;
+  }
+}
+
+.avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-size: var(--fs-12);
+  font-weight: 700;
+  color: #fff;
+  background: var(--brand-fill);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px color-mix(in oklab, var(--brand) 40%, transparent);
+  transition: filter var(--transition);
+}
+
+.avatar:hover {
+  filter: brightness(1.1);
+}

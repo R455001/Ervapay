@@ -1,0 +1,35 @@
+.inviter {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-4);
+  margin-bottom: var(--space-5);
+  font-size: 13px;
+  color: var(--text-muted);
+  background: color-mix(in oklab, var(--text) 3%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.inviter strong {
+  color: var(--text);
+}
+
+.mark {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: var(--fs-14);
+  font-weight: 800;
+  color: #fff;
+  background: var(--brand-fill);
+  border-radius: var(--radius-md);
+}
+
+.text {
+  margin-bottom: var(--space-5);
+  font-size: var(--fs-14);
+  color: var(--text-muted);
+}

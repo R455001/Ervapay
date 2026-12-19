@@ -1,0 +1,198 @@
+/* =========================================================
+   BizzMoney globals — reset, base, typography, focus
+   ========================================================= */
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    /* stylelint-disable-next-line declaration-no-important -- reduced motion must win over component styles */
+    animation-duration: 0.01ms !important;
+    /* stylelint-disable-next-line declaration-no-important */
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Body + background glow ---------- */
+body {
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  line-height: var(--lh-base);
+  color: var(--text);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Glow layer: fixed to the viewport so it never seams on long pages and
+   works on iOS Safari (which ignores background-attachment: fixed).
+   It sits behind the content, not in empty corners, so it shows softly
+   through the glass cards. Every layer uses --glow → themeable. */
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(70% 55% at 78% 42%, color-mix(in oklab, var(--glow) 42%, transparent), transparent 72%),
+    radial-gradient(55% 45% at 12% 88%, color-mix(in oklab, var(--glow) 28%, transparent), transparent 70%),
+    radial-gradient(45% 35% at 8% 0%, color-mix(in oklab, var(--glow) 16%, transparent), transparent 70%);
+}
+
+/* ---------- Typography ---------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: var(--fs-32);
+}
+
+h2 {
+  font-size: var(--fs-24);
+}
+
+h3 {
+  font-size: var(--fs-18);
+}
+
+h4,
+h5,
+h6 {
+  font-size: var(--fs-16);
+}
+
+p {
+  overflow-wrap: break-word;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- Forms ---------- */
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* Hide number spinners */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  appearance: textfield;
+}
+
+/* ---------- Focus — never removed ---------- */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* ---------- In-page links (#anchor) clear the sticky top bar ---------- */
+[id] {
+  scroll-margin-top: calc(var(--topbar-height) + 2 * var(--shell-gap));
+}
+
+/* ---------- Selection ---------- */
+::selection {
+  background: var(--brand-soft);
+  color: var(--text);
+}
+
+/* ---------- Scrollbar ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-full);
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}

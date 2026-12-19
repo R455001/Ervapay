@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard_client" name="shell-type"/>
+<title>Apex Growth - Client Portal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "tertiary-container": "#00a56a",
+          "error": "#ffb4ab",
+          "surface": "#0c112c",
+          "surface-container-high": "#232844",
+          "surface-tint": "#afc6ff",
+          "on-tertiary-container": "#00311c",
+          "on-tertiary": "#003921",
+          "surface-container": "#191e39",
+          "outline-variant": "#414755",
+          "primary-container": "#518dff",
+          "outline": "#8b90a1",
+          "secondary": "#88e4ff",
+          "inverse-surface": "#dee1ff",
+          "on-primary": "#002d6c",
+          "on-secondary": "#003641",
+          "background": "#0c112c",
+          "on-surface": "#dee1ff",
+          "tertiary": "#4fdf99",
+          "primary-fixed-dim": "#afc6ff",
+          "surface-container-highest": "#2e334f",
+          "on-primary-fixed": "#001a43",
+          "tertiary-fixed": "#6ffcb4",
+          "on-secondary-fixed-variant": "#004e5e",
+          "tertiary-fixed-dim": "#4fdf99",
+          "on-tertiary-fixed-variant": "#005232",
+          "surface-dim": "#0c112c",
+          "on-secondary-container": "#005363",
+          "on-error-container": "#ffdad6",
+          "primary": "#afc6ff",
+          "surface-bright": "#323754",
+          "on-error": "#690005",
+          "surface-container-lowest": "#070c27",
+          "on-tertiary-fixed": "#002111",
+          "error-container": "#93000a",
+          "inverse-on-surface": "#2a2f4b",
+          "surface-variant": "#2e334f",
+          "on-primary-fixed-variant": "#004397",
+          "inverse-primary": "#0059c6",
+          "secondary-container": "#00cdf2",
+          "on-surface-variant": "#c1c6d7",
+          "surface-container-low": "#141a35",
+          "secondary-fixed-dim": "#2ad8fe",
+          "on-background": "#dee1ff",
+          "on-primary-container": "#00275f",
+          "primary-fixed": "#d9e2ff",
+          "on-secondary-fixed": "#001f27",
+          "secondary-fixed": "#b0ecff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-lg": "1.5rem",
+          "space-xl": "2rem",
+          "space-xs": "0.25rem",
+          "gutter": "1.5rem",
+          "space-sm": "0.5rem",
+          "space-md": "1rem",
+          "margin": "2rem"
+        },
+        "fontFamily": {
+          "headline-xl": ["Plus Jakarta Sans"],
+          "headline-lg": ["Plus Jakarta Sans"],
+          "body-sm": ["Plus Jakarta Sans"],
+          "label-lg": ["Plus Jakarta Sans"],
+          "body-md": ["Plus Jakarta Sans"],
+          "headline-md": ["Plus Jakarta Sans"],
+          "label-md": ["Plus Jakarta Sans"],
+          "headline-sm": ["Plus Jakarta Sans"],
+          "body-lg": ["Plus Jakarta Sans"],
+          "label-sm": ["Plus Jakarta Sans"]
+        },
+        "fontSize": {
+          "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+          "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+          "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+          "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+          "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+          "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+          "headline-sm": ["18px", {"lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600"}],
+          "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+          "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+        }
+      }
+    }
+  };
+</script>
+<style>
+  @layer base {
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-feature-settings: 'tnum' on, 'lnum' on;
+    }
+    body {
+      overscroll-behavior: none;
+    }
+  }
+  ::-webkit-scrollbar {
+    display: none;
+  }
+  .glass-card {
+    background-color: rgba(11, 20, 55, 0.64);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+  }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+  }
+</style>
+</head>
+<body class="bg-[#060B26] text-white min-h-screen relative selection:bg-[#0075FF] selection:text-white antialiased">
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute -top-[10%] left-[8%] w-[550px] h-[550px] rounded-full bg-[#0075FF]/20 blur-[130px]"></div>
+<div class="absolute top-[28%] right-[8%] w-[650px] h-[650px] rounded-full bg-[#0075FF]/15 blur-[150px]"></div>
+<div class="absolute -bottom-[10%] left-[22%] w-[600px] h-[600px] rounded-full bg-[#0075FF]/18 blur-[140px]"></div>
+</div>
+<div class="relative z-10 w-full min-h-screen">
+<aside class="fixed left-5 top-5 bottom-5 w-[260px] z-50 flex flex-col glass-card overflow-hidden">
+<div class="px-5 pt-6 pb-4 flex flex-col gap-1 border-b border-white/[0.06]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-[12px] bg-gradient-to-tr from-[#0075FF] to-[#2CD9FF] flex items-center justify-center shrink-0 shadow-[0_4px_14px_rgba(0,117,255,0.45)]">
+<span class="font-bold text-lg text-white tracking-tight">AG</span>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-base text-white tracking-tight">Apex Growth</span>
+<span class="text-[10px] text-[#A0AEC0] uppercase tracking-wider font-semibold">Client Portal</span>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-4 py-3">
+<nav class="flex flex-col gap-1.5" data-active-classes="bg-[#0075FF] text-white font-semibold shadow-[0_4px_14px_rgba(0,117,255,0.45)]">
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="client-home" href="#">Home</a>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="client-wallet" href="#">Wallet</a>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="client-cards" href="#">Cards</a>
+<div class="pt-2 pb-1">
+<span class="px-3.5 text-[10px] uppercase font-bold tracking-wider text-[#A0AEC0]/70">Ads Management</span>
+</div>
+<a class="flex items-center px-3.5 py-2 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all pl-5" data-path="client-ads-campaigns" href="#">Campaigns</a>
+<a class="flex items-center px-3.5 py-2 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all pl-5" data-path="client-ads-accounts" href="#">Ad Accounts</a>
+<a class="flex items-center px-3.5 py-2 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all pl-5" data-path="client-ads-creatives" href="#">Creatives</a>
+<a class="flex items-center px-3.5 py-2 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all pl-5" data-path="client-ads-rules" href="#">Rules</a>
+<a class="flex items-center px-3.5 py-2 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all pl-5" data-path="client-ads-reports" href="#">Reports</a>
+<div class="pt-2 pb-1">
+<span class="px-3.5 text-[10px] uppercase font-bold tracking-wider text-[#A0AEC0]/70">Finance</span>
+</div>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="client-credit" href="#">Credit</a>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="client-billing" href="#">Billing</a>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="client-team" href="#">Team</a>
+</nav>
+</div>
+<div class="p-3.5 flex flex-col gap-2.5">
+<div class="flex items-center justify-between p-2 rounded-[14px] bg-white/[0.03] border border-white/[0.05]">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-full bg-[#0075FF] flex items-center justify-center shrink-0 font-bold text-xs text-white shadow-[0_2px_8px_rgba(0,117,255,0.4)]">
+            AV
+          </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-sm font-semibold text-white truncate">Alex Vance</span>
+<span class="px-1.5 py-0.5 rounded bg-[#0075FF]/25 text-[#0075FF] text-[9px] font-bold uppercase tracking-wider">CLIENT</span>
+</div>
+<span class="text-xs text-[#A0AEC0] truncate">Apex Growth Workspace</span>
+</div>
+</div>
+<a class="text-[#A0AEC0] hover:text-white p-1 rounded-lg hover:bg-white/[0.06] transition-colors shrink-0" href="#" title="Logout">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+</a>
+</div>
+<div class="pt-1 text-center">
+<span class="text-[11px] text-[#A0AEC0]/60 tracking-wider flex items-center justify-center gap-1.5 font-medium">
+          Powered by <strong class="text-[#A0AEC0] font-semibold">BizzMoney</strong>
+</span>
+</div>
+</div>
+</aside>
+<div class="pl-[290px] pr-5 py-5 min-h-screen flex flex-col">
+<header class="h-[72px] glass-card px-6 flex items-center justify-between sticky top-5 z-40 mb-6">
+<div class="flex items-center gap-2">
+<span class="text-xs text-[#A0AEC0] font-medium tracking-wide uppercase">Apex Growth Client Workspace</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-[#A0AEC0] text-[18px] pointer-events-none">search</span>
+<input class="w-64 bg-black/25 text-white placeholder:text-[#A0AEC0] text-sm pl-10 pr-12 py-2 rounded-[12px] border border-white/10 focus:outline-none focus:border-[#0075FF] transition-all" placeholder="Search..." type="text"/>
+<span class="absolute right-3 px-1.5 py-0.5 rounded bg-white/[0.08] text-[#A0AEC0] text-[10px] font-semibold border border-white/[0.08] pointer-events-none">⌘K</span>
+</div>
+<button aria-label="Notifications" class="relative p-2 rounded-[10px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.06] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#0075FF] ring-2 ring-[#0B1437]"></span>
+</button>
+<button aria-label="Settings" class="p-2 rounded-[10px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.06] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<button aria-label="Profile" class="w-8 h-8 rounded-full bg-[#0075FF] flex items-center justify-center shrink-0 font-bold text-xs text-white shadow-[0_2px_8px_rgba(0,117,255,0.4)] hover:brightness-110 transition-all" type="button">
+          AV
+        </button>
+</div>
+</header>
+<main class="flex-1 flex flex-col gap-6 pt-[72px]"><div class="flex flex-col w-full gap-6">
+<!-- Top Builder Header & Stepper Card -->
+<section class="w-full rounded-xl bg-surface-container/70 backdrop-blur-xl p-5 shadow-xl flex flex-col gap-4">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container shrink-0 shadow-md">
+<span class="material-symbols-outlined text-[22px]">campaign</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2.5">
+<h1 class="font-headline-sm text-headline-sm text-on-surface truncate">Black Friday Early Access 2026</h1>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-high">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm text-tertiary">Saved as draft</span>
+</div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Northwind Outdoor · Meta Ads Orchestrator</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-all" type="button">
+          Save &amp; exit
+        </button>
+</div>
+</div>
+<!-- Stepper Navigation -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+<!-- Step 1 -->
+<div class="flex items-center gap-3 p-3 rounded-lg bg-surface-container-lowest/60">
+<div class="w-7 h-7 rounded-full bg-tertiary/20 flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">1. Campaign</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Meta · Sales Objective</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex items-center gap-3 p-3 rounded-lg bg-surface-container-lowest/60">
+<div class="w-7 h-7 rounded-full bg-tertiary/20 flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">2. Ad group</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">High-Intent · 1.2M audience</span>
+</div>
+</div>
+<!-- Step 3 (Active) -->
+<div class="flex items-center gap-3 p-3 rounded-lg bg-primary-container text-on-primary-container shadow-md">
+<div class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="font-label-md text-label-md font-bold">3</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-bold truncate">3. Ads</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-surface-container text-primary uppercase">Active</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-primary-container/80 truncate">Creative assets &amp; copy</span>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="flex items-center gap-3 p-3 rounded-lg bg-surface-container-lowest/30 opacity-60">
+<div class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center text-outline shrink-0">
+<span class="font-label-md text-label-md">4</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-outline truncate">4. Review &amp; publish</span>
+<span class="font-body-sm text-body-sm text-outline/80 truncate">Final validation</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3-Column Main Builder Area -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Column 1: Ad Group Inventory (Col Span 3) -->
+<div class="lg:col-span-3 flex flex-col gap-4">
+<div class="p-4 rounded-xl bg-surface-container/70 backdrop-blur-xl shadow-lg flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">layers</span>
+<h2 class="font-label-lg text-label-lg text-on-surface font-semibold">Ads in group</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">2 ads</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Configure distinct creative angles for real-time split testing.</p>
+<!-- Ad List -->
+<div class="flex flex-col gap-2.5 pt-1">
+<!-- Active Ad Item -->
+<div class="p-3 rounded-xl bg-surface-bright shadow-md flex flex-col gap-2 transition-all cursor-pointer">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container shrink-0">
+<span class="material-symbols-outlined text-[18px]">videocam</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Hero Jacket Dynamic Video</span>
+<span class="font-body-sm text-body-sm text-primary font-medium">Single Video · 1:1</span>
+</div>
+</div>
+<span class="w-5 h-5 rounded-full bg-tertiary-container/30 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm pt-1 bg-surface-container-lowest/40 px-2.5 py-1.5 rounded-lg">
+<span>Status: Active Draft</span>
+<span class="text-tertiary font-semibold">Ready</span>
+</div>
+</div>
+<!-- Secondary Ad Item -->
+<div class="p-3 rounded-xl bg-surface-container-low hover:bg-surface-container-high/60 transition-all cursor-pointer flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[18px]">image</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Lifestyle Winter Parka</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Single Image · 1:1</span>
+</div>
+</div>
+<span class="w-5 h-5 rounded-full bg-tertiary-container/30 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm pt-1 bg-surface-container-lowest/20 px-2.5 py-1.5 rounded-lg">
+<span>Status: Inactive Draft</span>
+<span class="text-on-surface-variant">Validated</span>
+</div>
+</div>
+</div>
+<!-- Add Ad Action Button -->
+<button class="w-full py-2.5 px-3 rounded-xl bg-surface-container-high/70 hover:bg-surface-container-highest text-primary font-label-md text-label-md flex items-center justify-center gap-2 transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+          Add ad variant
+        </button>
+</div>
+<!-- Quick Delivery Rules Note -->
+<div class="p-4 rounded-xl bg-surface-container/40 flex flex-col gap-2">
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span class="font-label-md text-label-md font-semibold">Budget Optimization</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Advantage+ creative dynamic variations will test headlines and primary copy across both active ad variants simultaneously.</p>
+</div>
+</div>
+<!-- Column 2: Selected Ad Customization Form (Col Span 5) -->
+<div class="lg:col-span-5 flex flex-col gap-5">
+<div class="p-6 rounded-xl bg-surface-container/70 backdrop-blur-xl shadow-xl flex flex-col gap-5">
+<!-- Ad Title Input -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant font-semibold" for="ad-name-input">Ad name</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest/80 text-on-surface font-body-md text-body-md rounded-lg px-3.5 py-2.5 focus:outline-none focus:bg-surface-container-lowest shadow-inner" id="ad-name-input" type="text" value="Hero Jacket Dynamic Video (1:1)"/>
+</div>
+</div>
+<!-- Format Selector -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant font-semibold">Ad format</label>
+<div class="grid grid-cols-3 gap-2.5">
+<!-- Format: Image -->
+<button class="flex flex-col items-center justify-center p-3 rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-all text-on-surface-variant gap-1.5" type="button">
+<span class="material-symbols-outlined text-[22px]">photo_library</span>
+<span class="font-label-sm text-label-sm">Single image</span>
+</button>
+<!-- Format: Video (Selected) -->
+<button class="flex flex-col items-center justify-center p-3 rounded-lg bg-primary-container text-on-primary-container font-semibold transition-all shadow-md gap-1.5" type="button">
+<span class="material-symbols-outlined text-[22px]">smart_display</span>
+<span class="font-label-sm text-label-sm">Single video</span>
+</button>
+<!-- Format: Carousel -->
+<button class="flex flex-col items-center justify-center p-3 rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-all text-on-surface-variant gap-1.5" type="button">
+<span class="material-symbols-outlined text-[22px]">view_carousel</span>
+<span class="font-label-sm text-label-sm">Carousel</span>
+</button>
+</div>
+</div>
+<!-- Media Selector from Creative Library -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface-variant font-semibold">Creative asset</label>
+<button class="font-label-sm text-label-sm text-primary hover:underline flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">folder_open</span>
+              Browse library
+            </button>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<!-- Creative 1: Selected Video -->
+<div class="relative rounded-lg overflow-hidden bg-surface-container-lowest p-1.5 flex flex-col gap-1.5 shadow-md">
+<div class="relative w-full aspect-square rounded-md overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="High quality professional outdoor apparel video capture showing extreme alpine winter down jacket in severe snowstorm with atmospheric lighting and cinematic contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8imjl5jUbjtIidctFrysF3JNJjFsTQ-5zGRJkYiwBQb4v5Rp39eCxvrsKPzZ_izJ8QfUUZ_OS1x6wbq4sftOeh2mdniBUB0E3le2_5xWpC1igrzrEavv24SxFibiOslTihkELjRlEivva0isl3gNqZoxeDo8STIL_nUSp4fcja3iEOe3_kGlMOfGOuv25SvdLZnB8WfdAq6PUAoVAYOBXjd9nwNxJbdEjhyew6dc"/>
+<div class="absolute inset-0 bg-background/30 flex items-center justify-center">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+</div>
+</div>
+<div class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur-md text-[10px] text-primary font-bold">
+                  Active
+                </div>
+</div>
+<div class="flex items-center justify-between px-1">
+<span class="font-label-sm text-label-sm text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">check_circle</span> 1:1 · 1080×1080
+                </span>
+</div>
+</div>
+<!-- Creative 2: Photo Available -->
+<div class="relative rounded-lg overflow-hidden bg-surface-container-lowest/60 p-1.5 flex flex-col gap-1.5 opacity-80 hover:opacity-100 transition-all cursor-pointer">
+<div class="relative w-full aspect-square rounded-md overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Dynamic snowboarding portrait of an athlete wearing a heavy technical mountaineering shell parka against bright sunlit snowy mountain slopes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCinWYYM4E131IFJgrUxnLCwW2H_FstM8pqrajOU3qkObPwvanvrRxVVXA3qHiZnhzjsYI7MOWk7TUtcqYzUNZDywwHDQE95_fxGvnRWVh9erx7ZMeO-fp-pVnR3wj-Yk1gY8SljplWq3yN1O_eYQHtzIpD8agOlIYGYqYjjlVwvLebznukxE1in8ve8ZqQfuM3diHizjnNCGN99DvRoWhrI4tTG3fLZQcwja2C1rU"/>
+</div>
+<div class="flex items-center justify-between px-1">
+<span class="font-label-sm text-label-sm text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">check_circle</span> 1:1 · 1080×1080
+                </span>
+</div>
+</div>
+<!-- Creative 3: Warning Aspect Ratio -->
+<div class="relative rounded-lg overflow-hidden bg-surface-container-lowest/40 p-1.5 flex flex-col gap-1.5 opacity-60 hover:opacity-90 transition-all cursor-pointer">
+<div class="relative w-full aspect-square rounded-md overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Wide panoramic vista of icy blue Scandinavian glacial mountain peaks under twilight aurora sky with expedition gear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPGT76878JmdApy30Wdaudd70x4lK4r3bt_tIs4PdTbARYaGqF9fkde3cDoz0RdMMIZKTlwGY4HbLG8zSacKiLVYjv4FI_j1SJOX5bNFscqpifyZ2pYuHP1TgMrSMEXKAea4cZtFCn5gUMXJM9IdsRagQQbPs_nvpqZTWyLgZ6dhUsvHG1iDBr9Z-1AZFYwApihJT_ASw7vqhfW-0TjOCyv8i6hAF5f7FZrnrtsyA"/>
+<div class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-surface-container-lowest/90 text-error font-label-sm text-[10px] font-semibold">
+                  16:9
+                </div>
+</div>
+<span class="font-label-sm text-label-sm text-error truncate px-1">Not optimal for Feeds</span>
+</div>
+<!-- Creative 4: Warning Resolution -->
+<div class="relative rounded-lg overflow-hidden bg-surface-container-lowest/40 p-1.5 flex flex-col gap-1.5 opacity-60 hover:opacity-90 transition-all cursor-pointer">
+<div class="relative w-full aspect-square rounded-md overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Graphic banner typography layout displaying seasonal retail promotional copy for Arctic thermal sportswear with frost textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBP88a1J9PEBtXpDxCyeBPhoQQ5kWeTfD7oPDu5cBdopeRODueLWjajYeH59QOHjAm7Ob345tG4fy_4u4XA47FO-dE384We0PkcSPSnIeJeO9gJecjvLO8YzhM2OkAET8KP_uFzm8dfECb_ASzflpCEcUcOiVXzihmf2hnd-PTypTZ_-Z6VOBG0xk86W_zLvtDO-tht-sBfvAilbGoW_EB3qAps1cwunGtS6VZeuFo"/>
+<div class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-surface-container-lowest/90 text-on-surface-variant font-label-sm text-[10px] font-semibold">
+                  9:16
+                </div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate px-1">Low resolution</span>
+</div>
+</div>
+</div>
+<!-- Primary Text -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface-variant font-semibold" for="primary-text-input">Primary text</label>
+<span class="font-label-sm text-label-sm text-outline tabular-nums" id="primary-char-count">154 / 280 characters</span>
+</div>
+<textarea class="w-full bg-surface-container-lowest/80 text-on-surface font-body-md text-body-md rounded-lg p-3 focus:outline-none focus:bg-surface-container-lowest transition-all shadow-inner leading-relaxed" id="primary-text-input" rows="3">Gear up for extreme cold. Our signature Arctic Series jackets are engineered with 100% recycled insulation. 25% off during Black Friday Early Access.</textarea>
+</div>
+<!-- Headline -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface-variant font-semibold" for="headline-input">Headline</label>
+<span class="font-label-sm text-label-sm text-outline tabular-nums" id="headline-char-count">30 / 40 characters</span>
+</div>
+<input class="w-full bg-surface-container-lowest/80 text-on-surface font-body-md text-body-md rounded-lg px-3.5 py-2.5 focus:outline-none focus:bg-surface-container-lowest shadow-inner" id="headline-input" type="text" value="Warmth Without Bulk — 25% Off"/>
+</div>
+<!-- Description -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant font-semibold" for="desc-input">Description</label>
+<input class="w-full bg-surface-container-lowest/80 text-on-surface font-body-md text-body-md rounded-lg px-3.5 py-2.5 focus:outline-none focus:bg-surface-container-lowest shadow-inner" id="desc-input" type="text" value="Free shipping &amp; 30-day hassle-free returns."/>
+</div>
+<!-- Destination URL & CTA Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant font-semibold">Call to action</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest/80 text-on-surface font-body-md text-body-md rounded-lg px-3.5 py-2.5 focus:outline-none focus:bg-surface-container-lowest shadow-inner appearance-none cursor-pointer" id="cta-select">
+<option selected="" value="Shop Now">Shop Now</option>
+<option value="Learn More">Learn More</option>
+<option value="Sign Up">Sign Up</option>
+<option value="Order Now">Order Now</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant font-semibold" for="website-url-input">Website URL</label>
+<input class="w-full bg-surface-container-lowest/80 text-on-surface font-body-md text-body-md rounded-lg px-3.5 py-2.5 focus:outline-none focus:bg-surface-container-lowest shadow-inner truncate" id="website-url-input" type="url" value="https://northwindoutdoor.com/collections/winter-sale"/>
+</div>
+</div>
+<!-- Tracking & UTM Accordion -->
+<details class="group rounded-lg bg-surface-container-lowest/50 overflow-hidden">
+<summary class="flex items-center justify-between p-3.5 cursor-pointer list-none select-none hover:bg-surface-container-lowest/80 transition-colors">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-secondary">tune</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Tracking &amp; UTM Parameters</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] transition-transform duration-200 group-open:rotate-180">expand_more</span>
+</summary>
+<div class="p-3.5 pt-1 flex flex-col gap-3 font-body-sm text-body-sm text-on-surface-variant">
+<div class="p-2.5 rounded-lg bg-surface-container-lowest text-xs text-primary font-mono select-all overflow-x-auto">
+              utm_source=meta&amp;utm_medium=paid_social&amp;utm_campaign=black_friday_early_access_2026&amp;utm_content=hero_jacket_video_1x1
+            </div>
+<div class="flex items-center justify-between text-outline">
+<span>Pixel active: Northwind Conversions API (ID: 8849-21)</span>
+<span class="text-tertiary flex items-center gap-1 font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Verified
+              </span>
+</div>
+</div>
+</details>
+</div>
+</div>
+<!-- Column 3: Smartphone Live Ad Preview (Col Span 4) -->
+<div class="lg:col-span-4 flex flex-col gap-4">
+<div class="p-5 rounded-xl bg-surface-container/70 backdrop-blur-xl shadow-xl flex flex-col items-center gap-4">
+<!-- Preview Mode Segmented Switch -->
+<div class="w-full flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant font-semibold">Live Preview</span>
+<div class="flex items-center p-1 rounded-lg bg-surface-container-lowest gap-1">
+<button class="px-3 py-1 rounded-md bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold shadow-sm" type="button">
+              Feed
+            </button>
+<button class="px-3 py-1 rounded-md hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm" type="button">
+              Stories &amp; Reels
+            </button>
+</div>
+</div>
+<!-- Neutral Smartphone Frame -->
+<div class="w-full max-w-[340px] rounded-[36px] bg-[#020514] p-3 shadow-2xl relative">
+<!-- Notch bar -->
+<div class="w-full flex items-center justify-between px-4 pt-1 pb-2">
+<span class="text-[11px] font-bold text-on-surface tracking-tight">9:41</span>
+<div class="w-16 h-4 rounded-full bg-surface-container-lowest flex items-center justify-center">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-container-high"></span>
+</div>
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[13px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[13px]">wifi</span>
+<span class="material-symbols-outlined text-[13px]">battery_full</span>
+</div>
+</div>
+<!-- Smartphone Inner Feed Screen -->
+<div class="w-full rounded-[24px] bg-surface-container-lowest overflow-hidden flex flex-col">
+<!-- Meta Sponsored Post Header -->
+<div class="p-3 flex items-center justify-between">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-xs shrink-0 shadow-inner">
+                  NW
+                </div>
+<div class="flex flex-col min-w-0 leading-tight">
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-label-sm text-on-surface font-bold truncate">Northwind Outdoor</span>
+<span class="material-symbols-outlined text-primary text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="text-[10px] text-on-surface-variant flex items-center gap-1">
+                    Sponsored · <span class="material-symbols-outlined text-[10px]">public</span>
+</span>
+</div>
+</div>
+<button class="text-on-surface-variant" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</div>
+<!-- Ad Copy Display (Mirrors Input Live) -->
+<div class="px-3 pb-2.5">
+<p class="text-[12px] leading-snug text-on-surface" id="preview-primary-text">Gear up for extreme cold. Our signature Arctic Series jackets are engineered with 100% recycled insulation. 25% off during Black Friday Early Access.</p>
+</div>
+<!-- Ad Creative Visual -->
+<div class="relative w-full aspect-square bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Cinematic close-up of a mountaineer wearing an insulated technical parka in heavy mountain snow with ambient arctic blue lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfk5dHNystGgnLQQOlqfPOEqaDBF6PKmjeM2BMc1Ao111Hu3OrVzhialSbgURITKMNMPcQiY_-F_n0T23vQe2AK1Rl1mml3WyQu1hwGj9bLcZJghAeSxe9qbiSHmoeSXWz3OUiyjnu3Up5PYolnhFi7iQvwnacVi6go-KQMImKcEr_RTVcI65nULAByEuf50rYRyEqPiPqSRV0FwUl1xzF8ON9w87MLUs5AxxbrZA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent"></div>
+<!-- Video Controls Mock -->
+<div class="absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full bg-surface-container-lowest/80 backdrop-blur-md flex items-center justify-center text-on-surface shadow-md">
+<span class="material-symbols-outlined text-[15px]">volume_up</span>
+</div>
+<div class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-surface-container-lowest/70 backdrop-blur-md text-[10px] font-mono text-on-surface">
+                0:18
+              </div>
+</div>
+<!-- CTA Bottom Action Banner Inside Mockup -->
+<div class="p-3 bg-surface-container flex items-center justify-between gap-2 border-t border-surface-container-high/40">
+<div class="flex flex-col min-w-0">
+<span class="text-[9px] uppercase tracking-wider text-outline font-semibold truncate">NORTHWINDOUTDOOR.COM</span>
+<span class="text-[12px] font-bold text-on-surface leading-tight truncate" id="preview-headline">Warmth Without Bulk — 25% Off</span>
+<span class="text-[10px] text-on-surface-variant truncate" id="preview-desc">Free shipping &amp; 30-day hassle-free returns.</span>
+</div>
+<button class="px-3 py-1.5 rounded-md bg-primary-container text-on-primary-container text-[11px] font-bold uppercase tracking-wider shrink-0 shadow-sm" id="preview-cta-btn" type="button">
+                Shop Now
+              </button>
+</div>
+<!-- Post Engagement Mock Row -->
+<div class="p-2.5 flex items-center justify-between text-on-surface-variant bg-surface-container-lowest">
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[15px] text-secondary">thumb_up</span> 1.4K
+                </span>
+<span class="flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[15px]">mode_comment</span> 86
+                </span>
+<span class="flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[15px]">share</span> 42
+                </span>
+</div>
+<span class="material-symbols-outlined text-[15px]">bookmark_border</span>
+</div>
+</div>
+</div>
+<!-- Compliance & Spec Check Tag -->
+<div class="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container-low text-xs">
+<span class="text-tertiary flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[15px]">verified_user</span> Policy Compliant
+          </span>
+<span class="text-on-surface-variant">Aspect ratio: 1:1 Square</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Floating Navigation Footer -->
+<footer class="w-full p-4 rounded-xl bg-surface-container/90 backdrop-blur-xl shadow-2xl flex items-center justify-between sticky bottom-5 z-30">
+<button class="px-5 py-2.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md flex items-center gap-2 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+      Back to Ad Group
+    </button>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-all" type="button">
+        Save draft
+      </button>
+<button class="px-6 py-2.5 rounded-lg bg-primary-container hover:brightness-110 text-on-primary-container font-label-md text-label-md font-semibold flex items-center gap-2 shadow-lg transition-all" type="button">
+<span>Continue to Review</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</footer>
+</div>
+<script>
+  // Dynamic Real-time preview sync
+  const primaryTextInput = document.getElementById('primary-text-input');
+  const headlineInput = document.getElementById('headline-input');
+  const descInput = document.getElementById('desc-input');
+  const ctaSelect = document.getElementById('cta-select');
+
+  const previewPrimaryText = document.getElementById('preview-primary-text');
+  const previewHeadline = document.getElementById('preview-headline');
+  const previewDesc = document.getElementById('preview-desc');
+  const previewCtaBtn = document.getElementById('preview-cta-btn');
+
+  const primaryCharCount = document.getElementById('primary-char-count');
+  const headlineCharCount = document.getElementById('headline-char-count');
+
+  if (primaryTextInput && previewPrimaryText && primaryCharCount) {
+    primaryTextInput.addEventListener('input', (e) => {
+      const val = e.target.value;
+      previewPrimaryText.textContent = val || 'Your primary ad copy will show here...';
+      primaryCharCount.textContent = `${val.length} / 280 characters`;
+    });
+  }
+
+  if (headlineInput && previewHeadline && headlineCharCount) {
+    headlineInput.addEventListener('input', (e) => {
+      const val = e.target.value;
+      previewHeadline.textContent = val || 'Campaign Headline';
+      headlineCharCount.textContent = `${val.length} / 40 characters`;
+    });
+  }
+
+  if (descInput && previewDesc) {
+    descInput.addEventListener('input', (e) => {
+      previewDesc.textContent = e.target.value || 'Link description text';
+    });
+  }
+
+  if (ctaSelect && previewCtaBtn) {
+    ctaSelect.addEventListener('change', (e) => {
+      previewCtaBtn.textContent = e.target.value;
+    });
+  }
+</script></main>
+</div>
+</div>
+</body></html>

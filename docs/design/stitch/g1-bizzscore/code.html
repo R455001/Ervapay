@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard_client" name="shell-type"/>
+<title>Apex Growth - Client Portal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "tertiary-container": "#00a56a",
+          "error": "#ffb4ab",
+          "surface": "#0c112c",
+          "surface-container-high": "#232844",
+          "surface-tint": "#afc6ff",
+          "on-tertiary-container": "#00311c",
+          "on-tertiary": "#003921",
+          "surface-container": "#191e39",
+          "outline-variant": "#414755",
+          "primary-container": "#518dff",
+          "outline": "#8b90a1",
+          "secondary": "#88e4ff",
+          "inverse-surface": "#dee1ff",
+          "on-primary": "#002d6c",
+          "on-secondary": "#003641",
+          "background": "#0c112c",
+          "on-surface": "#dee1ff",
+          "tertiary": "#4fdf99",
+          "primary-fixed-dim": "#afc6ff",
+          "surface-container-highest": "#2e334f",
+          "on-primary-fixed": "#001a43",
+          "tertiary-fixed": "#6ffcb4",
+          "on-secondary-fixed-variant": "#004e5e",
+          "tertiary-fixed-dim": "#4fdf99",
+          "on-tertiary-fixed-variant": "#005232",
+          "surface-dim": "#0c112c",
+          "on-secondary-container": "#005363",
+          "on-error-container": "#ffdad6",
+          "primary": "#afc6ff",
+          "surface-bright": "#323754",
+          "on-error": "#690005",
+          "surface-container-lowest": "#070c27",
+          "on-tertiary-fixed": "#002111",
+          "error-container": "#93000a",
+          "inverse-on-surface": "#2a2f4b",
+          "surface-variant": "#2e334f",
+          "on-primary-fixed-variant": "#004397",
+          "inverse-primary": "#0059c6",
+          "secondary-container": "#00cdf2",
+          "on-surface-variant": "#c1c6d7",
+          "surface-container-low": "#141a35",
+          "secondary-fixed-dim": "#2ad8fe",
+          "on-background": "#dee1ff",
+          "on-primary-container": "#00275f",
+          "primary-fixed": "#d9e2ff",
+          "on-secondary-fixed": "#001f27",
+          "secondary-fixed": "#b0ecff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-lg": "1.5rem",
+          "space-xl": "2rem",
+          "space-xs": "0.25rem",
+          "gutter": "1.5rem",
+          "space-sm": "0.5rem",
+          "space-md": "1rem",
+          "margin": "2rem"
+        },
+        "fontFamily": {
+          "headline-xl": ["Plus Jakarta Sans"],
+          "headline-lg": ["Plus Jakarta Sans"],
+          "body-sm": ["Plus Jakarta Sans"],
+          "label-lg": ["Plus Jakarta Sans"],
+          "body-md": ["Plus Jakarta Sans"],
+          "headline-md": ["Plus Jakarta Sans"],
+          "label-md": ["Plus Jakarta Sans"],
+          "headline-sm": ["Plus Jakarta Sans"],
+          "body-lg": ["Plus Jakarta Sans"],
+          "label-sm": ["Plus Jakarta Sans"]
+        },
+        "fontSize": {
+          "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+          "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+          "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+          "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+          "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+          "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+          "headline-sm": ["18px", {"lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600"}],
+          "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+          "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+        }
+      }
+    }
+  };
+</script>
+<style>
+  @layer base {
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-feature-settings: 'tnum' on, 'lnum' on;
+    }
+    body {
+      overscroll-behavior: none;
+    }
+  }
+  ::-webkit-scrollbar {
+    display: none;
+  }
+  .glass-card {
+    background-color: rgba(11, 20, 55, 0.64);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+  }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+  }
+</style>
+</head>
+<body class="bg-[#060B26] text-white min-h-screen relative selection:bg-[#0075FF] selection:text-white antialiased">
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute -top-[10%] left-[8%] w-[550px] h-[550px] rounded-full bg-[#0075FF]/20 blur-[130px]"></div>
+<div class="absolute top-[28%] right-[8%] w-[650px] h-[650px] rounded-full bg-[#0075FF]/15 blur-[150px]"></div>
+<div class="absolute -bottom-[10%] left-[22%] w-[600px] h-[600px] rounded-full bg-[#0075FF]/18 blur-[140px]"></div>
+</div>
+<div class="relative z-10 w-full min-h-screen">
+<aside class="fixed left-5 top-5 bottom-5 w-[260px] z-50 flex flex-col glass-card overflow-hidden">
+<div class="px-5 pt-6 pb-4 flex flex-col gap-1 border-b border-white/[0.06]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-[12px] bg-gradient-to-tr from-[#0075FF] to-[#2CD9FF] flex items-center justify-center shrink-0 shadow-[0_4px_14px_rgba(0,117,255,0.45)]">
+<span class="font-bold text-lg text-white tracking-tight">AG</span>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-base text-white tracking-tight">Apex Growth</span>
+<span class="text-[10px] text-[#A0AEC0] uppercase tracking-wider font-semibold">Client Portal</span>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-4 py-3">
+<nav class="flex flex-col gap-1.5" data-active-classes="bg-[#0075FF] text-white font-semibold shadow-[0_4px_14px_rgba(0,117,255,0.45)]">
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="client-home" href="#">Home</a>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="client-wallet" href="#">Wallet</a>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="client-cards" href="#">Cards</a>
+<div class="pt-2 pb-1">
+<span class="px-3.5 text-[10px] uppercase font-bold tracking-wider text-[#A0AEC0]/70">Ads Management</span>
+</div>
+<a class="flex items-center px-3.5 py-2 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all pl-5" data-path="client-ads-campaigns" href="#">Campaigns</a>
+<a class="flex items-center px-3.5 py-2 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all pl-5" data-path="client-ads-accounts" href="#">Ad Accounts</a>
+<a class="flex items-center px-3.5 py-2 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all pl-5" data-path="client-ads-creatives" href="#">Creatives</a>
+<a class="flex items-center px-3.5 py-2 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all pl-5" data-path="client-ads-rules" href="#">Rules</a>
+<a class="flex items-center px-3.5 py-2 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all pl-5" data-path="client-ads-reports" href="#">Reports</a>
+<div class="pt-2 pb-1">
+<span class="px-3.5 text-[10px] uppercase font-bold tracking-wider text-[#A0AEC0]/70">Finance</span>
+</div>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="client-credit" href="#">Credit</a>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="client-billing" href="#">Billing</a>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="client-team" href="#">Team</a>
+</nav>
+</div>
+<div class="p-3.5 flex flex-col gap-2.5">
+<div class="flex items-center justify-between p-2 rounded-[14px] bg-white/[0.03] border border-white/[0.05]">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-full bg-[#0075FF] flex items-center justify-center shrink-0 font-bold text-xs text-white shadow-[0_2px_8px_rgba(0,117,255,0.4)]">
+            AV
+          </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-sm font-semibold text-white truncate">Alex Vance</span>
+<span class="px-1.5 py-0.5 rounded bg-[#0075FF]/25 text-[#0075FF] text-[9px] font-bold uppercase tracking-wider">CLIENT</span>
+</div>
+<span class="text-xs text-[#A0AEC0] truncate">Apex Growth Workspace</span>
+</div>
+</div>
+<a class="text-[#A0AEC0] hover:text-white p-1 rounded-lg hover:bg-white/[0.06] transition-colors shrink-0" href="#" title="Logout">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+</a>
+</div>
+<div class="pt-1 text-center">
+<span class="text-[11px] text-[#A0AEC0]/60 tracking-wider flex items-center justify-center gap-1.5 font-medium">
+          Powered by <strong class="text-[#A0AEC0] font-semibold">BizzMoney</strong>
+</span>
+</div>
+</div>
+</aside>
+<div class="pl-[290px] pr-5 py-5 min-h-screen flex flex-col">
+<header class="h-[72px] glass-card px-6 flex items-center justify-between sticky top-5 z-40 mb-6">
+<div class="flex items-center gap-2">
+<span class="text-xs text-[#A0AEC0] font-medium tracking-wide uppercase">Apex Growth Client Workspace</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-[#A0AEC0] text-[18px] pointer-events-none">search</span>
+<input class="w-64 bg-black/25 text-white placeholder:text-[#A0AEC0] text-sm pl-10 pr-12 py-2 rounded-[12px] border border-white/10 focus:outline-none focus:border-[#0075FF] transition-all" placeholder="Search..." type="text"/>
+<span class="absolute right-3 px-1.5 py-0.5 rounded bg-white/[0.08] text-[#A0AEC0] text-[10px] font-semibold border border-white/[0.08] pointer-events-none">⌘K</span>
+</div>
+<button aria-label="Notifications" class="relative p-2 rounded-[10px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.06] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#0075FF] ring-2 ring-[#0B1437]"></span>
+</button>
+<button aria-label="Settings" class="p-2 rounded-[10px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.06] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<button aria-label="Profile" class="w-8 h-8 rounded-full bg-[#0075FF] flex items-center justify-center shrink-0 font-bold text-xs text-white shadow-[0_2px_8px_rgba(0,117,255,0.4)] hover:brightness-110 transition-all" type="button">
+          AV
+        </button>
+</div>
+</header>
+<main class="flex-1 flex flex-col gap-6 pt-[72px]"><div class="flex flex-col w-full">
+<!-- Top Navigation Sub-Tabs & View Header -->
+<div class="flex flex-col gap-6 mb-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-secondary text-label-sm uppercase tracking-wider font-semibold">Financial Diagnostics</span>
+<span class="text-outline text-label-sm">•</span>
+<span class="text-on-surface-variant text-label-sm font-medium">Clara Jensen (Northwind Outdoor)</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-white tracking-tight">Your BizzScore</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-1">
+          Daily calculated credit health based on your campaign performance, credit discipline, and ad channel stability.
+        </p>
+</div>
+<!-- Live Sync Pill & Action -->
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-surface-container-high/80 border border-white/5 backdrop-blur-md">
+<span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_#4fdf99] animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider">Synchronized 14m ago</span>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-white font-label-md text-label-md transition-all border border-white/10 hover:border-primary/40 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">history</span>
+          Audit Log
+        </button>
+</div>
+</div>
+<!-- Segmented Filter Tabs -->
+<div class="flex items-center gap-1.5 p-1 rounded-xl bg-surface-container-lowest/80 border border-white/[0.06] w-fit backdrop-blur-lg">
+<button class="flex items-center gap-2 px-5 py-2 rounded-lg bg-primary-container text-white font-label-md text-label-md shadow-[0_4px_16px_rgba(0,117,255,0.4)] transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">speed</span>
+        Your BizzScore
+      </button>
+<button class="flex items-center gap-2 px-5 py-2 rounded-lg text-on-surface-variant hover:text-white hover:bg-white/[0.04] font-label-md text-label-md transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+        Credit
+      </button>
+</div>
+</div>
+<!-- Primary Grid: Gauge Hero + Quick Tier Snapshot -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
+<!-- Hero Gauge Card (7 Columns) -->
+<div class="lg:col-span-7 rounded-[20px] bg-[#0B1437]/75 backdrop-blur-xl border border-white/10 p-7 relative overflow-hidden flex flex-col justify-between shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+<!-- Ambient Glow Behind Gauge -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-2/3 w-80 h-80 rounded-full bg-primary/15 blur-[90px] pointer-events-none"></div>
+<div class="flex items-center justify-between z-10">
+<div>
+<span class="text-label-md font-label-md text-outline tracking-wider uppercase">Active Evaluation</span>
+<h2 class="text-headline-sm font-headline-sm text-white">Composite Credit Score</h2>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full bg-tertiary-container/20 border border-tertiary/30 text-tertiary font-label-sm text-label-sm uppercase tracking-wider flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+            Updated today
+          </span>
+<span class="px-3 py-1 rounded-full bg-secondary-container/15 border border-secondary/25 text-secondary font-label-sm text-label-sm font-semibold">
+            8 points to Excellent
+          </span>
+</div>
+</div>
+<!-- Custom Semi-Circular Gauge Visualizer -->
+<div class="relative w-full max-w-md mx-auto my-4 flex flex-col items-center justify-center z-10">
+<svg class="w-full max-w-[380px] h-[210px] overflow-visible" viewbox="0 0 320 180">
+<defs>
+<!-- Gauge Track Gradient -->
+<lineargradient id="gaugeGradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#E31A1A"></stop>
+<stop offset="30%" stop-color="#F59E0B"></stop>
+<stop offset="65%" stop-color="#0EA5C9"></stop>
+<stop offset="90%" stop-color="#0075FF"></stop>
+<stop offset="100%" stop-color="#01B574"></stop>
+</lineargradient>
+<!-- Arc Glow Filter -->
+<filter height="140%" id="neonGlow" width="140%" x="-20%" y="-20%">
+<fegaussianblur result="blur" stddeviation="3"></fegaussianblur>
+<fecomposite in="SourceGraphic" in2="blur" operator="over"></fecomposite>
+</filter>
+</defs>
+<!-- Outer Reference Arc (Track background) -->
+<path d="M 30 160 A 130 130 0 0 1 290 160" fill="none" stroke="rgba(255,255,255,0.08)" stroke-linecap="round" stroke-width="14"></path>
+<!-- Active Filled Arc: 742 / 900 (approx 73.6% of 180 deg) -->
+<path d="M 30 160 A 130 130 0 0 1 290 160" fill="none" filter="url(#neonGlow)" stroke="url(#gaugeGradient)" stroke-dasharray="408.4" stroke-dashoffset="106" stroke-linecap="round" stroke-width="14"></path>
+<!-- Score Bracket Tick Mark Indicators -->
+<!-- 300 (0%), 550 (41%), 650 (58%), 750 (75%), 900 (100%) -->
+<line stroke="#8b90a1" stroke-linecap="round" stroke-width="1.5" x1="30" x2="22" y1="160" y2="160"></line>
+<line stroke="#8b90a1" stroke-linecap="round" stroke-width="1.5" x1="108" x2="101" y1="52" y2="46"></line>
+<line stroke="#8b90a1" stroke-linecap="round" stroke-width="1.5" x1="160" x2="160" y1="30" y2="22"></line>
+<line stroke="#8b90a1" stroke-linecap="round" stroke-width="1.5" x1="228" x2="235" y1="62" y2="57"></line>
+<line stroke="#8b90a1" stroke-linecap="round" stroke-width="1.5" x1="290" x2="298" y1="160" y2="160"></line>
+<!-- Subtle Radial Needle / Indicator at 742 (Angle ~ -47deg relative to vertical) -->
+<g transform="translate(160, 160) rotate(42.5)">
+<line opacity="0.9" stroke="#FFFFFF" stroke-linecap="round" stroke-width="2.5" x1="0" x2="0" y1="0" y2="-120"></line>
+<circle cx="0" cy="-120" fill="#0075FF" r="5" stroke="#FFFFFF" stroke-width="2"></circle>
+<circle cx="0" cy="0" fill="#141a35" r="8" stroke="#FFFFFF" stroke-width="2"></circle>
+</g>
+<!-- Extremity Range Labels -->
+<text fill="#8b90a1" font-family="Plus Jakarta Sans" font-size="11" font-weight="600" text-anchor="middle" x="30" y="178">300</text>
+<text fill="#8b90a1" font-family="Plus Jakarta Sans" font-size="11" font-weight="600" text-anchor="middle" x="290" y="178">900</text>
+</svg>
+<!-- Dynamic Numeric Score Center Display -->
+<div class="flex flex-col items-center -mt-16 text-center select-none">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-xl text-[58px] leading-tight text-white font-bold tracking-tight" style="font-feature-settings: 'tnum' on, 'lnum' on;">
+              742
+            </span>
+<span class="font-label-md text-label-md text-outline">/ 900</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/15 border border-secondary/30 mt-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md text-secondary font-bold uppercase tracking-wide">Good Standing</span>
+</div>
+</div>
+</div>
+<!-- Score Tier Badges Bar -->
+<div class="grid grid-cols-4 gap-2 pt-5 border-t border-white/[0.08] z-10">
+<div class="flex flex-col items-center p-2 rounded-xl bg-white/[0.02]">
+<span class="text-label-sm font-label-sm text-outline">Building</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant font-semibold mt-0.5">300–549</span>
+</div>
+<div class="flex flex-col items-center p-2 rounded-xl bg-white/[0.02]">
+<span class="text-label-sm font-label-sm text-outline">Fair</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant font-semibold mt-0.5">550–649</span>
+</div>
+<div class="flex flex-col items-center p-2 rounded-xl bg-secondary/10 border border-secondary/30 shadow-[0_0_12px_rgba(14,165,201,0.2)]">
+<span class="text-label-sm font-label-sm text-secondary font-bold">Good</span>
+<span class="text-body-sm font-body-sm text-white font-bold mt-0.5">650–749</span>
+</div>
+<div class="flex flex-col items-center p-2 rounded-xl bg-white/[0.02]">
+<span class="text-label-sm font-label-sm text-outline">Excellent</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant font-semibold mt-0.5">750–900</span>
+</div>
+</div>
+</div>
+<!-- Agency Relationship & Summary Widget (5 Columns) -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Credit Power Card -->
+<div class="rounded-[20px] bg-[#0B1437]/75 backdrop-blur-xl border border-white/10 p-6 relative overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+<div class="flex items-center justify-between mb-4">
+<span class="text-label-md font-label-md text-outline uppercase tracking-wider">Credit Capacity</span>
+<span class="w-8 h-8 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</span>
+</div>
+<div class="flex flex-col mb-4">
+<div class="flex items-baseline gap-2">
+<span class="text-headline-lg font-headline-lg text-white font-bold" style="font-feature-settings: 'tnum' on, 'lnum' on;">$85,000</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Approved Facility</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">
+            $28,900 current ad spend drawn (34% utilization). Repayments settle on a 7-day cycle.
+          </p>
+</div>
+<!-- Mini Progress Bar for Utilization -->
+<div class="w-full bg-white/[0.08] h-2 rounded-full overflow-hidden mb-3">
+<div class="bg-gradient-to-r from-primary to-secondary h-full rounded-full" style="width: 34%;"></div>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm text-outline pt-2 border-t border-white/[0.06]">
+<span>Available to draw</span>
+<span class="text-white font-semibold" style="font-feature-settings: 'tnum' on, 'lnum' on;">$56,100</span>
+</div>
+</div>
+<!-- Agency Credit Decision Note -->
+<div class="rounded-[20px] bg-gradient-to-br from-[#0B1437]/90 to-[#141a35]/90 backdrop-blur-xl border border-primary/20 p-6 flex flex-col justify-between relative shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-xl bg-[#0075FF]/20 border border-[#0075FF]/40 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[20px]">corporate_fare</span>
+</div>
+<div>
+<h3 class="text-label-lg font-label-lg text-white">Agency Underwriting Notice</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1 leading-relaxed">
+              Apex Growth uses your daily BizzScore to dynamically adjust credit ceilings and repayment buffers. Reaching <span class="text-secondary font-semibold">750 (Excellent)</span> unlocks expanded credit facilities up to $120,000.
+            </p>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-outline">Next Facility Review</span>
+<span class="text-label-sm font-label-sm text-white font-semibold">Nov 28</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Middle Section: Score History (6-Month Trendline) -->
+<div class="rounded-[20px] bg-[#0B1437]/75 backdrop-blur-xl border border-white/10 p-6 mb-6 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="text-headline-sm font-headline-sm text-white">Score History</h2>
+<span class="px-2 py-0.5 rounded bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm font-semibold">+62 pts over 6 mos</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Continuous tracking from account genesis to present day.</p>
+</div>
+<!-- Legend -->
+<div class="flex items-center gap-4 text-label-sm font-label-sm text-outline">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-0.5 bg-[#0075FF]"></span>
+<span>BizzScore</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary/30 border border-secondary"></span>
+<span>Evaluation Anchor</span>
+</div>
+</div>
+</div>
+<!-- History Chart Visualizer -->
+<div class="relative w-full h-[240px] pt-4">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 800 200">
+<defs>
+<!-- Score Trend Area Gradient -->
+<lineargradient id="scoreAreaGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#0075FF" stop-opacity="0.32"></stop>
+<stop offset="100%" stop-color="#0075FF" stop-opacity="0.0"></stop>
+</lineargradient>
+<!-- Zone Fill Gradients for Background Bands -->
+<lineargradient id="bandExcellent" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0%" stop-color="rgba(1, 181, 116, 0.05)"></stop>
+<stop offset="100%" stop-color="rgba(1, 181, 116, 0.01)"></stop>
+</lineargradient>
+</defs>
+<!-- Subtle Band Zones Background -->
+<!-- Excellent Band (750-900) -> top Y: 0 to 50 -->
+<rect fill="url(#bandExcellent)" height="50" width="800" x="0" y="0"></rect>
+<line stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" x1="0" x2="800" y1="50" y2="50"></line>
+<text fill="#4fdf99" font-family="Plus Jakarta Sans" font-size="9" opacity="0.6" text-anchor="end" x="790" y="42">750 (Excellent threshold)</text>
+<!-- Good Band (650-749) -> Y: 50 to 125 -->
+<rect fill="rgba(14, 165, 201, 0.02)" height="75" width="800" x="0" y="50"></rect>
+<line stroke="rgba(255,255,255,0.04)" stroke-dasharray="4 4" x1="0" x2="800" y1="125" y2="125"></line>
+<text fill="#88e4ff" font-family="Plus Jakarta Sans" font-size="9" opacity="0.5" text-anchor="end" x="790" y="118">650 (Good)</text>
+<!-- Fair Band (550-649) -> Y: 125 to 190 -->
+<line stroke="rgba(255,255,255,0.03)" x1="0" x2="800" y1="190" y2="190"></line>
+<!-- Area Fill under curve -->
+<!-- Coordinates mapped across June -> Nov:
+             Jun: (30, 110) [680]
+             Jul: (180, 102) [692]
+             Aug: (330, 94)  [704]
+             Sep: (480, 85)  [716]
+             Oct: (630, 72)  [730]
+             Nov: (770, 56)  [742]
+        -->
+<path d="M 30 110 
+                 C 105 106, 120 102, 180 102 
+                 C 255 102, 270 94, 330 94 
+                 C 405 94, 420 85, 480 85 
+                 C 555 85, 570 72, 630 72 
+                 C 700 72, 720 56, 770 56 
+                 L 770 200 L 30 200 Z" fill="url(#scoreAreaGradient)"></path>
+<!-- The Glowing Line Stroke -->
+<path d="M 30 110 
+                 C 105 106, 120 102, 180 102 
+                 C 255 102, 270 94, 330 94 
+                 C 405 94, 420 85, 480 85 
+                 C 555 85, 570 72, 630 72 
+                 C 700 72, 720 56, 770 56" fill="none" stroke="#0075FF" stroke-linecap="round" stroke-width="3"></path>
+<!-- Data Points along path -->
+<g>
+<!-- Jun -->
+<circle cx="30" cy="110" fill="#0B1437" r="4.5" stroke="#0075FF" stroke-width="2.5"></circle>
+<text fill="#c1c6d7" font-family="Plus Jakarta Sans" font-size="10" font-weight="600" text-anchor="middle" x="30" y="98">680</text>
+<!-- Jul -->
+<circle cx="180" cy="102" fill="#0B1437" r="4.5" stroke="#0075FF" stroke-width="2.5"></circle>
+<text fill="#c1c6d7" font-family="Plus Jakarta Sans" font-size="10" font-weight="600" text-anchor="middle" x="180" y="90">692</text>
+<!-- Aug -->
+<circle cx="330" cy="94" fill="#0B1437" r="4.5" stroke="#0075FF" stroke-width="2.5"></circle>
+<text fill="#c1c6d7" font-family="Plus Jakarta Sans" font-size="10" font-weight="600" text-anchor="middle" x="330" y="82">704</text>
+<!-- Sep -->
+<circle cx="480" cy="85" fill="#0B1437" r="4.5" stroke="#0075FF" stroke-width="2.5"></circle>
+<text fill="#c1c6d7" font-family="Plus Jakarta Sans" font-size="10" font-weight="600" text-anchor="middle" x="480" y="73">716</text>
+<!-- Oct -->
+<circle cx="630" cy="72" fill="#0B1437" r="4.5" stroke="#0075FF" stroke-width="2.5"></circle>
+<text fill="#c1c6d7" font-family="Plus Jakarta Sans" font-size="10" font-weight="600" text-anchor="middle" x="630" y="60">730</text>
+<!-- Nov (Current) -->
+<circle cx="770" cy="56" fill="#0075FF" r="6" stroke="#FFFFFF" stroke-width="2.5"></circle>
+<circle cx="770" cy="56" fill="none" opacity="0.5" r="11" stroke="#0075FF" stroke-width="1.5"></circle>
+<text fill="#FFFFFF" font-family="Plus Jakarta Sans" font-size="12" font-weight="700" text-anchor="middle" x="770" y="42">742</text>
+</g>
+</svg>
+<!-- X-Axis Labels -->
+<div class="flex items-center justify-between text-label-md font-label-md text-outline mt-3 px-2">
+<span>Jun</span>
+<span>Jul</span>
+<span>Aug</span>
+<span>Sep</span>
+<span>Oct</span>
+<span class="text-white font-bold">Nov (Current)</span>
+</div>
+</div>
+</div>
+<!-- Bottom Two-Column Split: Factor Breakdown + Actionable Strategies -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Factor Drivers List (7 Columns) -->
+<div class="lg:col-span-7 rounded-[20px] bg-[#0B1437]/75 backdrop-blur-xl border border-white/10 p-6 shadow-[0_8px_32px_rgba(0,0,0,0.4)] flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-white">What makes your score</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">6 deterministic vectors weighted by institutional underwriting standards.</p>
+</div>
+<span class="text-label-sm font-label-sm px-2.5 py-1 rounded bg-white/[0.04] text-outline border border-white/[0.06]">100% Weight</span>
+</div>
+<!-- 6 Factor Rows -->
+<div class="flex flex-col gap-4 mt-5">
+<!-- Factor 1: On-time Repayments -->
+<div class="p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.04] transition-colors border border-white/[0.03]">
+<div class="flex items-center justify-between gap-3 mb-1.5">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-white font-semibold">On-time repayments</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#0075FF]/20 text-primary">30% weight</span>
+</div>
+<span class="text-label-sm font-label-sm text-tertiary font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Excellent
+              </span>
+</div>
+<div class="w-full bg-white/[0.06] h-1.5 rounded-full overflow-hidden mb-1.5">
+<div class="bg-tertiary h-full rounded-full" style="width: 100%;"></div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+              All 6 repayments on time across weekly auto-clearing cycles.
+            </p>
+</div>
+<!-- Factor 2: Campaign Results -->
+<div class="p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.04] transition-colors border border-white/[0.03]">
+<div class="flex items-center justify-between gap-3 mb-1.5">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-white font-semibold">Campaign results</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#0075FF]/20 text-primary">25% weight</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                High impact
+              </span>
+</div>
+<div class="w-full bg-white/[0.06] h-1.5 rounded-full overflow-hidden mb-1.5">
+<div class="bg-secondary h-full rounded-full" style="width: 92%;"></div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+              ROAS 3.0×, steady for 8 weeks across Meta and Google properties.
+            </p>
+</div>
+<!-- Factor 3: Steady spend -->
+<div class="p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.04] transition-colors border border-white/[0.03]">
+<div class="flex items-center justify-between gap-3 mb-1.5">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-white font-semibold">Steady spend</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#0075FF]/20 text-primary">15% weight</span>
+</div>
+<span class="text-label-sm font-label-sm text-primary font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Stable
+              </span>
+</div>
+<div class="w-full bg-white/[0.06] h-1.5 rounded-full overflow-hidden mb-1.5">
+<div class="bg-primary h-full rounded-full" style="width: 85%;"></div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+              Spend stayed within ±20% each week, avoiding erratic budget swings.
+            </p>
+</div>
+<!-- Factor 4: Credit use -->
+<div class="p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.04] transition-colors border border-white/[0.03]">
+<div class="flex items-center justify-between gap-3 mb-1.5">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-white font-semibold">Credit use</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#0075FF]/20 text-primary">15% weight</span>
+</div>
+<span class="text-label-sm font-label-sm text-tertiary font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Healthy
+              </span>
+</div>
+<div class="w-full bg-white/[0.06] h-1.5 rounded-full overflow-hidden mb-1.5">
+<div class="bg-tertiary h-full rounded-full" style="width: 68%;"></div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+              34% of your limit used — maintaining under 50% strengthens credit standing.
+            </p>
+</div>
+<!-- Factor 5: Ad account health -->
+<div class="p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.04] transition-colors border border-white/[0.03]">
+<div class="flex items-center justify-between gap-3 mb-1.5">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-white font-semibold">Ad account health</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#0075FF]/20 text-primary">10% weight</span>
+</div>
+<span class="text-label-sm font-label-sm text-amber-400 font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                Minor advisory
+              </span>
+</div>
+<div class="w-full bg-white/[0.06] h-1.5 rounded-full overflow-hidden mb-1.5">
+<div class="bg-amber-400 h-full rounded-full" style="width: 75%;"></div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+              1 rejected ad this month on secondary catalog campaign.
+            </p>
+</div>
+<!-- Factor 6: Account age -->
+<div class="p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.04] transition-colors border border-white/[0.03]">
+<div class="flex items-center justify-between gap-3 mb-1.5">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-white font-semibold">Account age</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#0075FF]/20 text-primary">5% weight</span>
+</div>
+<span class="text-label-sm font-label-sm text-outline font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                Building
+              </span>
+</div>
+<div class="w-full bg-white/[0.06] h-1.5 rounded-full overflow-hidden mb-1.5">
+<div class="bg-primary/50 h-full rounded-full" style="width: 60%;"></div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+              Client for 7 weeks. Longevity builds automatic score resilience over time.
+            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Optimization Playbook & Direct Recommendations (5 Columns) -->
+<div class="lg:col-span-5 flex flex-col justify-between rounded-[20px] bg-[#0B1437]/75 backdrop-blur-xl border border-white/10 p-6 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-label-md font-label-md text-outline uppercase tracking-wider">Target: Excellent Tier (750+)</span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-white mb-2">How to raise it</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-6">
+          Execute these high-leverage steps before Nov 28 to push your rating past the 750 threshold.
+        </p>
+<!-- 3 Specific Directives -->
+<div class="flex flex-col gap-4">
+<!-- Tip 1 -->
+<div class="flex gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-primary/30 transition-all">
+<div class="w-8 h-8 rounded-lg bg-[#0075FF]/20 text-[#0075FF] flex items-center justify-center shrink-0 font-bold text-label-md">
+              1
+            </div>
+<div class="flex flex-col">
+<h3 class="text-label-lg font-label-lg text-white font-semibold">Maintain ROAS above 2.8×</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1 leading-relaxed">
+                Maintain ROAS above 2.8× across active ad networks to strengthen campaign score and mitigate ad budget volatility.
+              </p>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-[11px] text-tertiary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> Expected lift: +4 to +6 pts
+                </span>
+</div>
+</div>
+</div>
+<!-- Tip 2 -->
+<div class="flex gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-primary/30 transition-all">
+<div class="w-8 h-8 rounded-lg bg-[#0075FF]/20 text-[#0075FF] flex items-center justify-center shrink-0 font-bold text-label-md">
+              2
+            </div>
+<div class="flex flex-col">
+<h3 class="text-label-lg font-label-lg text-white font-semibold">Keep utilization under 40%</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1 leading-relaxed">
+                Keep credit utilization below 40% ahead of scheduled weekly auto-repayments to demonstrate conservative buffer reserves.
+              </p>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-[11px] text-tertiary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> Expected lift: +3 to +5 pts
+                </span>
+</div>
+</div>
+</div>
+<!-- Tip 3 -->
+<div class="flex gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-primary/30 transition-all">
+<div class="w-8 h-8 rounded-lg bg-[#0075FF]/20 text-[#0075FF] flex items-center justify-center shrink-0 font-bold text-label-md">
+              3
+            </div>
+<div class="flex flex-col">
+<h3 class="text-label-lg font-label-lg text-white font-semibold">Resolve review warnings swiftly</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1 leading-relaxed">
+                Resolve ad review warnings swiftly to ensure 100% ad account compliance across linked publisher ad accounts.
+              </p>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-[11px] text-tertiary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> Expected lift: +2 pts
+                </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Institutional Footer Note -->
+<div class="mt-6 pt-4 border-t border-white/[0.06] flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px] text-outline shrink-0">info</span>
+<p class="text-body-sm font-body-sm text-outline leading-snug">
+          Your agency sees this score and uses it to set your credit limit. All evaluations are recalculated every 24 hours.
+        </p>
+</div>
+</div>
+</div>
+</div></main>
+</div>
+</div>
+</body></html>

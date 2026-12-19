@@ -1,0 +1,67 @@
+/* Layout follows the content width (container query), not the window:
+   the sidebar takes 290px, so a 1440px screen has ~1130px of content. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  container: dashboard / inline-size;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+/* 1 → 2×2 → 4 across; never a 3 + 1 orphan row */
+@container dashboard (width >= 520px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container dashboard (width >= 1000px) {
+  .kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.row,
+.rowSplit,
+.rowWide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+@container dashboard (width >= 600px) {
+  /* welcome full width, cashback + platforms side by side */
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .row > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@container dashboard (width >= 1080px) {
+  .row {
+    grid-template-columns: 6fr 3fr 3fr;
+  }
+
+  .row > :first-child {
+    grid-column: auto;
+  }
+}
+
+@container dashboard (width >= 960px) {
+  .rowSplit {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  /* Transactions get extra width so all six columns fit without folding */
+  .rowWide {
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
+  }
+}

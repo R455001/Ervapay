@@ -1,0 +1,109 @@
+/* =========================================================
+   BizzMoney design tokens
+   ---------------------------------------------------------
+   Theme colors (section 1) can be overridden per business
+   (Settings → Branding). Everything else is fixed so the
+   glass look stays the same whatever colors are chosen.
+   ========================================================= */
+
+:root {
+  /* ---------- 1. Theme colors (customizable) ---------- */
+  --brand: #0075ff;
+  --bg: #060b26;
+  --glow: #0075ff;
+  --sidebar: #060b26;
+  --surface: #0b1437;
+  --text: #fff;
+  --text-muted: #a0aec0;
+
+  /* Derived from the theme colors — never set these directly */
+
+  /* White text sits on --brand-fill, brand-colored text uses --brand-ink:
+     both stay readable (WCAG AA) for any Primary a business picks. */
+  --brand-fill: color-mix(in oklab, var(--brand) 92%, #000);
+  --brand-ink: color-mix(in oklab, var(--brand) 60%, #fff);
+  --brand-hover: color-mix(in oklab, var(--brand) 84%, #000);
+  --brand-soft: color-mix(in oklab, var(--brand) 18%, transparent);
+  --border: color-mix(in oklab, var(--text) 10%, transparent);
+  --border-strong: color-mix(in oklab, var(--text) 18%, transparent);
+  --overlay: color-mix(in oklab, var(--bg) 60%, transparent);
+
+  /* ---------- 2. Status colors (fixed) ---------- */
+  --success: #01b574;
+  --danger: #e31a1a;
+  --warning: #ffb547;
+  --info: #2cd9ff;
+
+  /* ---------- 2b. Chart series (fixed) ----------
+     Categorical order — assign in this order, never cycle. Validated with the
+     dataviz palette checker on the dark surface (#0A1230): lightness band,
+     chroma, CVD and normal-vision separation, contrast — all pass.
+     Status colors (success/warning/danger) are never used as series. */
+  --chart-1: #0075ff;
+  --chart-2: #0ea5c9;
+  --chart-3: #7f67f2;
+  --chart-4: #d0705a;
+  --chart-grid: color-mix(in oklab, var(--text) 6%, transparent);
+  --chart-track: color-mix(in oklab, var(--text) 8%, transparent);
+
+  /* ---------- 3. Glass (fixed) ---------- */
+  --glass-opacity: 64%;
+  --glass-blur: 20px;
+  --glass-saturate: 140%;
+
+  /* ---------- 4. Typography (fixed) ---------- */
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-12: 12px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fs-24: 24px;
+  --fs-32: clamp(24px, 1.2rem + 1vw, 32px);
+  --fs-40: clamp(28px, 1.4rem + 1.4vw, 40px);
+  --lh-tight: 1.2;
+  --lh-base: 1.5;
+
+  /* ---------- 5. Spacing — 4pt grid (fixed) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* ---------- 6. Radius (fixed) ---------- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-sub: 14px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  /* ---------- 7. Effects (fixed) ---------- */
+  --shadow-panel: 0 8px 32px rgb(0 0 0 / 37%);
+  --shadow-glow: 0 0 20px color-mix(in oklab, var(--brand) 45%, transparent);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--brand);
+  --transition: 0.2s ease;
+
+  /* ---------- 8. Layout (fixed) ---------- */
+  --sidebar-width: 260px;
+  --topbar-height: 72px;
+  --shell-gap: 12px; /* 20px from 1024px — see below */
+
+  /* ---------- 9. Layers (fixed) ---------- */
+  --z-sidebar: 100;
+  --z-dropdown: 1000;
+  --z-modal: 1100;
+  --z-popover: 1150; /* dropdowns / menus — above modals, so they work inside them */
+  --z-toast: 1200;
+
+  /* Breakpoints (reference only — CSS vars can't be used in @media):
+     tablet 768px · laptop 1024px · desktop 1280px */
+}
+
+@media (width >= 1024px) {
+  :root {
+    --shell-gap: 20px;
+  }
+}

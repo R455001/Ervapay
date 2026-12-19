@@ -1,0 +1,472 @@
+/* KYB (B4–B6): demo verification form in our frame. Look follows docs/design/stitch/b4-kyb-business … b6-kyb-review. */
+
+.shell {
+  min-height: 100dvh;
+}
+
+/* ---------- Top bar ---------- */
+.bar,
+.barFallback {
+  height: 72px;
+  border-bottom: 1px solid var(--border);
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sidebar);
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-5);
+  background: color-mix(in oklab, var(--bg) 80%, transparent);
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+@media (width >= 1024px) {
+  .bar {
+    padding: 0 var(--space-10);
+  }
+}
+
+.barStart,
+.barEnd {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  min-width: 0;
+}
+
+.logo {
+  display: inline-flex;
+  gap: var(--space-3);
+  align-items: center;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: var(--fs-16);
+  font-weight: 800;
+  color: #fff;
+  background: var(--brand-fill);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 14px color-mix(in oklab, var(--brand) 45%, transparent);
+}
+
+.badge {
+  padding: 3px 10px;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+}
+
+@media (width < 640px) {
+  .badge {
+    display: none;
+  }
+}
+
+/* ---------- Wizard ---------- */
+.wizard {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+  width: min(100%, 1240px);
+  padding: var(--space-5) var(--shell-gap) var(--space-10);
+  margin: 0 auto;
+}
+
+@media (width >= 1024px) {
+  .wizard {
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: var(--space-6);
+    padding-top: var(--space-10);
+  }
+}
+
+/* ---------- Step tracker ---------- */
+.tracker {
+  padding: var(--space-6);
+}
+
+@media (width >= 1024px) {
+  .tracker {
+    position: sticky;
+    top: calc(72px + var(--space-6));
+  }
+}
+
+.eyebrow {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.trackerTitle {
+  margin-top: var(--space-2);
+  font-size: var(--fs-24);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+}
+
+.trackerText {
+  margin-top: var(--space-2);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: 0;
+  margin: var(--space-6) 0 0;
+  list-style: none;
+}
+
+.stepLink {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+a.stepLink:hover {
+  background: color-mix(in oklab, var(--text) 4%, transparent);
+}
+
+.stepItem[data-state="current"] .stepLink {
+  background: color-mix(in oklab, var(--brand) 14%, transparent);
+  border-color: color-mix(in oklab, var(--brand) 55%, transparent);
+}
+
+.stepMark {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.stepItem[data-state="current"] .stepMark {
+  color: #fff;
+  background: var(--brand-fill);
+  border-color: var(--brand);
+  box-shadow: 0 4px 14px color-mix(in oklab, var(--brand) 45%, transparent);
+}
+
+.stepItem[data-state="done"] .stepMark {
+  color: var(--success);
+  background: color-mix(in oklab, var(--success) 14%, transparent);
+  border-color: color-mix(in oklab, var(--success) 40%, transparent);
+}
+
+.stepText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.stepLabel {
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.stepItem[data-state="upcoming"] .stepLabel {
+  color: color-mix(in oklab, var(--text) 75%, transparent);
+}
+
+.stepHint {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.trackerNote {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding-top: var(--space-5);
+  margin-top: var(--space-5);
+  font-size: 13px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+/* Phones + tablets: the aside shrinks to a title above the form. */
+@media (width < 1024px) {
+  .tracker {
+    padding: var(--space-5);
+  }
+
+  .trackerTitle {
+    font-size: var(--fs-18);
+  }
+
+  .trackerText,
+  .steps,
+  .trackerNote {
+    display: none;
+  }
+}
+
+/* ---------- Form card ---------- */
+.card {
+  min-width: 0;
+  padding: var(--space-5);
+}
+
+@media (width >= 640px) {
+  .card {
+    padding: var(--space-8) var(--space-10);
+  }
+}
+
+.cardHead {
+  display: grid;
+  gap: var(--space-1);
+  padding-bottom: var(--space-6);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border);
+}
+
+.cardTitle {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+}
+
+.cardText {
+  font-size: var(--fs-14);
+  color: var(--text-muted);
+}
+
+@media (width < 760px) {
+  .cardTitle {
+    font-size: var(--fs-24);
+  }
+}
+
+.formSkeleton {
+  height: 420px;
+  background: color-mix(in oklab, var(--text) 3%, transparent);
+  border-radius: var(--radius-md);
+}
+
+/* ---------- Review (B6) ---------- */
+.review {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 720px);
+  padding: var(--space-10) var(--shell-gap);
+  margin: 0 auto;
+}
+
+.reviewCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: 100%;
+  padding: var(--space-8) var(--space-5);
+  text-align: center;
+}
+
+@media (width >= 640px) {
+  .reviewCard {
+    padding: var(--space-10) var(--space-10) var(--space-8);
+  }
+}
+
+.statusIcon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto;
+  color: var(--info);
+  background: color-mix(in oklab, var(--bg) 60%, transparent);
+  border: 1px solid color-mix(in oklab, var(--brand) 35%, transparent);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 40px color-mix(in oklab, var(--brand) 40%, transparent);
+}
+
+.reviewTitle {
+  font-size: var(--fs-32);
+  font-weight: 800;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.03em;
+}
+
+@media (width < 640px) {
+  .reviewTitle {
+    font-size: var(--fs-24);
+  }
+}
+
+.reviewText {
+  margin-top: var(--space-3);
+  color: var(--text-muted);
+}
+
+.timeline {
+  padding: var(--space-6);
+  text-align: left;
+}
+
+.timeline ol {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: var(--space-5) 0 0;
+  list-style: none;
+}
+
+.tlItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 2px var(--space-3);
+  padding-bottom: var(--space-6);
+}
+
+.tlItem:last-child {
+  padding-bottom: 0;
+}
+
+/* connector line */
+.tlItem:not(:last-child)::before {
+  position: absolute;
+  top: 30px;
+  bottom: 2px;
+  left: 13px;
+  width: 2px;
+  content: "";
+  background: var(--border-strong);
+}
+
+.tlItem[data-state="done"]::before {
+  background: color-mix(in oklab, var(--success) 50%, transparent);
+}
+
+.tlDot {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: var(--fs-12);
+  font-weight: 700;
+  color: var(--text-muted);
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+}
+
+.tlItem[data-state="done"] .tlDot {
+  color: #fff;
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.tlItem[data-state="current"] .tlDot {
+  background: var(--brand-fill);
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand) 25%, transparent);
+}
+
+.tlItem[data-state="current"] .tlDot::after {
+  width: 8px;
+  height: 8px;
+  content: "";
+  background: #fff;
+  border-radius: 50%;
+}
+
+.tlTitle {
+  font-weight: 600;
+}
+
+.tlItem[data-state="upcoming"] .tlTitle {
+  color: color-mix(in oklab, var(--text) 75%, transparent);
+}
+
+.tlState {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tlItem[data-state="done"] .tlState {
+  color: var(--success);
+}
+
+.tlItem[data-state="current"] .tlState {
+  color: var(--info);
+}
+
+.tlText {
+  grid-column: 2 / -1;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.reviewActions {
+  display: flex;
+  font-size: var(--fs-14);
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.reviewActions > :first-child {
+  width: 100%;
+}
+
+.textLink {
+  font-weight: 600;
+  color: var(--info);
+}
+
+.textLink:hover {
+  color: var(--text);
+}
+
+.notify {
+  padding-top: var(--space-5);
+  font-size: 13px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+.notifyEmail {
+  font-weight: 600;
+  color: var(--text);
+}

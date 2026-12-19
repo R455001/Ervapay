@@ -1,0 +1,13 @@
+.code {
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1;
+  color: color-mix(in oklab, var(--brand) 60%, var(--text));
+  letter-spacing: -0.04em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

@@ -1,0 +1,270 @@
+/* Linked banks — content from docs/design/stitch/c5-linked-banks, with the
+   fixes listed in docs/design/stitch/README.md (equal cards, one action row). */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.introText {
+  max-width: 620px;
+  font-size: var(--fs-14);
+  color: var(--text-muted);
+}
+
+.introActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-5);
+}
+
+.grid > li {
+  display: flex;
+}
+
+/* ---------- Bank card ---------- */
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-5);
+}
+
+.card[data-attention] {
+  border-color: color-mix(in oklab, var(--warning) 45%, transparent);
+}
+
+.cardHead {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.bankIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--brand-ink);
+  background: color-mix(in oklab, var(--brand) 18%, transparent);
+  border-radius: var(--radius-md);
+}
+
+.card[data-attention] .bankIcon {
+  color: var(--warning);
+  background: color-mix(in oklab, var(--warning) 16%, transparent);
+}
+
+.cardTitle {
+  flex: 1;
+  min-width: 0;
+}
+
+.cardTitle h2 {
+  font-size: var(--fs-16);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.menuButton {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+}
+
+.menuButton:hover,
+.menuButton[data-state="open"] {
+  color: var(--text);
+  background: color-mix(in oklab, var(--text) 8%, transparent);
+}
+
+.menu {
+  z-index: var(--z-popover);
+  min-width: 180px;
+  padding: var(--space-1);
+  background: color-mix(in oklab, var(--surface) 97%, transparent);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 45%);
+}
+
+.menuItem {
+  padding: var(--space-2) var(--space-3);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  outline: none;
+}
+
+.menuItem[data-highlighted] {
+  background: color-mix(in oklab, var(--brand) 14%, transparent);
+}
+
+.menuItem.danger {
+  color: color-mix(in oklab, var(--danger) 70%, #fff);
+}
+
+.menuItem.danger[data-highlighted] {
+  background: color-mix(in oklab, var(--danger) 16%, transparent);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.details > div {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: space-between;
+}
+
+.details dt {
+  color: var(--text-muted);
+}
+
+.details dd {
+  font-weight: 600;
+  text-align: right;
+}
+
+.attention {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  padding: 10px var(--space-3);
+  font-size: var(--fs-12);
+  line-height: 1.5;
+  color: var(--warning);
+  background: color-mix(in oklab, var(--warning) 8%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+.attention svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.cardFoot {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(32px + var(--space-4)); /* same height with a button or text */
+  padding-top: var(--space-4);
+  margin-top: auto;
+  border-top: 1px solid color-mix(in oklab, var(--text) 6%, transparent);
+}
+
+.synced {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.isDefault {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--success);
+}
+
+/* ---------- Link a new bank ---------- */
+.linkCard {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  min-height: 236px;
+  padding: var(--space-6);
+  text-align: center;
+  background: color-mix(in oklab, var(--surface) 35%, transparent);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+.linkCard:hover {
+  background: color-mix(in oklab, var(--brand) 6%, transparent);
+  border-color: var(--brand);
+}
+
+.linkIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-2);
+  color: var(--brand-ink);
+  background: color-mix(in oklab, var(--brand) 18%, transparent);
+  border-radius: 50%;
+}
+
+.linkTitle {
+  font-size: var(--fs-16);
+  font-weight: 700;
+}
+
+.linkText {
+  max-width: 260px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ---------- Security note ---------- */
+.security {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.securityIcon {
+  flex-shrink: 0;
+  color: var(--success);
+}
+
+.mandate {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}

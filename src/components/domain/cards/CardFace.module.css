@@ -1,0 +1,151 @@
+/* Card face — follows docs/design/stitch/c6-cards-list and c8-card-drawer. */
+
+.face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  aspect-ratio: 1.586;
+
+  /* % padding follows the card's own width (cqw here would read the parent) */
+  padding: 6.5%;
+  overflow: hidden;
+  color: #fff;
+  isolation: isolate;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 16px;
+  box-shadow:
+    0 10px 30px rgb(0 0 0 / 35%),
+    inset 0 1px 0 rgb(255 255 255 / 18%);
+  container-type: inline-size;
+}
+
+/* soft light sheen */
+.face::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgb(255 255 255 / 22%), transparent 55%),
+    radial-gradient(80% 70% at 0% 100%, rgb(0 0 0 / 22%), transparent 60%);
+}
+
+.blue {
+  background: linear-gradient(135deg, #0a4fc2 0%, #0075ff 48%, #2cd9ff 100%);
+}
+
+.teal {
+  background: linear-gradient(135deg, #0e3a40 0%, #1b6f6c 55%, #2a9d8f 100%);
+}
+
+.violet {
+  background: linear-gradient(135deg, #2f2378 0%, #5f45e0 55%, #8b9bff 100%);
+}
+
+.coral {
+  background: linear-gradient(135deg, #4d2563 0%, #b5586a 50%, #f09a6a 100%);
+}
+
+.graphite {
+  background: linear-gradient(135deg, #1a2030 0%, #353d50 55%, #4d566b 100%);
+}
+
+.ocean {
+  background: linear-gradient(135deg, #08244a 0%, #154a80 55%, #2b78b5 100%);
+}
+
+.face[data-frozen],
+.face[data-cancelled] {
+  filter: grayscale(0.85) brightness(0.75);
+}
+
+.top {
+  display: flex;
+  gap: 2.5cqw;
+  align-items: center;
+}
+
+.brand {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 10cqw;
+  height: 10cqw;
+  font-size: 3.6cqw;
+  font-weight: 800;
+  background: rgb(255 255 255 / 20%);
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 2.5cqw;
+}
+
+.label {
+  flex: 1;
+  font-size: 4cqw;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.9;
+}
+
+.contactless {
+  width: 7cqw;
+  height: 7cqw;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.flag {
+  padding: 0.6cqw 2.2cqw;
+  font-size: 3.2cqw;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgb(0 0 0 / 35%);
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 999px;
+}
+
+.number {
+  display: flex;
+  gap: 4cqw;
+  font-size: 6.6cqw;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 25%);
+}
+
+.bottom {
+  display: flex;
+  gap: 7cqw;
+  align-items: flex-end;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 4cqw;
+  font-weight: 600;
+}
+
+.metaLabel {
+  font-size: 2.8cqw;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+}
+
+.network {
+  margin-left: auto;
+  font-size: 7cqw;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}

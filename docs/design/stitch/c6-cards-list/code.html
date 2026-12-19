@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BizzMoney — Cards</title>
+<!-- Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#060B26',
+              primary: '#0075FF',
+              glass: 'rgba(11, 20, 55, 0.64)',
+              muted: '#A0AEC0',
+              green: '#01B574',
+              red: '#E31A1A',
+              amber: '#FFB547',
+              cyan: '#2CD9FF',
+            }
+          },
+          boxShadow: {
+            'glow-primary': '0 4px 20px 0 rgba(0, 117, 255, 0.45)',
+            'glow-cyan': '0 4px 20px 0 rgba(44, 217, 255, 0.3)',
+          }
+        }
+      }
+    };
+  </script>
+<style data-purpose="base-styling">
+    body {
+      background-color: #060B26;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-feature-settings: "tnum";
+    }
+
+    /* Custom scrollbar for seamless dark aesthetics */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060B26;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  </style>
+<style data-purpose="glass-effects">
+    .glass-panel {
+      background-color: rgba(11, 20, 55, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 20px;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+    .subcard-panel {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+    }
+    .card-specular-reflection {
+      background: linear-gradient(135deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.04) 45%, rgba(255,255,255,0) 80%);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#060B26] text-white flex flex-row overflow-x-hidden antialiased">
+<!-- BEGIN: LeftSidebar -->
+<aside class="fixed top-0 left-0 w-[260px] h-screen glass-panel rounded-none border-t-0 border-l-0 border-b-0 border-r border-white/10 flex flex-col justify-between p-4 z-40" data-purpose="sidebar">
+<div class="flex flex-col gap-6">
+<!-- Brand Logo -->
+<div class="flex items-center gap-3 px-3 py-2 mt-2" data-purpose="logo">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#0075FF] to-[#2CD9FF] flex items-center justify-center shadow-glow-primary">
+<span class="text-sm font-extrabold tracking-tight text-white">BM</span>
+</div>
+<span class="text-base font-bold text-white tracking-wide">BizzMoney</span>
+</div>
+<!-- Navigation Menu -->
+<nav class="flex flex-col gap-1.5" data-purpose="navigation">
+<!-- Home Item (Inactive) -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-brand-muted hover:text-white hover:bg-white/5 transition duration-150" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="7" rx="1.5" width="7" x="3" y="3"></rect>
+<rect height="7" rx="1.5" width="7" x="14" y="3"></rect>
+<rect height="7" rx="1.5" width="7" x="14" y="14"></rect>
+<rect height="7" rx="1.5" width="7" x="3" y="14"></rect>
+</svg>
+<span class="text-sm font-medium">Home</span>
+</a>
+<!-- Wallet (Collapsed) -->
+<button class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-brand-muted hover:text-white hover:bg-white/5 transition duration-150" type="button">
+<div class="flex items-center gap-3">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="14" rx="2" width="20" x="2" y="5"></rect>
+<line x1="2" x2="22" y1="10" y2="10"></line>
+</svg>
+<span class="text-sm font-medium">Wallet</span>
+</div>
+<svg class="w-4 h-4 text-brand-muted" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Cards (Active solid pill with blue glow) -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-brand-primary text-white font-semibold shadow-glow-primary transition duration-150" href="#">
+<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="14" rx="2" width="20" x="2" y="5"></rect>
+<line x1="2" x2="22" y1="10" y2="10"></line>
+</svg>
+<span class="text-sm">Cards</span>
+</a>
+<!-- Transactions -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-brand-muted hover:text-white hover:bg-white/5 transition duration-150" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-sm font-medium">Transactions</span>
+</a>
+<!-- Media Hub (Collapsed) -->
+<button class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-brand-muted hover:text-white hover:bg-white/5 transition duration-150" type="button">
+<div class="flex items-center gap-3">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-sm font-medium">Media Hub</span>
+</div>
+<svg class="w-4 h-4 text-brand-muted" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Marketplaces -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-brand-muted hover:text-white hover:bg-white/5 transition duration-150" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-sm font-medium">Marketplaces</span>
+</a>
+<!-- Rewards (Collapsed) -->
+<button class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-brand-muted hover:text-white hover:bg-white/5 transition duration-150" type="button">
+<div class="flex items-center gap-3">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-sm font-medium">Rewards</span>
+</div>
+<svg class="w-4 h-4 text-brand-muted" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Invoices -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-brand-muted hover:text-white hover:bg-white/5 transition duration-150" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-sm font-medium">Invoices</span>
+</a>
+<!-- Team & Access -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-brand-muted hover:text-white hover:bg-white/5 transition duration-150" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-sm font-medium">Team &amp; Access</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Help & User Profile -->
+<div class="flex flex-col gap-3">
+<!-- Help Box -->
+<div class="p-3.5 rounded-2xl bg-gradient-to-b from-white/[0.07] to-white/[0.02] border border-white/10" data-purpose="help-card">
+<div class="w-7 h-7 rounded-lg bg-brand-primary/20 border border-brand-primary/40 flex items-center justify-center text-brand-primary mb-2">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"></path>
+<line x1="12" x2="12.01" y1="17" y2="17"></line>
+</svg>
+</div>
+<p class="text-xs font-semibold text-white">Need help?</p>
+<p class="text-[11px] text-brand-muted mt-0.5">Check our documentation</p>
+<button class="w-full mt-2.5 py-1.5 px-3 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-semibold tracking-wide text-white uppercase transition">
+          View Docs
+        </button>
+</div>
+<!-- User Info Badge -->
+<div class="flex items-center justify-between px-2 py-1.5 subcard-panel border-white/5" data-purpose="user-footer">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-brand-primary/30 flex items-center justify-center border border-brand-primary/50 text-white font-bold text-xs">
+            AV
+          </div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-semibold text-white">Alex Vance</span>
+<span class="text-[9px] font-bold uppercase tracking-wider bg-brand-primary/30 text-brand-cyan px-1.5 py-0.2 rounded border border-brand-primary/40">ADMIN</span>
+</div>
+<p class="text-[10px] text-brand-muted">Apex Growth Media</p>
+</div>
+</div>
+<button class="text-brand-muted hover:text-white transition" title="Log out">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</aside>
+<!-- END: LeftSidebar -->
+<!-- BEGIN: MainContentArea -->
+<div class="flex-1 ml-[260px] flex flex-col min-h-screen">
+<!-- Top Header Bar -->
+<header class="h-20 px-8 flex items-center justify-between border-b border-white/10 sticky top-0 bg-[#060B26]/80 backdrop-blur-xl z-30" data-purpose="topbar">
+<!-- Breadcrumb and Title -->
+<div>
+<nav class="flex items-center gap-1.5 text-xs text-brand-muted font-normal">
+<span>BizzMoney</span>
+<span>/</span>
+<span class="text-white">Cards</span>
+</nav>
+<h1 class="text-lg font-bold text-white tracking-tight mt-0.5">Cards</h1>
+</div>
+<!-- Header Right Controls -->
+<div class="flex items-center gap-3.5">
+<!-- Search Input -->
+<div class="relative w-64">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-brand-muted">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+</svg>
+</span>
+<input class="w-full bg-white/5 border border-white/10 text-white placeholder-brand-muted text-xs rounded-xl pl-9 pr-10 py-2 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition" placeholder="Search..." type="text"/>
+<span class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none">
+<kbd class="text-[10px] bg-white/10 text-brand-muted px-1.5 py-0.5 rounded font-medium border border-white/10">⌘K</kbd>
+</span>
+</div>
+<!-- Notification Bell with Dot -->
+<button class="relative w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-brand-muted hover:text-white transition">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="absolute top-2 right-2 w-2 h-2 bg-brand-primary rounded-full ring-2 ring-[#060B26]"></span>
+</button>
+<!-- Settings Icon -->
+<button class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-brand-muted hover:text-white transition">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="3"></circle>
+<path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Profile Avatar -->
+<button class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-primary to-brand-cyan p-0.5 flex items-center justify-center shadow-glow-primary">
+<div class="w-full h-full bg-[#060B26] rounded-[10px] flex items-center justify-center text-xs font-bold text-white">
+            AV
+          </div>
+</button>
+</div>
+</header>
+<!-- Main Content Container -->
+<main class="flex-1 p-8 space-y-6">
+<!-- BEGIN: PageHeaderSection -->
+<section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-purpose="page-title-actions">
+<div>
+<h2 class="text-2xl font-bold text-white">Cards</h2>
+<p class="text-xs text-brand-muted mt-0.5">24 active cards</p>
+</div>
+<div>
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-primary hover:bg-blue-600 text-white text-sm font-semibold shadow-glow-primary transition duration-200">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+<span>+ Issue card</span>
+</button>
+</div>
+</section>
+<!-- END: PageHeaderSection -->
+<!-- BEGIN: FilterBarSection -->
+<section class="glass-panel p-3.5 flex flex-wrap items-center justify-between gap-4" data-purpose="filter-bar">
+<!-- Left: Search and Status Chips -->
+<div class="flex flex-wrap items-center gap-3.5">
+<!-- Search Cards -->
+<div class="relative w-64">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-brand-muted">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+</svg>
+</span>
+<input class="w-full subcard-panel text-white placeholder-brand-muted text-xs rounded-xl pl-9 pr-3 py-2 focus:outline-none focus:border-brand-primary transition" placeholder="Search cards, team, tags..." type="text"/>
+</div>
+<!-- Status Segmented Control -->
+<div class="flex items-center subcard-panel p-1 border-white/10" data-purpose="status-segmented-control">
+<button class="px-3 py-1 rounded-lg bg-brand-primary text-xs font-semibold text-white shadow-glow-primary transition">
+              All
+            </button>
+<button class="px-3 py-1 rounded-lg text-xs font-medium text-brand-muted hover:text-white transition">
+              Active 21
+            </button>
+<button class="px-3 py-1 rounded-lg text-xs font-medium text-brand-muted hover:text-white transition">
+              Frozen 2
+            </button>
+<button class="px-3 py-1 rounded-lg text-xs font-medium text-brand-muted hover:text-white transition">
+              Cancelled 1
+            </button>
+</div>
+</div>
+<!-- Right: Assignee Filter & Layout View Switcher -->
+<div class="flex items-center gap-3">
+<!-- Assigned-to Dropdown -->
+<div class="relative">
+<select class="appearance-none subcard-panel border-white/10 text-xs text-white pl-3 pr-8 py-2 rounded-xl focus:outline-none focus:border-brand-primary cursor-pointer">
+<option value="all">All members</option>
+<option value="alex">Alex Vance</option>
+<option value="sarah">Sarah Chen</option>
+<option value="david">David Miller</option>
+<option value="marcus">Marcus Brody</option>
+<option value="elena">Elena Rostova</option>
+</select>
+<span class="absolute inset-y-0 right-0 flex items-center pr-2.5 pointer-events-none text-brand-muted">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</span>
+</div>
+<!-- View Switcher (Grid Active) -->
+<div class="flex items-center subcard-panel p-1 border-white/10" data-purpose="view-toggle">
+<button class="p-1.5 rounded-lg bg-brand-primary text-white shadow-glow-primary" title="Grid View">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="7" width="7" x="3" y="3"></rect>
+<rect height="7" width="7" x="14" y="3"></rect>
+<rect height="7" width="7" x="14" y="14"></rect>
+<rect height="7" width="7" x="3" y="14"></rect>
+</svg>
+</button>
+<button class="p-1.5 rounded-lg text-brand-muted hover:text-white transition" title="Table View">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<line x1="8" x2="21" y1="6" y2="6"></line>
+<line x1="8" x2="21" y1="12" y2="12"></line>
+<line x1="8" x2="21" y1="18" y2="18"></line>
+<line x1="3" x2="3.01" y1="6" y2="6"></line>
+<line x1="3" x2="3.01" y1="12" y2="12"></line>
+<line x1="3" x2="3.01" y1="18" y2="18"></line>
+</svg>
+</button>
+</div>
+</div>
+</section>
+<!-- END: FilterBarSection -->
+<!-- BEGIN: VirtualCardsGrid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-purpose="cards-grid">
+<!-- CARD 1: Meta Ads - US -->
+<article class="glass-panel p-5 flex flex-col justify-between hover:border-brand-primary/40 transition duration-300">
+<div>
+<!-- Visual Credit Card Mockup -->
+<div class="relative w-full aspect-[1.586] rounded-2xl p-5 overflow-hidden flex flex-col justify-between bg-gradient-to-tr from-[#021B79] via-[#0575E6] to-[#00F260] shadow-xl border border-white/20">
+<!-- Specular Gloss Overlay -->
+<div class="absolute inset-0 card-specular-reflection pointer-events-none"></div>
+<!-- Top Row: BM Chip & Contactless -->
+<div class="flex items-center justify-between relative z-10">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 text-white font-extrabold text-xs">
+                    BM
+                  </div>
+<span class="text-xs font-semibold tracking-wider text-white/90">CORPORATE</span>
+</div>
+<!-- Contactless Icon -->
+<svg class="w-5 h-5 text-white/80" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M8.5 16.5a5 5 0 010-9M12 19a8.5 8.5 0 000-14M15.5 21.5a12 12 0 000-19" stroke-linecap="round"></path>
+</svg>
+</div>
+<!-- Middle: Card Number -->
+<div class="relative z-10 my-auto">
+<p class="text-lg font-bold tracking-widest text-white drop-shadow-sm">•••• •••• •••• 4821</p>
+</div>
+<!-- Bottom Row: Expiry & Visa -->
+<div class="flex items-end justify-between relative z-10">
+<div>
+<span class="text-[9px] uppercase tracking-wider text-white/70 block">EXP END</span>
+<span class="text-xs font-semibold text-white">09/27</span>
+</div>
+<div class="text-right">
+<span class="text-lg font-black italic tracking-tighter text-white drop-shadow-md">VISA</span>
+</div>
+</div>
+</div>
+<!-- Card Metadata -->
+<div class="mt-4 flex items-center justify-between">
+<div>
+<h3 class="text-base font-bold text-white">Meta Ads – US</h3>
+<p class="text-xs text-brand-muted">Alex Vance • Growth</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-green/10 text-brand-green border border-brand-green/20">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-green animate-pulse"></span>
+                Active
+              </span>
+</div>
+</div>
+<!-- Bottom: Spend Progress & Actions -->
+<div class="mt-5 pt-4 border-t border-white/10">
+<div class="flex items-center justify-between text-xs mb-1.5">
+<span class="text-brand-muted">Spent this month</span>
+<span class="font-semibold text-white">$8,450.00 <span class="text-brand-muted font-normal">/ $10,000.00</span></span>
+</div>
+<!-- Progress Bar (84.5%) -->
+<div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-brand-cyan to-brand-primary" style="width: 84.5%;"></div>
+</div>
+<div class="flex items-center justify-between mt-3.5">
+<span class="text-[11px] text-brand-muted">84.5% limit reached</span>
+<button class="p-1 rounded hover:bg-white/10 text-brand-muted hover:text-white transition" title="More options">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="1"></circle>
+<circle cx="19" cy="12" r="1"></circle>
+<circle cx="5" cy="12" r="1"></circle>
+</svg>
+</button>
+</div>
+</div>
+</article>
+<!-- CARD 2: Google Ads Global -->
+<article class="glass-panel p-5 flex flex-col justify-between hover:border-brand-primary/40 transition duration-300">
+<div>
+<!-- Visual Credit Card Mockup -->
+<div class="relative w-full aspect-[1.586] rounded-2xl p-5 overflow-hidden flex flex-col justify-between bg-gradient-to-tr from-[#0F2027] via-[#203A43] to-[#2C5364] shadow-xl border border-white/20">
+<div class="absolute inset-0 card-specular-reflection pointer-events-none"></div>
+<div class="flex items-center justify-between relative z-10">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 text-white font-extrabold text-xs">
+                    BM
+                  </div>
+<span class="text-xs font-semibold tracking-wider text-white/90">CORPORATE</span>
+</div>
+<svg class="w-5 h-5 text-white/80" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M8.5 16.5a5 5 0 010-9M12 19a8.5 8.5 0 000-14M15.5 21.5a12 12 0 000-19" stroke-linecap="round"></path>
+</svg>
+</div>
+<div class="relative z-10 my-auto">
+<p class="text-lg font-bold tracking-widest text-white drop-shadow-sm">•••• •••• •••• 3109</p>
+</div>
+<div class="flex items-end justify-between relative z-10">
+<div>
+<span class="text-[9px] uppercase tracking-wider text-white/70 block">EXP END</span>
+<span class="text-xs font-semibold text-white">11/28</span>
+</div>
+<div class="text-right">
+<span class="text-lg font-black italic tracking-tighter text-white drop-shadow-md">VISA</span>
+</div>
+</div>
+</div>
+<!-- Card Metadata -->
+<div class="mt-4 flex items-center justify-between">
+<div>
+<h3 class="text-base font-bold text-white">Google Ads Global</h3>
+<p class="text-xs text-brand-muted">Sarah Chen • Marketing</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-green/10 text-brand-green border border-brand-green/20">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-green animate-pulse"></span>
+                Active
+              </span>
+</div>
+</div>
+<!-- Bottom: Spend Progress & Actions -->
+<div class="mt-5 pt-4 border-t border-white/10">
+<div class="flex items-center justify-between text-xs mb-1.5">
+<span class="text-brand-muted">Spent this month</span>
+<span class="font-semibold text-white">$4,120.00 <span class="text-brand-muted font-normal">/ $5,000.00</span></span>
+</div>
+<!-- Progress Bar (82%) -->
+<div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-brand-cyan to-brand-primary" style="width: 82%;"></div>
+</div>
+<div class="flex items-center justify-between mt-3.5">
+<span class="text-[11px] text-brand-muted">82.0% limit reached</span>
+<button class="p-1 rounded hover:bg-white/10 text-brand-muted hover:text-white transition" title="More options">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="1"></circle>
+<circle cx="19" cy="12" r="1"></circle>
+<circle cx="5" cy="12" r="1"></circle>
+</svg>
+</button>
+</div>
+</div>
+</article>
+<!-- CARD 3: AWS Infrastructure -->
+<article class="glass-panel p-5 flex flex-col justify-between hover:border-brand-primary/40 transition duration-300">
+<div>
+<!-- Visual Credit Card Mockup -->
+<div class="relative w-full aspect-[1.586] rounded-2xl p-5 overflow-hidden flex flex-col justify-between bg-gradient-to-tr from-[#141E30] to-[#243B55] shadow-xl border border-white/20">
+<div class="absolute inset-0 card-specular-reflection pointer-events-none"></div>
+<div class="flex items-center justify-between relative z-10">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 text-white font-extrabold text-xs">
+                    BM
+                  </div>
+<span class="text-xs font-semibold tracking-wider text-white/90">CORPORATE</span>
+</div>
+<svg class="w-5 h-5 text-white/80" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M8.5 16.5a5 5 0 010-9M12 19a8.5 8.5 0 000-14M15.5 21.5a12 12 0 000-19" stroke-linecap="round"></path>
+</svg>
+</div>
+<div class="relative z-10 my-auto">
+<p class="text-lg font-bold tracking-widest text-white drop-shadow-sm">•••• •••• •••• 9942</p>
+</div>
+<div class="flex items-end justify-between relative z-10">
+<div>
+<span class="text-[9px] uppercase tracking-wider text-white/70 block">EXP END</span>
+<span class="text-xs font-semibold text-white">04/26</span>
+</div>
+<div class="text-right">
+<span class="text-lg font-black italic tracking-tighter text-white drop-shadow-md">VISA</span>
+</div>
+</div>
+</div>
+<!-- Card Metadata -->
+<div class="mt-4 flex items-center justify-between">
+<div>
+<h3 class="text-base font-bold text-white">AWS Infrastructure</h3>
+<p class="text-xs text-brand-muted">David Miller • Devops</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-green/10 text-brand-green border border-brand-green/20">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-green animate-pulse"></span>
+                Active
+              </span>
+</div>
+</div>
+<!-- Bottom: Spend Progress & Actions -->
+<div class="mt-5 pt-4 border-t border-white/10">
+<div class="flex items-center justify-between text-xs mb-1.5">
+<span class="text-brand-muted">Spent this month</span>
+<span class="font-semibold text-white">$840.50 <span class="text-brand-muted font-normal">/ $2,500.00</span></span>
+</div>
+<!-- Progress Bar (33%) -->
+<div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-brand-cyan to-brand-primary" style="width: 33.6%;"></div>
+</div>
+<div class="flex items-center justify-between mt-3.5">
+<span class="text-[11px] text-brand-muted">33.6% limit reached</span>
+<button class="p-1 rounded hover:bg-white/10 text-brand-muted hover:text-white transition" title="More options">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="1"></circle>
+<circle cx="19" cy="12" r="1"></circle>
+<circle cx="5" cy="12" r="1"></circle>
+</svg>
+</button>
+</div>
+</div>
+</article>
+<!-- CARD 4: TikTok Media Buying -->
+<article class="glass-panel p-5 flex flex-col justify-between hover:border-brand-primary/40 transition duration-300">
+<div>
+<!-- Visual Credit Card Mockup -->
+<div class="relative w-full aspect-[1.586] rounded-2xl p-5 overflow-hidden flex flex-col justify-between bg-gradient-to-tr from-[#3A1C71] via-[#D76D77] to-[#FFAF7B] shadow-xl border border-white/20">
+<div class="absolute inset-0 card-specular-reflection pointer-events-none"></div>
+<div class="flex items-center justify-between relative z-10">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 text-white font-extrabold text-xs">
+                    BM
+                  </div>
+<span class="text-xs font-semibold tracking-wider text-white/90">CORPORATE</span>
+</div>
+<svg class="w-5 h-5 text-white/80" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M8.5 16.5a5 5 0 010-9M12 19a8.5 8.5 0 000-14M15.5 21.5a12 12 0 000-19" stroke-linecap="round"></path>
+</svg>
+</div>
+<div class="relative z-10 my-auto">
+<p class="text-lg font-bold tracking-widest text-white drop-shadow-sm">•••• •••• •••• 6120</p>
+</div>
+<div class="flex items-end justify-between relative z-10">
+<div>
+<span class="text-[9px] uppercase tracking-wider text-white/70 block">EXP END</span>
+<span class="text-xs font-semibold text-white">01/29</span>
+</div>
+<div class="text-right">
+<span class="text-lg font-black italic tracking-tighter text-white drop-shadow-md">VISA</span>
+</div>
+</div>
+</div>
+<!-- Card Metadata -->
+<div class="mt-4 flex items-center justify-between">
+<div>
+<h3 class="text-base font-bold text-white">TikTok Media Buying</h3>
+<p class="text-xs text-brand-muted">Marcus Brody • Creative</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-green/10 text-brand-green border border-brand-green/20">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-green animate-pulse"></span>
+                Active
+              </span>
+</div>
+</div>
+<!-- Bottom: Spend Progress & Actions -->
+<div class="mt-5 pt-4 border-t border-white/10">
+<div class="flex items-center justify-between text-xs mb-1.5">
+<span class="text-brand-muted">Spent this month</span>
+<span class="font-semibold text-white">$1,620.00 <span class="text-brand-muted font-normal">/ $3,000.00</span></span>
+</div>
+<!-- Progress Bar (54%) -->
+<div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-brand-cyan to-brand-primary" style="width: 54%;"></div>
+</div>
+<div class="flex items-center justify-between mt-3.5">
+<span class="text-[11px] text-brand-muted">54.0% limit reached</span>
+<button class="p-1 rounded hover:bg-white/10 text-brand-muted hover:text-white transition" title="More options">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="1"></circle>
+<circle cx="19" cy="12" r="1"></circle>
+<circle cx="5" cy="12" r="1"></circle>
+</svg>
+</button>
+</div>
+</div>
+</article>
+<!-- CARD 5 (FROZEN STATE): Travel & Offsite -->
+<article class="glass-panel p-5 flex flex-col justify-between hover:border-brand-primary/40 transition duration-300">
+<div>
+<!-- Visual Credit Card Mockup - Desaturated Dark Frozen Glass -->
+<div class="relative w-full aspect-[1.586] rounded-2xl p-5 overflow-hidden flex flex-col justify-between bg-gradient-to-tr from-[#111625] via-[#1c2237] to-[#252c48] shadow-xl border border-white/10">
+<div class="absolute inset-0 card-specular-reflection pointer-events-none opacity-40"></div>
+<div class="flex items-center justify-between relative z-10">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 text-brand-muted font-extrabold text-xs">
+                    BM
+                  </div>
+<span class="text-xs font-semibold tracking-wider text-brand-muted">CORPORATE</span>
+</div>
+<!-- Frozen Snowflake Badge -->
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/10 text-[10px] font-bold tracking-wider text-brand-cyan border border-brand-cyan/30">
+<svg class="w-3 h-3 text-brand-cyan" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 2v20m10-10H2m17.07-7.07L4.93 19.07m0-14.14l14.14 14.14" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+                  FROZEN
+                </span>
+</div>
+<div class="relative z-10 my-auto">
+<p class="text-lg font-bold tracking-widest text-brand-muted/70 drop-shadow-sm">•••• •••• •••• 8841</p>
+</div>
+<div class="flex items-end justify-between relative z-10">
+<div>
+<span class="text-[9px] uppercase tracking-wider text-brand-muted/60 block">EXP END</span>
+<span class="text-xs font-semibold text-brand-muted">07/27</span>
+</div>
+<div class="text-right">
+<span class="text-lg font-black italic tracking-tighter text-brand-muted/70">VISA</span>
+</div>
+</div>
+</div>
+<!-- Card Metadata -->
+<div class="mt-4 flex items-center justify-between">
+<div>
+<h3 class="text-base font-bold text-white">Travel &amp; Offsite</h3>
+<p class="text-xs text-brand-muted">Elena Rostova • Ops</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-muted/10 text-brand-muted border border-brand-muted/20">
+<svg class="w-3 h-3 text-brand-muted" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 2v20m10-10H2m17.07-7.07L4.93 19.07m0-14.14l14.14 14.14" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+                Frozen
+              </span>
+</div>
+</div>
+<!-- Bottom: Spend Progress & Actions -->
+<div class="mt-5 pt-4 border-t border-white/10">
+<div class="flex items-center justify-between text-xs mb-1.5">
+<span class="text-brand-muted">Spent this month</span>
+<span class="font-semibold text-brand-muted">$0.00 <span class="text-brand-muted/60 font-normal">/ $4,000.00</span></span>
+</div>
+<!-- Progress Bar (0%) -->
+<div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+<div class="h-full rounded-full bg-brand-muted/30" style="width: 0%;"></div>
+</div>
+<div class="flex items-center justify-between mt-3.5">
+<span class="text-[11px] text-brand-muted">Card locked by Admin</span>
+<button class="p-1 rounded hover:bg-white/10 text-brand-muted hover:text-white transition" title="More options">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="1"></circle>
+<circle cx="19" cy="12" r="1"></circle>
+<circle cx="5" cy="12" r="1"></circle>
+</svg>
+</button>
+</div>
+</div>
+</article>
+<!-- CARD 6: Figma & Design Tools -->
+<article class="glass-panel p-5 flex flex-col justify-between hover:border-brand-primary/40 transition duration-300">
+<div>
+<!-- Visual Credit Card Mockup -->
+<div class="relative w-full aspect-[1.586] rounded-2xl p-5 overflow-hidden flex flex-col justify-between bg-gradient-to-tr from-[#0052D4] via-[#4364F7] to-[#6FB1FC] shadow-xl border border-white/20">
+<div class="absolute inset-0 card-specular-reflection pointer-events-none"></div>
+<div class="flex items-center justify-between relative z-10">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 text-white font-extrabold text-xs">
+                    BM
+                  </div>
+<span class="text-xs font-semibold tracking-wider text-white/90">CORPORATE</span>
+</div>
+<svg class="w-5 h-5 text-white/80" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M8.5 16.5a5 5 0 010-9M12 19a8.5 8.5 0 000-14M15.5 21.5a12 12 0 000-19" stroke-linecap="round"></path>
+</svg>
+</div>
+<div class="relative z-10 my-auto">
+<p class="text-lg font-bold tracking-widest text-white drop-shadow-sm">•••• •••• •••• 5518</p>
+</div>
+<div class="flex items-end justify-between relative z-10">
+<div>
+<span class="text-[9px] uppercase tracking-wider text-white/70 block">EXP END</span>
+<span class="text-xs font-semibold text-white">12/26</span>
+</div>
+<div class="text-right">
+<span class="text-lg font-black italic tracking-tighter text-white drop-shadow-md">VISA</span>
+</div>
+</div>
+</div>
+<!-- Card Metadata -->
+<div class="mt-4 flex items-center justify-between">
+<div>
+<h3 class="text-base font-bold text-white">Figma &amp; Design Tools</h3>
+<p class="text-xs text-brand-muted">Alex Vance • Design</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-green/10 text-brand-green border border-brand-green/20">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-green animate-pulse"></span>
+                Active
+              </span>
+</div>
+</div>
+<!-- Bottom: Spend Progress & Actions -->
+<div class="mt-5 pt-4 border-t border-white/10">
+<div class="flex items-center justify-between text-xs mb-1.5">
+<span class="text-brand-muted">Spent this month</span>
+<span class="font-semibold text-white">$150.00 <span class="text-brand-muted font-normal">/ $500.00</span></span>
+</div>
+<!-- Progress Bar (30%) -->
+<div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-brand-cyan to-brand-primary" style="width: 30%;"></div>
+</div>
+<div class="flex items-center justify-between mt-3.5">
+<span class="text-[11px] text-brand-muted">30.0% limit reached</span>
+<button class="p-1 rounded hover:bg-white/10 text-brand-muted hover:text-white transition" title="More options">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="1"></circle>
+<circle cx="19" cy="12" r="1"></circle>
+<circle cx="5" cy="12" r="1"></circle>
+</svg>
+</button>
+</div>
+</div>
+</article>
+</section>
+<!-- END: VirtualCardsGrid -->
+</main>
+</div>
+<!-- END: MainContentArea -->
+</body></html>

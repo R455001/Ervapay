@@ -1,0 +1,251 @@
+/* Client app pages (wallet, cards, billing, team, settings). */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  container: client-page / inline-size;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.headText {
+  max-width: 70ch;
+  font-size: var(--fs-14);
+  color: var(--text-muted);
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+@container client-page (width >= 520px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container client-page (width >= 1000px) {
+  .kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.statusCell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.sub {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.pending {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--warning);
+}
+
+.panelActions,
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* ---------- Wallet ---------- */
+.entry {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-width: 0;
+}
+
+.entryIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--text-muted);
+  background: color-mix(in oklab, var(--text) 6%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+.entryIcon[data-in] {
+  color: var(--success);
+  background: color-mix(in oklab, var(--success) 14%, transparent);
+}
+
+.amount {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.amount[data-in] {
+  color: var(--success);
+}
+
+.simpleList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.simpleList > li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  align-items: center;
+}
+
+.requestRow {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+}
+
+/* ---------- Cards ---------- */
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-5);
+}
+
+.cardTile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.cardTitle {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cardSpend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.track {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  background: var(--chart-track);
+  border-radius: var(--radius-full);
+}
+
+.track > span {
+  display: block;
+  height: 100%;
+  background: var(--brand-fill);
+  border-radius: inherit;
+}
+
+.track[data-high] > span {
+  background: var(--warning);
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+}
+
+.facts > div {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) 0;
+  font-size: var(--fs-14);
+  border-top: 1px solid var(--border);
+}
+
+.facts dt {
+  color: var(--text-muted);
+}
+
+.facts dd {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-weight: 600;
+}
+
+/* ---------- Billing ---------- */
+.billingTop {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@container client-page (width >= 860px) {
+  .billingTop {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.dueRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dueAmount {
+  font-size: var(--fs-24);
+  font-weight: 800;
+}
+
+/* ---------- Settings ---------- */
+.settingsTop {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@container client-page (width >= 1100px) {
+  .settingsTop {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}

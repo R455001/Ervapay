@@ -1,0 +1,138 @@
+.merchant {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-width: 0;
+  max-width: 280px;
+}
+
+.merchantIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.brand {
+  color: var(--brand-ink);
+  background: color-mix(in oklab, var(--brand) 20%, transparent);
+}
+
+.info {
+  color: var(--info);
+  background: color-mix(in oklab, var(--info) 18%, transparent);
+}
+
+.success {
+  color: var(--success);
+  background: color-mix(in oklab, var(--success) 18%, transparent);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.sub {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.amountCell {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: flex-end;
+}
+
+.amount {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.credit {
+  font-weight: 700;
+  color: var(--success);
+}
+
+/* .amountCell prefix: must beat Badge's own display (same specificity otherwise) */
+.amountCell .inlineStatus {
+  display: none;
+}
+
+/* Once the Status column folds (DataTable lists folded columns in
+   data-folded), Status moves under the amount. */
+:global([data-folded~="status"]) .amountCell .inlineStatus {
+  display: inline-flex;
+}
+
+/* Narrow table (phones): no merchant icon. */
+@container datatable (width < 420px) {
+  .merchantIcon {
+    display: none;
+  }
+
+  .merchant {
+    max-width: 160px;
+  }
+}
+
+/* ---------- Receipt dialog ---------- */
+
+.receipt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.receiptFile {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: var(--fs-14);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.receiptLines {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+  font-size: var(--fs-14);
+  background: color-mix(in oklab, var(--text) 4%, transparent);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.receiptLines > div {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: space-between;
+  padding: var(--space-2) 0;
+}
+
+.receiptLines dt {
+  color: var(--text-muted);
+}
+
+.receiptLines dd {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.receiptTotal {
+  margin-top: var(--space-2);
+  font-weight: 700;
+  border-top: 1px solid var(--border);
+}

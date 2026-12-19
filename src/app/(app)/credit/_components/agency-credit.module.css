@@ -1,0 +1,222 @@
+/* Agency client credit — docs/design/stitch/g3-credit-policy (fixes in its README). */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  container: agency-credit / inline-size;
+}
+
+.headText {
+  font-size: var(--fs-14);
+  color: var(--text-muted);
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+@container agency-credit (width >= 520px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container agency-credit (width >= 1000px) {
+  .kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@container agency-credit (width >= 980px) {
+  .split {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.rules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.funding {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  font-size: 13px;
+  color: var(--text-muted);
+  background: var(--brand-soft);
+  border-radius: var(--radius-md);
+}
+
+.funding strong {
+  color: var(--text);
+}
+
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.toggleRow {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toggleTitle {
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.row2 {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@container agency-credit (width >= 640px) {
+  .row2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.saveRow {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: flex-end;
+}
+
+.matrix {
+  width: 100%;
+  margin-bottom: var(--space-3);
+  font-size: 13px;
+  border-collapse: collapse;
+}
+
+.matrix th,
+.matrix td {
+  padding: var(--space-3) 0;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.matrix thead th {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.matrix tr[data-off] td {
+  color: var(--text-muted);
+}
+
+.muted {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.stackEnd {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.client {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.used {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 120px;
+  font-size: 13px;
+}
+
+.track {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  background: var(--chart-track);
+  border-radius: var(--radius-full);
+}
+
+.track > span {
+  display: block;
+  height: 100%;
+  background: var(--brand-fill);
+}
+
+.actions {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.why {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-6);
+  padding: var(--space-4);
+  background: color-mix(in oklab, var(--text) 3%, transparent);
+  border-radius: var(--radius-md);
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  height: 32px;
+  padding: 0 var(--space-3);
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}

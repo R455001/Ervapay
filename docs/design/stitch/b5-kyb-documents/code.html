@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BizzMoney — Documents Step (B5)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-[#060B26] text-white min-h-screen relative overflow-x-hidden antialiased flex flex-col">
+  <!-- Ambient Gradients -->
+  <div class="fixed inset-0 pointer-events-none z-0">
+    <div class="absolute -top-[15%] left-[5%] w-[600px] h-[600px] rounded-full bg-[#0075FF]/20 blur-[140px]"></div>
+    <div class="absolute top-[40%] right-[-10%] w-[650px] h-[650px] rounded-full bg-[#2CD9FF]/15 blur-[150px]"></div>
+  </div>
+
+  <!-- Slim Top Bar -->
+  <header class="relative z-10 w-full border-b border-white/10 bg-[#0B1437]/60 backdrop-blur-md px-8 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#0075FF] to-[#2CD9FF] flex items-center justify-center font-bold text-white shadow-lg shadow-[#0075FF]/30 text-sm">
+        BM
+      </div>
+      <span class="text-lg font-bold tracking-tight text-white">BizzMoney</span>
+      <span class="ml-3 text-xs uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[#A0AEC0]">KYB Verification</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="text-xs text-[#A0AEC0] hidden sm:inline">Saved 1 min ago</span>
+      <button class="px-4 py-2 text-sm font-medium text-[#A0AEC0] hover:text-white rounded-xl border border-white/10 hover:border-white/20 hover:bg-white/5 transition-all">
+        Save &amp; exit
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Wizard Container -->
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-6 py-10">
+    <div class="grid grid-cols-12 gap-8 items-start">
+      
+      <!-- Left Column: Step Tracker with Steps 1-3 marked Done, Step 4 Current -->
+      <aside class="col-span-12 lg:col-span-4 bg-[#0B1437]/64 border border-white/10 rounded-[20px] p-6 backdrop-blur-md shadow-xl">
+        <div class="mb-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#A0AEC0]">Verification Steps</p>
+          <h2 class="text-xl font-bold text-white mt-1">Company Entity Setup</h2>
+          <p class="text-xs text-[#A0AEC0] mt-1">Uploaded documents are verified through secure automated underwriting queues.</p>
+        </div>
+
+        <nav class="space-y-4">
+          <!-- Step 1: Done -->
+          <div class="flex items-start gap-4 p-3 rounded-xl bg-white/5 border border-white/5">
+            <div class="w-8 h-8 rounded-lg bg-[#01B574]/20 text-[#01B574] flex items-center justify-center text-xs font-bold shrink-0 border border-[#01B574]/40">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium text-white">Business details</span>
+                <span class="text-[11px] font-semibold text-[#01B574] uppercase tracking-wider">Done</span>
+              </div>
+              <p class="text-xs text-[#A0AEC0] mt-0.5 truncate">Apex Growth Media LLC · EIN 12-3456789</p>
+            </div>
+          </div>
+
+          <!-- Step 2: Done -->
+          <div class="flex items-start gap-4 p-3 rounded-xl bg-white/5 border border-white/5">
+            <div class="w-8 h-8 rounded-lg bg-[#01B574]/20 text-[#01B574] flex items-center justify-center text-xs font-bold shrink-0 border border-[#01B574]/40">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium text-white">Registered address</span>
+                <span class="text-[11px] font-semibold text-[#01B574] uppercase tracking-wider">Done</span>
+              </div>
+              <p class="text-xs text-[#A0AEC0] mt-0.5 truncate">580 Howard St, San Francisco, CA</p>
+            </div>
+          </div>
+
+          <!-- Step 3: Done -->
+          <div class="flex items-start gap-4 p-3 rounded-xl bg-white/5 border border-white/5">
+            <div class="w-8 h-8 rounded-lg bg-[#01B574]/20 text-[#01B574] flex items-center justify-center text-xs font-bold shrink-0 border border-[#01B574]/40">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium text-white">Owners &amp; people</span>
+                <span class="text-[11px] font-semibold text-[#01B574] uppercase tracking-wider">Done</span>
+              </div>
+              <p class="text-xs text-[#A0AEC0] mt-0.5 truncate">Alex Vance (100% Beneficial Owner)</p>
+            </div>
+          </div>
+
+          <!-- Step 4: Documents (Current) -->
+          <div class="flex items-start gap-4 p-3 rounded-xl bg-[#0075FF]/15 border border-[#0075FF]/40 relative">
+            <div class="w-8 h-8 rounded-lg bg-[#0075FF] text-white flex items-center justify-center text-xs font-bold shrink-0 shadow-md shadow-[#0075FF]/40">
+              04
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-white">Documents</span>
+                <span class="text-[11px] font-semibold text-[#2CD9FF] uppercase tracking-wider">Current</span>
+              </div>
+              <p class="text-xs text-[#A0AEC0] mt-0.5 truncate">Articles, formation papers &amp; IDs</p>
+            </div>
+          </div>
+
+          <!-- Step 5: Upcoming -->
+          <div class="flex items-start gap-4 p-3 rounded-xl hover:bg-white/5 transition-colors border border-transparent">
+            <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-[#A0AEC0] flex items-center justify-center text-xs font-medium shrink-0">
+              05
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium text-[#A0AEC0]">Additional details</span>
+                <span class="text-[11px] font-medium text-[#A0AEC0] uppercase tracking-wider">Upcoming</span>
+              </div>
+              <p class="text-xs text-[#A0AEC0]/70 mt-0.5 truncate">Anticipated volume and card usage</p>
+            </div>
+          </div>
+
+          <!-- Step 6: Upcoming -->
+          <div class="flex items-start gap-4 p-3 rounded-xl hover:bg-white/5 transition-colors border border-transparent">
+            <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-[#A0AEC0] flex items-center justify-center text-xs font-medium shrink-0">
+              06
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium text-[#A0AEC0]">Agreements</span>
+                <span class="text-[11px] font-medium text-[#A0AEC0] uppercase tracking-wider">Upcoming</span>
+              </div>
+              <p class="text-xs text-[#A0AEC0]/70 mt-0.5 truncate">Signatures and final verification attestations</p>
+            </div>
+          </div>
+        </nav>
+
+        <div class="mt-8 pt-6 border-t border-white/10">
+          <div class="flex items-center gap-2 text-xs text-[#A0AEC0]">
+            <svg class="w-4 h-4 text-[#0075FF]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Clear scans accelerate review approval</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Column: Documents Upload Panels -->
+      <section class="col-span-12 lg:col-span-8 bg-[#0B1437]/64 border border-white/10 rounded-[20px] p-8 backdrop-blur-md shadow-2xl">
+        
+        <!-- Header -->
+        <div class="flex items-center justify-between pb-6 mb-6 border-b border-white/10">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#0075FF]">Step 4 of 6</span>
+            <h1 class="text-2xl font-bold text-white mt-1">Upload company documents</h1>
+            <p class="text-sm text-[#A0AEC0] mt-1">Please provide clear, government-issued records to establish corporate verification.</p>
+          </div>
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-[#2CD9FF]">
+            <span>Automated document parsing</span>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+
+          <!-- SECTION 1: Certificate of incorporation (UPLOADED STATE) -->
+          <div class="p-5 rounded-2xl bg-[#060B26]/50 border border-white/10">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-sm font-semibold text-white">Certificate of incorporation</h3>
+                <p class="text-xs text-[#A0AEC0]">State stamped articles of formation or registration certificate.</p>
+              </div>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-[#01B574]/15 border border-[#01B574]/30 text-[#01B574] font-medium flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#01B574]"></span> Uploaded
+              </span>
+            </div>
+
+            <!-- Uploaded File Row -->
+            <div class="flex items-center justify-between p-3.5 rounded-xl bg-white/5 border border-white/10">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-[#0075FF]/20 border border-[#0075FF]/30 flex items-center justify-center text-[#2CD9FF]">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-medium text-white">Apex_Articles_of_Incorporation_DE.pdf</span>
+                    <span class="text-xs text-[#01B574] font-medium px-2 py-0.5 rounded bg-[#01B574]/15">Uploaded</span>
+                  </div>
+                  <p class="text-xs text-[#A0AEC0] mt-0.5 tabular-nums">2.4 MB · Stamped by DE Secretary of State</p>
+                </div>
+              </div>
+              <button class="p-2 rounded-lg text-[#A0AEC0] hover:text-[#E31A1A] hover:bg-white/5 transition-colors" title="Remove file">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- SECTION 2: EIN confirmation letter (UPLOADING STATE WITH PROGRESS BAR) -->
+          <div class="p-5 rounded-2xl bg-[#060B26]/50 border border-white/10">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-sm font-semibold text-white">EIN confirmation letter</h3>
+                <p class="text-xs text-[#A0AEC0]">IRS CP-575 or 147C official business taxpayer identification letter.</p>
+              </div>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-[#0075FF]/15 border border-[#0075FF]/30 text-[#2CD9FF] font-medium flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#2CD9FF] animate-ping"></span> Uploading 68%
+              </span>
+            </div>
+
+            <!-- Uploading File Row with Progress -->
+            <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-[#2CD9FF]/10 border border-[#2CD9FF]/20 flex items-center justify-center text-[#2CD9FF]">
+                    <svg class="w-5 h-5 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-sm font-medium text-white">IRS_CP575_EIN_Notice.pdf</span>
+                    <p class="text-xs text-[#A0AEC0] tabular-nums">1.8 MB of 2.6 MB · 2 seconds remaining</p>
+                  </div>
+                </div>
+                <button class="text-xs text-[#A0AEC0] hover:text-white px-2 py-1 rounded hover:bg-white/5">
+                  Cancel
+                </button>
+              </div>
+              <!-- Progress Bar -->
+              <div class="w-full bg-[#060B26] rounded-full h-2 overflow-hidden border border-white/10">
+                <div class="bg-gradient-to-r from-[#0075FF] to-[#2CD9FF] h-2 rounded-full transition-all duration-300 shadow-sm shadow-[#0075FF]/50" style="width: 68%"></div>
+              </div>
+            </div>
+
+            <!-- Drop Zone fallback underneath -->
+            <div class="mt-3 border-2 border-dashed border-white/10 hover:border-[#0075FF]/50 rounded-xl p-4 text-center cursor-pointer transition-all bg-[#060B26]/30">
+              <p class="text-xs text-[#A0AEC0]">Or drop a replacement file · PDF, JPG or PNG up to 10 MB</p>
+            </div>
+          </div>
+
+          <!-- SECTION 3: Owner ID (REJECTED STATE WITH ERROR) -->
+          <div class="p-5 rounded-2xl bg-[#060B26]/50 border border-[#E31A1A]/30 shadow-[0_0_15px_rgba(227,26,26,0.08)]">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-sm font-semibold text-white">Owner ID (front and back)</h3>
+                <p class="text-xs text-[#A0AEC0]">Valid government-issued passport or driver's license for Alex Vance.</p>
+              </div>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-[#E31A1A]/15 border border-[#E31A1A]/30 text-[#E31A1A] font-medium flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Upload failed
+              </span>
+            </div>
+
+            <!-- Rejected file row -->
+            <div class="p-3.5 rounded-xl bg-[#E31A1A]/10 border border-[#E31A1A]/30 flex items-center justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-[#E31A1A]/20 border border-[#E31A1A]/30 flex items-center justify-center text-[#E31A1A]">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-medium text-white">Alex_Passport_FullResolution_Scan.tiff</span>
+                    <span class="text-xs text-[#E31A1A] font-medium tabular-nums">14.2 MB</span>
+                  </div>
+                  <p class="text-xs text-[#E31A1A] font-medium mt-0.5 flex items-center gap-1">
+                    <span>File is larger than 10 MB. Please compress or upload a smaller file.</span>
+                  </p>
+                </div>
+              </div>
+              <button class="px-3 py-1.5 text-xs font-semibold text-white bg-[#E31A1A]/20 hover:bg-[#E31A1A]/30 rounded-lg border border-[#E31A1A]/40 transition-colors">
+                Remove &amp; retry
+              </button>
+            </div>
+
+            <!-- Standard Dashed Drag & Drop Zone -->
+            <div class="border-2 border-dashed border-[#E31A1A]/40 hover:border-[#0075FF] rounded-xl p-6 text-center cursor-pointer transition-all bg-[#060B26]/40">
+              <div class="w-10 h-10 mx-auto rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#A0AEC0] mb-2">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+              </div>
+              <p class="text-sm font-medium text-white">Drop a file or browse</p>
+              <p class="text-xs text-[#A0AEC0] mt-1">PDF, JPG or PNG up to 10 MB</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="pt-6 mt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3 w-full sm:w-auto">
+            <button type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-semibold text-[#A0AEC0] hover:text-white transition-all flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+              <span>Back</span>
+            </button>
+            <button type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-semibold text-white transition-all">
+              Save draft
+            </button>
+          </div>
+          <button type="button" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-[#0075FF] hover:bg-[#0075FF]/90 text-sm font-semibold text-white shadow-lg shadow-[#0075FF]/30 transition-all flex items-center justify-center gap-2">
+            <span>Continue</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </button>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+</body>
+</html>

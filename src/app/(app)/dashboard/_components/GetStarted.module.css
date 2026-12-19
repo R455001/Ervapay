@@ -1,0 +1,135 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-8);
+}
+
+@media (width < 640px) {
+  .panel {
+    padding: var(--space-5);
+  }
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: var(--fs-24);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  font-size: var(--fs-14);
+  color: var(--text-muted);
+}
+
+.progressText {
+  font-size: var(--fs-14);
+  color: var(--text-muted);
+}
+
+.progressText strong {
+  color: var(--text);
+}
+
+.track {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  background: var(--chart-track);
+  border-radius: var(--radius-full);
+}
+
+.track > span {
+  display: block;
+  height: 100%;
+  background: var(--brand-fill);
+  border-radius: inherit;
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (width >= 900px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.step {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  width: 100%;
+  padding: var(--space-4);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: color-mix(in oklab, var(--text) 3%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+a.step:hover,
+button.step:hover {
+  background: color-mix(in oklab, var(--brand) 8%, transparent);
+  border-color: color-mix(in oklab, var(--brand) 45%, transparent);
+}
+
+.stepIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--brand-ink);
+  background: var(--brand-soft);
+  border-radius: var(--radius-md);
+}
+
+.stepIcon[data-done] {
+  color: var(--success);
+  background: color-mix(in oklab, var(--success) 14%, transparent);
+}
+
+.stepText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.stepTitle {
+  font-weight: 600;
+}
+
+.stepHint {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+}

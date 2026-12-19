@@ -1,0 +1,91 @@
+.trigger {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--text);
+  border-radius: 10px;
+  transition: background-color var(--transition);
+}
+
+.trigger:hover {
+  background: color-mix(in oklab, var(--text) 6%, transparent);
+}
+
+@media (width >= 1024px) {
+  .trigger {
+    display: none;
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: var(--overlay);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease;
+}
+
+.drawer {
+  position: fixed;
+  inset: var(--shell-gap) auto var(--shell-gap) var(--shell-gap);
+  z-index: var(--z-modal);
+  display: flex;
+  width: min(var(--sidebar-width), calc(100vw - 2 * var(--shell-gap)));
+  overflow: hidden;
+  animation: slideIn 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.drawer[data-state="closed"] {
+  animation: slideOut 0.2s ease forwards;
+}
+
+.overlay[data-state="closed"] {
+  animation: fadeOut 0.2s ease forwards;
+}
+
+.close {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-4);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--text-muted);
+  border-radius: 10px;
+}
+
+.close:hover {
+  color: var(--text);
+  background: color-mix(in oklab, var(--text) 6%, transparent);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+@keyframes slideOut {
+  to {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}

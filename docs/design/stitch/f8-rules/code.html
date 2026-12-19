@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-tertiary-container":"#00311c","on-background":"#dee1ff","surface-container-lowest":"#070c27","outline":"#8b90a1","on-primary-fixed-variant":"#004397","surface-tint":"#afc6ff","on-secondary-container":"#005363","on-tertiary-fixed-variant":"#005232","secondary-fixed":"#b0ecff","on-surface":"#dee1ff","surface-bright":"#323754","inverse-surface":"#dee1ff","on-primary":"#002d6c","error-container":"#93000a","primary-fixed-dim":"#afc6ff","on-tertiary":"#003921","background":"#0c112c","tertiary-container":"#00a56a","primary":"#afc6ff","primary-fixed":"#d9e2ff","primary-container":"#518dff","tertiary-fixed-dim":"#4fdf99","tertiary-fixed":"#6ffcb4","on-secondary-fixed-variant":"#004e5e","on-secondary":"#003641","on-primary-fixed":"#001a43","surface-container-high":"#232844","secondary-container":"#00cdf2","surface-container-low":"#141a35","secondary":"#88e4ff","surface-container-highest":"#2e334f","on-surface-variant":"#c1c6d7","outline-variant":"#414755","on-tertiary-fixed":"#002111","tertiary":"#4fdf99","on-error-container":"#ffdad6","surface-variant":"#2e334f","secondary-fixed-dim":"#2ad8fe","inverse-primary":"#0059c6","surface-dim":"#0c112c","surface":"#0c112c","on-error":"#690005","surface-container":"#191e39","error":"#ffb4ab","inverse-on-surface":"#2a2f4b","on-primary-container":"#00275f","on-secondary-fixed":"#001f27"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"1.5rem","space-lg":"1.5rem","space-md":"1rem","space-xs":"0.25rem","margin":"2rem","space-sm":"0.5rem","space-xl":"2rem"},"fontFamily":{"headline-lg":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"]},"fontSize":{"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"700"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.005em","fontWeight":"600"}],"label-sm":["10px",{"lineHeight":"14px","letterSpacing":"0.05em","fontWeight":"700"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-xl":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low/75 backdrop-blur-xl z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1 overflow-y-auto"><div class="p-space-lg flex items-center gap-space-sm"><div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center shadow-[0_4px_14px_rgba(81,141,255,0.4)] flex-shrink-0"><span class="font-headline-sm text-headline-sm font-bold text-on-primary-container tracking-tight">AG</span></div><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">Apex Growth</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">CLIENT PORTAL</span></div></div><div class="px-space-md py-space-xs"><span class="px-space-sm font-label-sm text-label-sm uppercase tracking-wider text-outline">Main</span><nav class="mt-space-xs flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-bold shadow-[0_4px_14px_rgba(81,141,255,0.35)]"><a class="flex items-center gap-3 px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" data-path="home" href="#"><span class="material-symbols-outlined text-[20px]">home</span><span>Home</span></a><a class="flex items-center gap-3 px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" data-path="wallet" href="#"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span>Wallet</span></a><a class="flex items-center gap-3 px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" data-path="cards" href="#"><span class="material-symbols-outlined text-[20px]">credit_card</span><span>Cards</span></a></nav></div><div class="px-space-md py-space-xs mt-space-sm"><span class="px-space-sm font-label-sm text-label-sm uppercase tracking-wider text-outline">ADS MANAGEMENT</span><nav class="mt-space-xs flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-bold shadow-[0_4px_14px_rgba(81,141,255,0.35)]"><a class="flex items-center gap-3 px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" data-path="campaigns" href="#"><span class="material-symbols-outlined text-[20px]">campaign</span><span>Campaigns</span></a><a class="flex items-center gap-3 px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" data-path="ad-accounts" href="#"><span class="material-symbols-outlined text-[20px]">manage_accounts</span><span>Ad accounts</span></a><a class="flex items-center gap-3 px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" data-path="creatives" href="#"><span class="material-symbols-outlined text-[20px]">photo_library</span><span>Creatives</span></a><a aria-current="page" class="flex items-center gap-3 px-space-md py-space-sm rounded-lg transition-all bg-primary-container text-on-primary-container font-bold shadow-[0_4px_14px_rgba(81,141,255,0.35)]" data-path="rules" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span>Rules</span></a><a class="flex items-center gap-3 px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" data-path="reports" href="#"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span>Reports</span></a></nav></div><div class="px-space-md py-space-xs mt-space-sm"><span class="px-space-sm font-label-sm text-label-sm uppercase tracking-wider text-outline">FINANCE</span><nav class="mt-space-xs flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-bold shadow-[0_4px_14px_rgba(81,141,255,0.35)]"><a class="flex items-center gap-3 px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" data-path="credit" href="#"><span class="material-symbols-outlined text-[20px]">payments</span><span>Credit</span></a><a class="flex items-center gap-3 px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" data-path="billing" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>Billing</span></a><a class="flex items-center gap-3 px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" data-path="team" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span>Team</span></a></nav></div></div><div class="p-space-md flex flex-col gap-space-sm bg-surface-container/50 backdrop-blur-md"><div class="p-space-sm rounded-xl bg-surface-container-highest/60 flex items-center justify-between gap-space-xs"><div class="flex items-center gap-space-sm min-w-0"><div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center flex-shrink-0 text-on-primary-container font-label-md text-label-md font-bold">CJ</div><div class="flex flex-col min-w-0"><div class="flex items-center gap-1"><span class="font-label-md text-label-md font-bold text-on-surface truncate">Clara Jensen</span><span class="px-1.5 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm">ADMIN</span></div><span class="font-body-sm text-body-sm text-on-surface-variant truncate">Northwind Outdoor</span></div></div><a class="p-1.5 rounded-lg text-outline hover:bg-surface-container-high hover:text-error transition-all flex items-center justify-center" data-path="login" href="#" title="Sign out"><span class="material-symbols-outlined text-[18px]">logout</span></a></div><div class="text-center"><span class="font-label-sm text-label-sm text-outline/60">Powered by <span class="text-primary font-semibold">BizzMoney</span></span></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-low/75 backdrop-blur-xl z-40 flex items-center justify-between px-space-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-md"><span class="font-headline-sm text-headline-sm text-on-surface">Apex Growth Client Portal</span></div><div class="flex-1 max-w-md mx-space-xl"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-outline text-[20px]">search</span><input class="w-full h-10 pl-10 pr-4 bg-surface-container-highest/60 text-on-surface placeholder:text-outline font-body-sm text-body-sm rounded-xl focus:outline-none focus:bg-surface-container-highest focus:ring-1 focus:ring-primary transition-all" placeholder="Search campaigns, accounts, or metrics..." type="text"/></div></div><div class="flex items-center gap-space-md"><button class="w-9 h-9 rounded-xl bg-surface-container-highest/60 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-all relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary"></span></button><button class="w-9 h-9 rounded-xl bg-surface-container-highest/60 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-all" type="button"><span class="material-symbols-outlined text-[20px]">settings</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16 px-space-xl bg-background min-h-screen"><div class="flex flex-col w-full pb-space-xl">
+<!-- Dynamic Ambient Glow Layer (Contained) -->
+<div class="relative w-full">
+<div class="absolute -top-12 right-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-48 left-10 w-72 h-72 bg-secondary-container/5 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<!-- Header & Action Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-lg">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs mb-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">AUTOMATION ENGINE</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold tracking-tight">POLLING ACTIVE</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Rules</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Rules check your campaigns every hour and act for you.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center bg-surface-container-high px-space-md py-2 rounded-xl text-on-surface-variant gap-2 text-body-sm font-body-sm shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-tertiary">schedule</span>
+<span>Next check in <strong class="text-on-surface font-semibold tabular-nums">24m 10s</strong></span>
+</div>
+<button class="flex items-center gap-2 bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg px-space-lg h-11 rounded-xl shadow-[0_4px_20px_0_rgba(81,141,255,0.40)] transition-all transform active:scale-95" id="open-drawer-btn">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Create rule</span>
+</button>
+</div>
+</div>
+<!-- Main Workspace: Split View with Rules List + Open Drawer -->
+<div class="grid grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Cards List & Bottom Activity (Spans 7 cols when drawer open) -->
+<div class="col-span-12 lg:col-span-7 flex flex-col gap-space-lg min-w-0">
+<!-- Metrics Strip -->
+<div class="grid grid-cols-3 gap-space-sm bg-surface-container/60 backdrop-blur-xl p-space-sm rounded-xl">
+<div class="flex items-center gap-3 p-space-sm rounded-lg bg-surface-container-low">
+<div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">auto_mode</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Active Rules</span>
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">5 running</span>
+</div>
+</div>
+<div class="flex items-center gap-3 p-space-sm rounded-lg bg-surface-container-low">
+<div class="w-10 h-10 rounded-xl bg-tertiary-container/20 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-tertiary text-[20px]">bolt</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Triggered 24h</span>
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">14 actions</span>
+</div>
+</div>
+<div class="flex items-center gap-3 p-space-sm rounded-lg bg-surface-container-low">
+<div class="w-10 h-10 rounded-xl bg-secondary-container/20 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary text-[20px]">shield</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Budget Protected</span>
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">$3,840.00</span>
+</div>
+</div>
+</div>
+<!-- Rule Cards Stream -->
+<div class="flex flex-col gap-space-md">
+<!-- Card 1: Pause high CPA ad groups -->
+<div class="p-space-lg rounded-xl bg-surface-container-low/90 backdrop-blur-xl shadow-md transition-all hover:bg-surface-container/90 relative group">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-start gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary flex-shrink-0 shadow-sm mt-0.5">
+<span class="material-symbols-outlined text-[20px]">pause_circle</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Pause high CPA ad groups</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest font-label-sm text-label-sm text-on-surface-variant font-medium">Auto-Stop</span>
+</div>
+<!-- Natural language in bold white text -->
+<p class="font-body-lg text-body-lg font-bold text-on-surface leading-snug">
+                    “If CPA is above <span class="tabular-nums text-on-surface">$30.00</span> for 3 consecutive days, pause the ad group.”
+                  </p>
+<!-- Metadata bar -->
+<div class="flex flex-wrap items-center gap-y-1 gap-x-4 mt-3 pt-3 bg-surface-container-lowest/40 px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-outline text-[16px]">target</span>
+<span>Applies to: <span class="text-on-surface font-medium">All active Meta and TikTok campaigns</span></span>
+</div>
+<span class="text-outline-variant font-bold">·</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[16px]">history</span>
+<span>Last run: <span class="text-on-surface font-medium">2h ago</span> (1 ad group paused)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Controls -->
+<div class="flex items-center gap-3 flex-shrink-0">
+<button aria-pressed="true" class="w-11 h-6 rounded-full bg-primary-container relative p-0.5 transition-colors focus:outline-none flex items-center shadow-[0_0_12px_rgba(81,141,255,0.4)]" type="button">
+<span class="w-5 h-5 rounded-full bg-on-primary-container shadow transform translate-x-5 transition-transform"></span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2: Scale budget on high ROAS -->
+<div class="p-space-lg rounded-xl bg-surface-container-low/90 backdrop-blur-xl shadow-md transition-all hover:bg-surface-container/90 relative group">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-start gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary flex-shrink-0 shadow-sm mt-0.5">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Scale budget on high ROAS</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest font-label-sm text-label-sm text-on-surface-variant font-medium">Growth</span>
+</div>
+<!-- Natural language in bold white text (ROAS in white tabular nums) -->
+<p class="font-body-lg text-body-lg font-bold text-on-surface leading-snug">
+                    “If ROAS is above <span class="tabular-nums text-on-surface">3.00x</span> over the last 7 days, increase daily budget by <span class="tabular-nums text-on-surface">10%</span> (maximum budget <span class="tabular-nums text-on-surface">$600.00/day</span>).”
+                  </p>
+<div class="flex flex-wrap items-center gap-y-1 gap-x-4 mt-3 pt-3 bg-surface-container-lowest/40 px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-outline text-[16px]">target</span>
+<span>Applies to: <span class="text-on-surface font-medium">Black Friday Early Access, Fall Apparel PMax</span></span>
+</div>
+<span class="text-outline-variant font-bold">·</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[16px]">history</span>
+<span>Last run: <span class="text-on-surface font-medium">1h ago</span> (Budget increased for 2 campaigns)</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 flex-shrink-0">
+<button aria-pressed="true" class="w-11 h-6 rounded-full bg-primary-container relative p-0.5 transition-colors focus:outline-none flex items-center shadow-[0_0_12px_rgba(81,141,255,0.4)]" type="button">
+<span class="w-5 h-5 rounded-full bg-on-primary-container shadow transform translate-x-5 transition-transform"></span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3: Low wallet balance alert -->
+<div class="p-space-lg rounded-xl bg-surface-container-low/90 backdrop-blur-xl shadow-md transition-all hover:bg-surface-container/90 relative group">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-start gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary flex-shrink-0 shadow-sm mt-0.5">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Low wallet balance alert</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest font-label-sm text-label-sm text-on-surface-variant font-medium">Finance Alert</span>
+</div>
+<p class="font-body-lg text-body-lg font-bold text-on-surface leading-snug">
+                    “If client wallet balance falls below <span class="tabular-nums text-on-surface">$1,000.00</span>, send an immediate notification to admin.”
+                  </p>
+<div class="flex flex-wrap items-center gap-y-1 gap-x-4 mt-3 pt-3 bg-surface-container-lowest/40 px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-outline text-[16px]">target</span>
+<span>Applies to: <span class="text-on-surface font-medium">Northwind Outdoor sub-wallet</span></span>
+</div>
+<span class="text-outline-variant font-bold">·</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[16px]">history</span>
+<span>Last run: <span class="text-on-surface font-medium">Checked 15m ago</span> (Balance <span class="tabular-nums text-on-surface font-medium">$4,200.00</span>)</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 flex-shrink-0">
+<button aria-pressed="true" class="w-11 h-6 rounded-full bg-primary-container relative p-0.5 transition-colors focus:outline-none flex items-center shadow-[0_0_12px_rgba(81,141,255,0.4)]" type="button">
+<span class="w-5 h-5 rounded-full bg-on-primary-container shadow transform translate-x-5 transition-transform"></span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4: Ad rejection alert -->
+<div class="p-space-lg rounded-xl bg-surface-container-low/90 backdrop-blur-xl shadow-md transition-all hover:bg-surface-container/90 relative group">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-start gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary flex-shrink-0 shadow-sm mt-0.5">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Ad rejection alert</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest font-label-sm text-label-sm text-on-surface-variant font-medium">Compliance</span>
+</div>
+<p class="font-body-lg text-body-lg font-bold text-on-surface leading-snug">
+                    “If any ad status changes to Rejected by platform policy, send an urgent notification.”
+                  </p>
+<div class="flex flex-wrap items-center gap-y-1 gap-x-4 mt-3 pt-3 bg-surface-container-lowest/40 px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-outline text-[16px]">target</span>
+<span>Applies to: <span class="text-on-surface font-medium">All connected ad platforms</span></span>
+</div>
+<span class="text-outline-variant font-bold">·</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[16px]">history</span>
+<span>Last run: <span class="text-on-surface font-medium">3h ago</span> (Alert sent for 1 ad on Meta)</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 flex-shrink-0">
+<button aria-pressed="true" class="w-11 h-6 rounded-full bg-primary-container relative p-0.5 transition-colors focus:outline-none flex items-center shadow-[0_0_12px_rgba(81,141,255,0.4)]" type="button">
+<span class="w-5 h-5 rounded-full bg-on-primary-container shadow transform translate-x-5 transition-transform"></span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 5: Payment card decline alert -->
+<div class="p-space-lg rounded-xl bg-surface-container-low/90 backdrop-blur-xl shadow-md transition-all hover:bg-surface-container/90 relative group">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-start gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary flex-shrink-0 shadow-sm mt-0.5">
+<span class="material-symbols-outlined text-[20px]">credit_card_off</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Payment card decline alert</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest font-label-sm text-label-sm text-on-surface-variant font-medium">Safeguard</span>
+</div>
+<p class="font-body-lg text-body-lg font-bold text-on-surface leading-snug">
+                    “If a card charge fails on any connected ad account, trigger an urgent notification and pause affected campaigns.”
+                  </p>
+<div class="flex flex-wrap items-center gap-y-1 gap-x-4 mt-3 pt-3 bg-surface-container-lowest/40 px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-outline text-[16px]">target</span>
+<span>Applies to: <span class="text-on-surface font-medium">Visa •••• 4821 and Visa •••• 9104</span></span>
+</div>
+<span class="text-outline-variant font-bold">·</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[16px]">history</span>
+<span>Last run: <span class="text-on-surface font-medium">All card payments active</span></span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 flex-shrink-0">
+<button aria-pressed="true" class="w-11 h-6 rounded-full bg-primary-container relative p-0.5 transition-colors focus:outline-none flex items-center shadow-[0_0_12px_rgba(81,141,255,0.4)]" type="button">
+<span class="w-5 h-5 rounded-full bg-on-primary-container shadow transform translate-x-5 transition-transform"></span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Activity Log Panel -->
+<div class="p-space-lg rounded-xl bg-surface-container-low/90 backdrop-blur-xl shadow-md mt-space-sm">
+<div class="flex items-center justify-between mb-space-md pb-space-sm bg-surface-container-lowest/30 px-space-md py- space-sm rounded-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">dataset</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recent rule activity</h2>
+</div>
+<a class="font-label-md text-label-md text-primary hover:text-secondary transition-colors flex items-center gap-1" href="#">
+<span>View full audit log</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="text-outline font-label-sm text-label-sm uppercase tracking-wider bg-surface-container-highest/20">
+<th class="py-2.5 px-3 rounded-l-lg">Time</th>
+<th class="py-2.5 px-3">Rule</th>
+<th class="py-2.5 px-3">Action Executed</th>
+<th class="py-2.5 px-3 text-right rounded-r-lg">Direct Action</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors group">
+<td class="py-3 px-3 text-on-surface-variant font-medium whitespace-nowrap">Today, 2:15 PM</td>
+<td class="py-3 px-3 font-semibold text-on-surface whitespace-nowrap">Pause high CPA ad groups</td>
+<td class="py-3 px-3 text-on-surface">
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+                      Paused ad group: <strong class="font-medium text-on-surface">Cold Prospecting - Lookalike</strong>
+</span>
+</td>
+<td class="py-3 px-3 text-right">
+<button class="font-label-md text-label-md text-secondary hover:text-secondary-fixed font-semibold hover:underline">Undo action</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors group">
+<td class="py-3 px-3 text-on-surface-variant font-medium whitespace-nowrap">Today, 1:00 PM</td>
+<td class="py-3 px-3 font-semibold text-on-surface whitespace-nowrap">Scale budget on high ROAS</td>
+<td class="py-3 px-3 text-on-surface">
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                      Increased budget from <span class="tabular-nums text-on-surface">$250.00</span> to <span class="tabular-nums text-on-surface">$275.00</span> on <strong class="font-medium text-on-surface">Fall Apparel PMax</strong>
+</span>
+</td>
+<td class="py-3 px-3 text-right">
+<button class="font-label-md text-label-md text-secondary hover:text-secondary-fixed font-semibold hover:underline">Undo action</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors group">
+<td class="py-3 px-3 text-on-surface-variant font-medium whitespace-nowrap">Yesterday, 6:40 PM</td>
+<td class="py-3 px-3 font-semibold text-on-surface whitespace-nowrap">Ad rejection alert</td>
+<td class="py-3 px-3 text-on-surface">
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                      Notification sent: <strong class="font-medium text-on-surface">Story Banner Promo 20% Off</strong> rejected on Meta
+                    </span>
+</td>
+<td class="py-3 px-3 text-right">
+<button class="font-label-md text-label-md text-primary hover:text-secondary font-semibold hover:underline">View ad</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column: OPEN DRAWER ('Create rule' - ~420px width / 5 cols) -->
+<aside class="col-span-12 lg:col-span-5 bg-surface-container/95 backdrop-blur-2xl rounded-2xl p-space-lg shadow-2xl flex flex-col gap-space-md sticky top-20" id="create-rule-drawer">
+<!-- Drawer Header -->
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Create rule</h2>
+<span class="font-label-sm text-label-sm text-outline">Automated Logic Builder</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-lg bg-surface-container-highest/60 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" id="close-drawer-btn">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Condition (IF) Section -->
+<div class="flex flex-col gap-2 p-space-sm rounded-xl bg-surface-container-lowest/70">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-primary-container/30 text-primary font-label-sm text-label-sm font-bold">IF</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Condition</span>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-1">
+<div>
+<label class="block font-label-sm text-label-sm text-outline mb-1">Metric</label>
+<div class="relative">
+<select class="w-full h-10 px-3 bg-surface-container-highest text-on-surface font-body-sm text-body-sm rounded-xl focus:outline-none focus:ring-1 focus:ring-primary appearance-none cursor-pointer" id="metric-select">
+<option selected="" value="CPA">CPA (Cost per Acquisition)</option>
+<option value="ROAS">ROAS</option>
+<option value="Spend">Spend</option>
+<option value="Conversions">Conversions</option>
+<option value="Wallet Balance">Wallet Balance</option>
+</select>
+<span class="material-symbols-outlined text-outline text-[18px] absolute right-2.5 top-2.5 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-outline mb-1">Operator</label>
+<div class="relative">
+<select class="w-full h-10 px-3 bg-surface-container-highest text-on-surface font-body-sm text-body-sm rounded-xl focus:outline-none focus:ring-1 focus:ring-primary appearance-none cursor-pointer" id="operator-select">
+<option selected="">is greater than (&gt;)</option>
+<option>is less than (&lt;)</option>
+<option>equals (=)</option>
+</select>
+<span class="material-symbols-outlined text-outline text-[18px] absolute right-2.5 top-2.5 pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="block font-label-sm text-label-sm text-outline mb-1">Threshold value</label>
+<div class="relative">
+<input class="w-full h-10 px-3 bg-surface-container-highest text-on-surface font-body-sm text-body-sm rounded-xl focus:outline-none focus:ring-1 focus:ring-primary tabular-nums" id="value-input" type="text" value="$30.00"/>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-outline mb-1">Time window</label>
+<div class="relative">
+<select class="w-full h-10 px-3 bg-surface-container-highest text-on-surface font-body-sm text-body-sm rounded-xl focus:outline-none focus:ring-1 focus:ring-primary appearance-none cursor-pointer" id="window-select">
+<option>Today</option>
+<option selected="">Last 3 days</option>
+<option>Last 7 days</option>
+<option>Last 14 days</option>
+</select>
+<span class="material-symbols-outlined text-outline text-[18px] absolute right-2.5 top-2.5 pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action (THEN) Section -->
+<div class="flex flex-col gap-2 p-space-sm rounded-xl bg-surface-container-lowest/70">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-bold">THEN</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Action</span>
+</div>
+<div class="mt-1">
+<label class="block font-label-sm text-label-sm text-outline mb-1">Execute automated action</label>
+<div class="relative">
+<select class="w-full h-10 px-3 bg-surface-container-highest text-on-surface font-body-sm text-body-sm rounded-xl focus:outline-none focus:ring-1 focus:ring-primary appearance-none cursor-pointer" id="action-select">
+<option>Pause campaign</option>
+<option selected="">Pause ad group</option>
+<option>Change budget by %</option>
+<option>Send notification</option>
+</select>
+<span class="material-symbols-outlined text-outline text-[18px] absolute right-2.5 top-2.5 pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Budget adjustment parameters (Disabled state demonstration) -->
+<div class="opacity-50 pointer-events-none mt-1">
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="block font-label-sm text-label-sm text-outline mb-1">Adjustment (%)</label>
+<input class="w-full h-9 px-3 bg-surface-container-highest/40 text-on-surface-variant font-body-sm text-body-sm rounded-xl cursor-not-allowed tabular-nums" disabled="" type="text" value="+10%"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-outline mb-1">Max Cap ($/day)</label>
+<input class="w-full h-9 px-3 bg-surface-container-highest/40 text-on-surface-variant font-body-sm text-body-sm rounded-xl cursor-not-allowed tabular-nums" disabled="" type="text" value="$600.00"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Scope (Apply to) Section -->
+<div class="flex flex-col gap-2 p-space-sm rounded-xl bg-surface-container-lowest/70">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm font-bold">SCOPE</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Apply to</span>
+</div>
+<div class="mt-1">
+<label class="block font-label-sm text-label-sm text-outline mb-1">Target campaigns</label>
+<div class="relative">
+<select class="w-full h-10 px-3 bg-surface-container-highest text-on-surface font-body-sm text-body-sm rounded-xl focus:outline-none focus:ring-1 focus:ring-primary appearance-none cursor-pointer" id="scope-select">
+<option selected="">All active campaigns</option>
+<option>Specific campaigns</option>
+<option>Specific platforms</option>
+</select>
+<span class="material-symbols-outlined text-outline text-[18px] absolute right-2.5 top-2.5 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="mt-1">
+<label class="block font-label-sm text-label-sm text-outline mb-1">Filter by network platforms</label>
+<!-- Neutral grey platform letter tiles -->
+<div class="flex items-center gap-2 pt-0.5">
+<button class="w-8 h-8 rounded-lg bg-surface-container-highest text-on-surface hover:bg-surface-bright flex items-center justify-center font-label-md text-label-md font-bold transition-all shadow-sm" title="Meta" type="button">M</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-highest text-on-surface hover:bg-surface-bright flex items-center justify-center font-label-md text-label-md font-bold transition-all shadow-sm" title="Google" type="button">G</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-highest text-on-surface hover:bg-surface-bright flex items-center justify-center font-label-md text-label-md font-bold transition-all shadow-sm" title="TikTok" type="button">T</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-highest text-on-surface hover:bg-surface-bright flex items-center justify-center font-label-md text-label-md font-bold transition-all shadow-sm" title="Pinterest" type="button">P</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-highest text-on-surface hover:bg-surface-bright flex items-center justify-center font-label-md text-label-md font-bold transition-all shadow-sm" title="LinkedIn" type="button">in</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-highest text-on-surface hover:bg-surface-bright flex items-center justify-center font-label-md text-label-md font-bold transition-all shadow-sm" title="Snapchat" type="button">S</button>
+</div>
+</div>
+</div>
+<!-- Notifications Section -->
+<div class="flex flex-col gap-2 p-space-sm rounded-xl bg-surface-container-lowest/70">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Notifications</span>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-5 h-5 rounded-md bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">Send email notification to <strong class="text-on-surface font-semibold">Clara Jensen</strong> (clara@northwindoutdoor.com)</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-5 h-5 rounded-md bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">In-app push &amp; workspace alert banner</span>
+</label>
+</div>
+<!-- Live Rule Preview -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest border-0 relative overflow-hidden">
+<div class="flex items-center gap-1.5 mb-1.5 text-secondary">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider">Live Logic Preview</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed" id="rule-preview-text">
+<strong class="text-primary font-bold">IF</strong> CPA is above <span class="tabular-nums font-semibold">$30.00</span> for the last 3 days <strong class="text-tertiary font-bold">THEN</strong> pause the ad group on all active campaigns and notify clara@northwindoutdoor.com
+            </p>
+</div>
+</div>
+<!-- Drawer Footer Buttons -->
+<div class="pt-space-xs flex items-center justify-end gap-space-sm mt-auto">
+<button class="px-space-md h-11 rounded-xl bg-surface-container-highest hover:bg-surface-bright text-on-surface font-label-md text-label-md font-semibold transition-colors" id="cancel-drawer-btn" type="button">
+            Cancel
+          </button>
+<button class="flex-1 px-space-lg h-11 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md font-bold shadow-[0_4px_14px_rgba(81,141,255,0.4)] transition-all" type="button">
+            Save &amp; activate rule
+          </button>
+</div>
+</aside>
+</div>
+</div>
+</div>
+<script>
+  // Dynamic Rule preview sync
+  const metricInput = document.getElementById('metric-select');
+  const valueInput = document.getElementById('value-input');
+  const windowInput = document.getElementById('window-select');
+  const actionInput = document.getElementById('action-select');
+  const previewText = document.getElementById('rule-preview-text');
+
+  function updatePreview() {
+    if (!previewText) return;
+    const metric = metricInput.value;
+    const val = valueInput.value || '$0.00';
+    const win = windowInput.value.toLowerCase();
+    const act = actionInput.value.toLowerCase();
+
+    previewText.innerHTML = `<strong class="text-primary font-bold">IF</strong> ${metric} is above <span class="tabular-nums font-semibold">${val}</span> for ${win} <strong class="text-tertiary font-bold">THEN</strong> ${act} on all active campaigns and notify clara@northwindoutdoor.com`;
+  }
+
+  [metricInput, valueInput, windowInput, actionInput].forEach(el => {
+    if (el) el.addEventListener('input', updatePreview);
+  });
+
+  // Drawer toggle interactions
+  const openBtn = document.getElementById('open-drawer-btn');
+  const closeBtn = document.getElementById('close-drawer-btn');
+  const cancelBtn = document.getElementById('cancel-drawer-btn');
+  const drawer = document.getElementById('create-rule-drawer');
+
+  function toggleDrawer(show) {
+    if (!drawer) return;
+    if (show) {
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    } else {
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+  }
+
+  if (closeBtn) closeBtn.addEventListener('click', () => toggleDrawer(false));
+  if (cancelBtn) cancelBtn.addEventListener('click', () => toggleDrawer(false));
+  if (openBtn) openBtn.addEventListener('click', () => toggleDrawer(true));
+</script></main></div></body></html>

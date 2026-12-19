@@ -1,0 +1,228 @@
+/* Client credit — docs/design/stitch/g1-bizzscore + g2-client-credit. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  container: credit / inline-size;
+}
+
+.stackLg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@container credit (width >= 980px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+@container credit (width >= 520px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container credit (width >= 1000px) {
+  .kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.muted {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  align-items: center;
+  justify-content: center;
+  margin: var(--space-2) 0;
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+  font-size: var(--fs-14);
+}
+
+.bands {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-4) 0 var(--space-3);
+}
+
+.bands li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-2);
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.bands li[data-current] {
+  color: var(--text);
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}
+
+.bands strong {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.factors {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.factors li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.factorHead {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: space-between;
+  font-size: var(--fs-14);
+}
+
+.weight {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.track,
+.usage {
+  display: block;
+  overflow: hidden;
+  background: var(--chart-track);
+  border-radius: var(--radius-full);
+}
+
+.track {
+  height: 6px;
+}
+
+.usage {
+  height: 10px;
+}
+
+.track > span,
+.usage > span {
+  display: block;
+  height: 100%;
+  background: var(--brand-fill);
+  border-radius: inherit;
+}
+
+.usageText {
+  display: flex;
+  justify-content: space-between;
+  margin: var(--space-2) 0 var(--space-4);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.usageText strong {
+  color: var(--text);
+}
+
+.tips {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.tips li {
+  display: flex;
+  gap: var(--space-3);
+  font-size: var(--fs-14);
+}
+
+.tipNumber {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--brand-fill);
+  border-radius: 8px;
+}
+
+.amount {
+  font-weight: 700;
+}
+
+.amount[data-down] {
+  color: var(--success);
+}
+
+.pending {
+  margin-top: var(--space-3);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--warning);
+}
+
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.mini {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: color-mix(in oklab, var(--text) 3%, transparent);
+  border-radius: var(--radius-md);
+}
+
+.mini dt {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.mini dd {
+  font-weight: 700;
+}

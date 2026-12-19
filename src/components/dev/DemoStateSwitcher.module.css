@@ -1,0 +1,30 @@
+.bar {
+  position: fixed;
+  bottom: var(--shell-gap);
+  left: var(--shell-gap);
+  z-index: var(--z-dropdown);
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: 6px 6px 6px 12px;
+  border-radius: var(--radius-full);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 40%);
+}
+
+@media (width >= 1024px) {
+  .bar {
+    left: calc(var(--shell-gap) * 2 + var(--sidebar-width));
+  }
+}
+
+.bar[data-scenario]:not([data-scenario="live"]) {
+  border-color: color-mix(in oklab, var(--warning) 60%, transparent);
+}
+
+.tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--warning);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}

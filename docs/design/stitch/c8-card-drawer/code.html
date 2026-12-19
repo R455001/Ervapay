@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BizzMoney — Card Detail Drawer</title>
+<!-- Tailwind CSS v3 with Forms & Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#060B26',
+              card: '#0B1437',
+              primary: '#0075FF',
+              accent: '#2CD9FF',
+              success: '#01B574',
+              danger: '#E31A1A',
+              warning: '#FFB547',
+              muted: '#A0AEC0',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="custom-utilities">
+    /* Tabular figures for aligned financial amounts */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom scrollbar for transaction lists */
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+  </style>
+<style data-purpose="card-mesh-gradient">
+    .card-gradient-mesh {
+      background: linear-gradient(135deg, #0075FF 0%, #0B1437 55%, #060B26 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .card-gradient-mesh::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(44, 217, 255, 0.35) 0%, rgba(0, 117, 255, 0) 70%);
+      border-radius: 9999px;
+      pointer-events: none;
+    }
+    .card-gradient-mesh::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(0, 117, 255, 0.3) 0%, rgba(11, 20, 55, 0) 70%);
+      border-radius: 9999px;
+      pointer-events: none;
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="bg-[#060B26] text-white font-sans antialiased overflow-hidden min-h-screen">
+<!-- BEGIN: CardsPageBackground -->
+<!-- Contextual background showing the cards inventory behind modal overlay -->
+<div class="flex min-h-screen filter blur-[1px]" data-purpose="background-context">
+<!-- Left Navigation Sidebar -->
+<aside class="w-64 bg-[#0B1437] border-r border-white/10 flex flex-col justify-between p-5 select-none opacity-40">
+<div class="space-y-6">
+<div class="flex items-center space-x-3 px-2">
+<div class="w-9 h-9 rounded-xl bg-[#0075FF] flex items-center justify-center font-bold text-white text-base">BM</div>
+<span class="text-lg font-bold tracking-tight text-white">BizzMoney</span>
+</div>
+<nav class="space-y-1.5 text-sm">
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-[#A0AEC0]" href="#">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Home</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg bg-[#0075FF] text-white font-medium" href="#">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Cards</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-[#A0AEC0]" href="#">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Transactions</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-[#A0AEC0]" href="#">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Media Hub</span>
+</a>
+</nav>
+</div>
+<div class="p-3 bg-[#060B26] rounded-xl border border-white/5 flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-[#0075FF]/20 text-[#0075FF] font-semibold text-xs flex items-center justify-center">AV</div>
+<div class="text-xs">
+<p class="font-medium text-white">Alex Vance</p>
+<p class="text-[#A0AEC0]">Admin</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Background -->
+<main class="flex-1 p-8 space-y-8 opacity-40">
+<div class="flex items-center justify-between">
+<div>
+<div class="text-xs text-[#A0AEC0]">BizzMoney / Cards</div>
+<h1 class="text-2xl font-bold text-white tracking-tight">Corporate Cards</h1>
+</div>
+<button class="bg-[#0075FF] text-white text-sm font-medium px-4 py-2 rounded-lg">+ Issue New Card</button>
+</div>
+<!-- Mock Cards Grid -->
+<div class="grid grid-cols-3 gap-6">
+<div class="bg-[#0B1437] p-5 rounded-2xl border border-white/10 h-44"></div>
+<div class="bg-[#0B1437] p-5 rounded-2xl border border-white/10 h-44"></div>
+<div class="bg-[#0B1437] p-5 rounded-2xl border border-white/10 h-44"></div>
+</div>
+<!-- Mock Table -->
+<div class="bg-[#0B1437] rounded-2xl border border-white/10 p-6 space-y-4">
+<div class="h-6 w-48 bg-white/10 rounded"></div>
+<div class="h-10 bg-white/5 rounded-lg"></div>
+<div class="h-10 bg-white/5 rounded-lg"></div>
+<div class="h-10 bg-white/5 rounded-lg"></div>
+</div>
+</main>
+</div>
+<!-- END: CardsPageBackground -->
+<!-- BEGIN: ModalBackdrop -->
+<div class="fixed inset-0 bg-[#060B26]/60 backdrop-blur-sm z-40 transition-opacity" data-purpose="drawer-backdrop"></div>
+<!-- END: ModalBackdrop -->
+<!-- BEGIN: CardDetailDrawer -->
+<aside class="fixed top-0 right-0 h-screen w-[520px] bg-[#0B1437]/90 border-l border-white/10 backdrop-blur-2xl shadow-2xl z-50 flex flex-col justify-between text-white" data-purpose="right-slide-over-drawer" id="card-detail-drawer">
+<!-- Drawer Header -->
+<div class="px-6 py-4 border-b border-white/10 flex items-center justify-between flex-shrink-0" data-purpose="drawer-header">
+<div class="flex items-center space-x-3">
+<button aria-label="Close drawer" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#A0AEC0] hover:text-white hover:bg-white/10 transition-colors">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<h2 class="text-base font-semibold text-white tracking-wide">Card Details</h2>
+</div>
+<!-- Action Overflow Button -->
+<button aria-label="More options" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#A0AEC0] hover:text-white hover:bg-white/10 transition-colors">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<circle cx="12" cy="5" fill="currentColor" r="1.5" stroke-width="1"></circle>
+<circle cx="12" cy="12" fill="currentColor" r="1.5" stroke-width="1"></circle>
+<circle cx="12" cy="19" fill="currentColor" r="1.5" stroke-width="1"></circle>
+</svg>
+</button>
+</div>
+<!-- Scrollable Drawer Body -->
+<div class="flex-1 overflow-y-auto custom-scroll px-6 py-5 space-y-6">
+<!-- Virtual Card Graphic Section -->
+<div class="flex flex-col items-center" data-purpose="card-visual-wrapper">
+<!-- 360px Card Frame -->
+<div class="w-[360px] h-[216px] rounded-2xl p-5 card-gradient-mesh border border-white/20 shadow-2xl flex flex-col justify-between relative select-none">
+<!-- Top Row: Card Title & Contactless Icon -->
+<div class="flex justify-between items-start z-10">
+<span class="text-base font-semibold tracking-wide text-white drop-shadow-sm">Meta Ads – US</span>
+<!-- Contactless Icon -->
+<svg class="w-5 h-5 text-white/80" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8.5 7.5A6.5 6.5 0 0115 14M6 5a10 10 0 0110 10M11 10a3 3 0 013 3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<!-- Middle Row: EMV Chip Graphic -->
+<div class="z-10 -my-1">
+<div class="w-11 h-8 rounded-md bg-[#FFB547] bg-opacity-90 border border-[#FFB547] relative overflow-hidden flex items-center justify-center shadow-inner">
+<div class="w-full h-[1px] bg-[#060B26]/30 absolute top-2.5"></div>
+<div class="w-full h-[1px] bg-[#060B26]/30 absolute bottom-2.5"></div>
+<div class="h-full w-[1px] bg-[#060B26]/30 absolute left-3"></div>
+<div class="h-full w-[1px] bg-[#060B26]/30 absolute right-3"></div>
+</div>
+</div>
+<!-- Bottom Row: Card Details & Visa Brand -->
+<div class="z-10 space-y-2">
+<div class="text-lg font-mono tracking-widest text-white tabular-nums drop-shadow-sm">
+              •••• •••• •••• 4821
+            </div>
+<div class="flex justify-between items-end">
+<div>
+<p class="text-[10px] uppercase tracking-wider text-white/70">Cardholder</p>
+<p class="text-xs font-medium text-white tracking-wide">Alex Vance</p>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-wider text-white/70">Expires</p>
+<p class="text-xs font-mono font-medium text-white tabular-nums">09/27</p>
+</div>
+<div class="text-right">
+<!-- VISA Wordmark Mockup -->
+<span class="text-lg font-extrabold italic tracking-tight text-white">VISA</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card Identity & Status Headline -->
+<div class="w-full mt-4 flex items-center justify-between">
+<div>
+<div class="flex items-center space-x-2">
+<h3 class="text-lg font-bold text-white">Meta Ads – US</h3>
+<!-- Active Badge -->
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[#01B574]/10 text-[#01B574] border border-[#01B574]/20">
+<span class="w-1.5 h-1.5 rounded-full bg-[#01B574] mr-1.5"></span>
+                Active
+              </span>
+</div>
+<p class="text-xs text-[#A0AEC0] mt-0.5">Alex Vance • Growth Team</p>
+</div>
+</div>
+<!-- Quick Actions Row -->
+<div class="w-full grid grid-cols-3 gap-2.5 mt-4" data-purpose="quick-actions-bar">
+<!-- Freeze Card Button -->
+<button class="flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-colors">
+<svg class="w-4 h-4 text-[#2CD9FF]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 2v20m-7-5l14-10m0 10L5 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Freeze Card</span>
+</button>
+<!-- Show Details Button -->
+<button class="flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-colors">
+<svg class="w-4 h-4 text-[#A0AEC0]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Show Details</span>
+</button>
+<!-- Edit Limits Button -->
+<button class="flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-colors">
+<svg class="w-4 h-4 text-[#A0AEC0]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Edit Limits</span>
+</button>
+</div>
+</div>
+<!-- Segmented Navigation Tabs -->
+<nav class="border-b border-white/10 flex space-x-6 text-sm" data-purpose="drawer-tab-navigation">
+<button class="pb-2.5 font-medium text-[#A0AEC0] hover:text-white transition-colors">
+          About
+        </button>
+<!-- Active Tab: Transactions -->
+<button class="pb-2.5 font-semibold text-white border-b-2 border-[#0075FF] flex items-center space-x-1.5">
+<span>Transactions</span>
+<span class="text-xs bg-[#0075FF]/20 text-[#0075FF] px-1.5 py-0.2 rounded-full tabular-nums">14</span>
+</button>
+<button class="pb-2.5 font-medium text-[#A0AEC0] hover:text-white transition-colors">
+          Limits
+        </button>
+<button class="pb-2.5 font-medium text-[#A0AEC0] hover:text-white transition-colors">
+          History
+        </button>
+</nav>
+<!-- BEGIN: TabContentTransactions -->
+<div class="space-y-3.5" data-purpose="transactions-tab-panel">
+<!-- Header with Totals & Filters -->
+<div class="flex items-center justify-between text-xs">
+<div>
+<span class="font-medium text-white">Recent Activity</span>
+<span class="text-[#A0AEC0]"> (14 transactions)</span>
+</div>
+<div class="flex items-center space-x-2">
+<span class="text-[#A0AEC0]">Total:</span>
+<span class="font-bold text-white tabular-nums">$8,450.00 this month</span>
+<button class="p-1 text-[#A0AEC0] hover:text-white hover:bg-white/5 rounded">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</div>
+<!-- Transactions Item List -->
+<div class="divide-y divide-white/5 rounded-xl border border-white/10 bg-[#060B26]/40 overflow-hidden text-xs">
+<!-- Item 1 -->
+<div class="flex items-center justify-between px-3.5 py-3 hover:bg-white/5 transition-colors">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-lg bg-[#0075FF]/10 text-[#0075FF] flex items-center justify-center flex-shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<p class="font-medium text-white truncate max-w-[190px]">Meta Ads — Facebook Billing</p>
+<p class="text-[11px] text-[#A0AEC0]">Oct 28, 2:45 PM</p>
+</div>
+</div>
+<div class="flex items-center space-x-3">
+<span class="font-semibold text-[#E31A1A] tabular-nums">-$1,420.00</span>
+<span class="px-2 py-0.5 text-[10px] rounded-full bg-[#01B574]/10 text-[#01B574] font-medium border border-[#01B574]/20">Cleared</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between px-3.5 py-3 hover:bg-white/5 transition-colors">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-lg bg-[#0075FF]/10 text-[#0075FF] flex items-center justify-center flex-shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<p class="font-medium text-white truncate max-w-[190px]">Meta Ads — Instagram Boost</p>
+<p class="text-[11px] text-[#A0AEC0]">Oct 26, 11:20 AM</p>
+</div>
+</div>
+<div class="flex items-center space-x-3">
+<span class="font-semibold text-[#E31A1A] tabular-nums">-$850.00</span>
+<span class="px-2 py-0.5 text-[10px] rounded-full bg-[#01B574]/10 text-[#01B574] font-medium border border-[#01B574]/20">Cleared</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between px-3.5 py-3 hover:bg-white/5 transition-colors">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-lg bg-[#0075FF]/10 text-[#0075FF] flex items-center justify-center flex-shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<p class="font-medium text-white truncate max-w-[190px]">Meta Ads — Audience Network</p>
+<p class="text-[11px] text-[#A0AEC0]">Oct 24, 6:15 PM</p>
+</div>
+</div>
+<div class="flex items-center space-x-3">
+<span class="font-semibold text-[#E31A1A] tabular-nums">-$2,100.00</span>
+<span class="px-2 py-0.5 text-[10px] rounded-full bg-[#01B574]/10 text-[#01B574] font-medium border border-[#01B574]/20">Cleared</span>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="flex items-center justify-between px-3.5 py-3 hover:bg-white/5 transition-colors">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-lg bg-[#0075FF]/10 text-[#0075FF] flex items-center justify-center flex-shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<p class="font-medium text-white truncate max-w-[190px]">Meta Ads — Campaign Retargeting</p>
+<p class="text-[11px] text-[#A0AEC0]">Oct 22, 9:30 AM</p>
+</div>
+</div>
+<div class="flex items-center space-x-3">
+<span class="font-semibold text-[#E31A1A] tabular-nums">-$980.00</span>
+<span class="px-2 py-0.5 text-[10px] rounded-full bg-[#01B574]/10 text-[#01B574] font-medium border border-[#01B574]/20">Cleared</span>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="flex items-center justify-between px-3.5 py-3 hover:bg-white/5 transition-colors">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-lg bg-[#0075FF]/10 text-[#0075FF] flex items-center justify-center flex-shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<p class="font-medium text-white truncate max-w-[190px]">Meta Ads — Conversion API</p>
+<p class="text-[11px] text-[#A0AEC0]">Oct 19, 4:00 PM</p>
+</div>
+</div>
+<div class="flex items-center space-x-3">
+<span class="font-semibold text-[#E31A1A] tabular-nums">-$1,350.00</span>
+<span class="px-2 py-0.5 text-[10px] rounded-full bg-[#01B574]/10 text-[#01B574] font-medium border border-[#01B574]/20">Cleared</span>
+</div>
+</div>
+<!-- Item 6 (Refund) -->
+<div class="flex items-center justify-between px-3.5 py-3 hover:bg-white/5 transition-colors">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-lg bg-[#01B574]/10 text-[#01B574] flex items-center justify-center flex-shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M16 15v-1a4 4 0 00-4-4H4m0 0l3-3m-3 3l3 3m5 4h5a2 2 0 002-2V7a2 2 0 00-2-2h-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<p class="font-medium text-white truncate max-w-[190px]">Meta Ads — Ad Credit Refund</p>
+<p class="text-[11px] text-[#A0AEC0]">Oct 17, 1:15 PM</p>
+</div>
+</div>
+<div class="flex items-center space-x-3">
+<span class="font-semibold text-[#01B574] tabular-nums">+$250.00</span>
+<span class="px-2 py-0.5 text-[10px] rounded-full bg-[#01B574]/10 text-[#01B574] font-medium border border-[#01B574]/20">Cleared</span>
+</div>
+</div>
+<!-- Item 7 -->
+<div class="flex items-center justify-between px-3.5 py-3 hover:bg-white/5 transition-colors">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-lg bg-[#0075FF]/10 text-[#0075FF] flex items-center justify-center flex-shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<p class="font-medium text-white truncate max-w-[190px]">Meta Ads — Lead Generation</p>
+<p class="text-[11px] text-[#A0AEC0]">Oct 15, 10:45 AM</p>
+</div>
+</div>
+<div class="flex items-center space-x-3">
+<span class="font-semibold text-[#E31A1A] tabular-nums">-$1,990.00</span>
+<span class="px-2 py-0.5 text-[10px] rounded-full bg-[#01B574]/10 text-[#01B574] font-medium border border-[#01B574]/20">Cleared</span>
+</div>
+</div>
+</div>
+</div>
+<!-- END: TabContentTransactions -->
+</div>
+<!-- BEGIN: DrawerFooter -->
+<!-- Limit Status Footer Card -->
+<footer class="p-6 border-t border-white/10 bg-[#060B26]/80 flex-shrink-0 space-y-2.5" data-purpose="drawer-footer">
+<div class="flex justify-between items-center text-xs">
+<span class="text-[#A0AEC0]">Monthly limit remaining:</span>
+<span class="font-medium text-white tabular-nums">
+<span class="text-white font-bold">$1,550.00</span> of $10,000.00
+        </span>
+</div>
+<!-- Limit Progress Indicator (84.5% used) -->
+<div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+<div aria-valuemax="10000" aria-valuemin="0" aria-valuenow="8450" class="h-full bg-gradient-to-r from-[#0075FF] to-[#2CD9FF] rounded-full transition-all duration-300" role="progressbar" style="width: 84.5%"></div>
+</div>
+<div class="flex justify-between items-center text-[11px] text-[#A0AEC0]">
+<span>Resets in 3 days</span>
+<span class="text-[#FFB547] font-medium">84.5% used</span>
+</div>
+</footer>
+<!-- END: DrawerFooter -->
+</aside>
+<!-- END: CardDetailDrawer -->
+</body></html>

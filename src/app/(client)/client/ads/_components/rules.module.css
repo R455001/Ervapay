@@ -1,0 +1,134 @@
+/* Rules & alerts — docs/design/stitch/f8-rules (fixes in its README). */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.headText {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: var(--fs-14);
+  color: var(--text-muted);
+}
+
+.rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: var(--space-4);
+}
+
+.rule {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.ruleHead {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.ruleName {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-16);
+}
+
+.sentence {
+  font-size: var(--fs-16);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.rule[data-off] .sentence {
+  color: var(--text-muted);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.none {
+  padding: var(--space-8);
+  color: var(--text-muted);
+}
+
+.link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-ink);
+}
+
+.drawerBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.drawerFoot {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: flex-end;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: color-mix(in oklab, var(--text) 3%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.blockTitle {
+  float: left;
+  margin-bottom: var(--space-1);
+  font-size: var(--fs-12);
+  font-weight: 700;
+  color: var(--brand-ink);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.error {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: color-mix(in oklab, var(--danger) 70%, #fff);
+}
+
+.preview {
+  padding: var(--space-4);
+  font-size: var(--fs-14);
+  line-height: 1.5;
+  background: var(--brand-soft);
+  border: 1px solid color-mix(in oklab, var(--brand) 40%, transparent);
+  border-radius: var(--radius-md);
+}
+
+.previewLabel {
+  font-weight: 700;
+}

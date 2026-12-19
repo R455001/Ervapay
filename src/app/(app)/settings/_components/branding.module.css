@@ -1,0 +1,532 @@
+/* Branding — docs/design/stitch/d2-branding-settings (fixes in its README). */
+
+.layout {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (width >= 1200px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(380px, 460px);
+  }
+}
+
+.skeleton {
+  height: 720px;
+  background: color-mix(in oklab, var(--surface) 40%, transparent);
+  border-radius: var(--radius-lg);
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sectionHead {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionLabel {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.textButton {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-ink);
+}
+
+.textButton:hover {
+  color: var(--text);
+}
+
+/* ---------- Logos ---------- */
+.logos {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (width >= 640px) {
+  .logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.logoField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: color-mix(in oklab, var(--text) 3%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.logoHead {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logoTitle {
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.logoTag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.logoPreview {
+  display: grid;
+  place-items: center;
+  height: 88px;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
+.logoPreview[data-bg="dark"] {
+  background: var(--sidebar);
+  border: 1px solid var(--border);
+}
+
+.logoPreview[data-bg="light"] {
+  color: #5b6478;
+  background: #fff;
+}
+
+.logoPreview img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.defaultLogo {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: var(--fs-16);
+  font-weight: 700;
+}
+
+.defaultLogo > span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--brand-fill);
+  border-radius: var(--radius-sm);
+}
+
+.logoEmpty {
+  font-size: 13px;
+}
+
+.logoText {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.logoError {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: color-mix(in oklab, var(--danger) 70%, #fff);
+}
+
+.logoActions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.removeButton {
+  color: color-mix(in oklab, var(--danger) 70%, #fff);
+}
+
+/* ---------- Presets ---------- */
+.presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: var(--space-3);
+}
+
+.preset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-4) var(--space-2);
+  font-size: 13px;
+  font-weight: 600;
+  background: color-mix(in oklab, var(--text) 3%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+.preset:hover {
+  border-color: var(--border-strong);
+}
+
+.preset[aria-pressed="true"] {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}
+
+.presetDots {
+  display: flex;
+}
+
+.presetDots > span {
+  width: 22px;
+  height: 22px;
+  border: 2px solid color-mix(in oklab, var(--text) 25%, transparent);
+  border-radius: 50%;
+}
+
+.presetDots > span + span {
+  margin-left: -8px;
+}
+
+.presetTag {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--brand-ink);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Colors ---------- */
+.colors {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.colorRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-3);
+  align-items: center;
+  padding: var(--space-3);
+  background: color-mix(in oklab, var(--text) 3%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.colorRow[data-invalid] {
+  border-color: color-mix(in oklab, var(--danger) 60%, transparent);
+}
+
+.swatch {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+.swatch::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.swatch::-webkit-color-swatch {
+  border: 1px solid color-mix(in oklab, var(--text) 25%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+.swatch::-moz-color-swatch {
+  border: 1px solid color-mix(in oklab, var(--text) 25%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+.colorText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.colorLabel {
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.colorHint {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.hexBox {
+  width: 96px;
+}
+
+.hexInput {
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--space-2);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+  background: rgb(0 0 0 / 25%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.hexInput:focus-visible {
+  border-color: var(--brand);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand) 25%, transparent);
+}
+
+.hexInput[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.hexError {
+  grid-column: 1 / -1;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: color-mix(in oklab, var(--danger) 70%, #fff);
+}
+
+.pass {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: 13px;
+  color: var(--success);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-5);
+  margin-top: var(--space-6);
+  border-top: 1px solid var(--border);
+}
+
+.footerEnd {
+  display: flex;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+/* ---------- Live preview ---------- */
+.previewCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+@media (width >= 1200px) {
+  .previewCol {
+    position: sticky;
+    top: calc(var(--topbar-height) + var(--shell-gap) * 2);
+  }
+}
+
+.previewHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.previewTitle {
+  font-size: var(--fs-16);
+  font-weight: 700;
+}
+
+.previewState {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.previewNote {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+/* The preview sets the 7 theme colors inline; the derived shades are
+   recalculated here because :root's values were computed from the old ones. */
+.preview {
+  --brand-soft: color-mix(in oklab, var(--brand) 18%, transparent);
+  --brand-fill: color-mix(in oklab, var(--brand) 92%, #000);
+  --brand-ink: color-mix(in oklab, var(--brand) 60%, #fff);
+  --border: color-mix(in oklab, var(--text) 10%, transparent);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 10px;
+  min-height: 360px;
+  padding: 10px;
+  overflow: hidden;
+  font-size: 11px;
+  color: var(--text);
+  isolation: isolate;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.pvGlow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(70% 55% at 78% 42%, color-mix(in oklab, var(--glow) 42%, transparent), transparent 72%),
+    radial-gradient(55% 45% at 12% 88%, color-mix(in oklab, var(--glow) 28%, transparent), transparent 70%);
+}
+
+.pvSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 8px;
+  background: color-mix(in oklab, var(--sidebar) 70%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+.pvBrand {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 24px;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.pvBrand img {
+  max-width: 100%;
+  max-height: 24px;
+  object-fit: contain;
+}
+
+.pvMonogram {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  font-size: 9px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--brand-fill);
+  border-radius: 6px;
+}
+
+.pvNav {
+  padding: 6px 8px;
+  color: var(--text-muted);
+  border-radius: 8px;
+}
+
+.pvNav[data-active] {
+  font-weight: 600;
+  color: var(--text);
+  background: var(--brand-soft);
+}
+
+.pvMain {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pvGlass {
+  padding: 10px;
+  background: color-mix(in oklab, var(--surface) var(--glass-opacity), transparent);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+.pvKpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pvKpis .pvGlass {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pvKpis strong {
+  font-size: 13px;
+}
+
+.pvLabel {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.pvChart {
+  flex: 1;
+}
+
+.pvChartHead {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.pvChart svg {
+  display: block;
+  width: 100%;
+  height: 110px;
+}
+
+.pvRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pvText {
+  display: flex;
+  flex-direction: column;
+}
+
+.pvButton {
+  padding: 6px 10px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--brand-fill);
+  border-radius: 8px;
+}

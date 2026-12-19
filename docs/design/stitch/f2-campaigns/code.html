@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard_client" name="shell-type"/>
+<title>Apex Growth - Client Portal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "tertiary-container": "#00a56a",
+          "error": "#ffb4ab",
+          "surface": "#0c112c",
+          "surface-container-high": "#232844",
+          "surface-tint": "#afc6ff",
+          "on-tertiary-container": "#00311c",
+          "on-tertiary": "#003921",
+          "surface-container": "#191e39",
+          "outline-variant": "#414755",
+          "primary-container": "#518dff",
+          "outline": "#8b90a1",
+          "secondary": "#88e4ff",
+          "inverse-surface": "#dee1ff",
+          "on-primary": "#002d6c",
+          "on-secondary": "#003641",
+          "background": "#0c112c",
+          "on-surface": "#dee1ff",
+          "tertiary": "#4fdf99",
+          "primary-fixed-dim": "#afc6ff",
+          "surface-container-highest": "#2e334f",
+          "on-primary-fixed": "#001a43",
+          "tertiary-fixed": "#6ffcb4",
+          "on-secondary-fixed-variant": "#004e5e",
+          "tertiary-fixed-dim": "#4fdf99",
+          "on-tertiary-fixed-variant": "#005232",
+          "surface-dim": "#0c112c",
+          "on-secondary-container": "#005363",
+          "on-error-container": "#ffdad6",
+          "primary": "#afc6ff",
+          "surface-bright": "#323754",
+          "on-error": "#690005",
+          "surface-container-lowest": "#070c27",
+          "on-tertiary-fixed": "#002111",
+          "error-container": "#93000a",
+          "inverse-on-surface": "#2a2f4b",
+          "surface-variant": "#2e334f",
+          "on-primary-fixed-variant": "#004397",
+          "inverse-primary": "#0059c6",
+          "secondary-container": "#00cdf2",
+          "on-surface-variant": "#c1c6d7",
+          "surface-container-low": "#141a35",
+          "secondary-fixed-dim": "#2ad8fe",
+          "on-background": "#dee1ff",
+          "on-primary-container": "#00275f",
+          "primary-fixed": "#d9e2ff",
+          "on-secondary-fixed": "#001f27",
+          "secondary-fixed": "#b0ecff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-lg": "1.5rem",
+          "space-xl": "2rem",
+          "space-xs": "0.25rem",
+          "gutter": "1.5rem",
+          "space-sm": "0.5rem",
+          "space-md": "1rem",
+          "margin": "2rem"
+        },
+        "fontFamily": {
+          "headline-xl": ["Plus Jakarta Sans"],
+          "headline-lg": ["Plus Jakarta Sans"],
+          "body-sm": ["Plus Jakarta Sans"],
+          "label-lg": ["Plus Jakarta Sans"],
+          "body-md": ["Plus Jakarta Sans"],
+          "headline-md": ["Plus Jakarta Sans"],
+          "label-md": ["Plus Jakarta Sans"],
+          "headline-sm": ["Plus Jakarta Sans"],
+          "body-lg": ["Plus Jakarta Sans"],
+          "label-sm": ["Plus Jakarta Sans"]
+        },
+        "fontSize": {
+          "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+          "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+          "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+          "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+          "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+          "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+          "headline-sm": ["18px", {"lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600"}],
+          "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+          "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+        }
+      }
+    }
+  };
+</script>
+<style>
+  @layer base {
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-feature-settings: 'tnum' on, 'lnum' on;
+    }
+    body {
+      overscroll-behavior: none;
+    }
+  }
+  ::-webkit-scrollbar {
+    display: none;
+  }
+  .glass-card {
+    background-color: rgba(11, 20, 55, 0.64);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+  }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+  }
+</style>
+</head>
+<body class="bg-[#060B26] text-white min-h-screen relative selection:bg-[#0075FF] selection:text-white antialiased">
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute -top-[10%] left-[8%] w-[550px] h-[550px] rounded-full bg-[#0075FF]/20 blur-[130px]"></div>
+<div class="absolute top-[28%] right-[8%] w-[650px] h-[650px] rounded-full bg-[#0075FF]/15 blur-[150px]"></div>
+<div class="absolute -bottom-[10%] left-[22%] w-[600px] h-[600px] rounded-full bg-[#0075FF]/18 blur-[140px]"></div>
+</div>
+<div class="relative z-10 w-full min-h-screen">
+<aside class="fixed left-5 top-5 bottom-5 w-[260px] z-50 flex flex-col glass-card overflow-hidden">
+<div class="px-5 pt-6 pb-4 flex flex-col gap-1 border-b border-white/[0.06]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-[12px] bg-gradient-to-tr from-[#0075FF] to-[#2CD9FF] flex items-center justify-center shrink-0 shadow-[0_4px_14px_rgba(0,117,255,0.45)]">
+<span class="font-bold text-lg text-white tracking-tight">AG</span>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-base text-white tracking-tight">Apex Growth</span>
+<span class="text-[10px] text-[#A0AEC0] uppercase tracking-wider font-semibold">Client Portal</span>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-4 py-3">
+<nav class="flex flex-col gap-1.5" data-active-classes="bg-[#0075FF] text-white font-semibold shadow-[0_4px_14px_rgba(0,117,255,0.45)]">
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="client-home" href="#">Home</a>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="client-wallet" href="#">Wallet</a>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="client-cards" href="#">Cards</a>
+<div class="pt-2 pb-1">
+<span class="px-3.5 text-[10px] uppercase font-bold tracking-wider text-[#A0AEC0]/70">Ads Management</span>
+</div>
+<a class="flex items-center px-3.5 py-2 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all pl-5" data-path="client-ads-campaigns" href="#">Campaigns</a>
+<a class="flex items-center px-3.5 py-2 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all pl-5" data-path="client-ads-accounts" href="#">Ad Accounts</a>
+<a class="flex items-center px-3.5 py-2 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all pl-5" data-path="client-ads-creatives" href="#">Creatives</a>
+<a class="flex items-center px-3.5 py-2 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all pl-5" data-path="client-ads-rules" href="#">Rules</a>
+<a class="flex items-center px-3.5 py-2 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all pl-5" data-path="client-ads-reports" href="#">Reports</a>
+<div class="pt-2 pb-1">
+<span class="px-3.5 text-[10px] uppercase font-bold tracking-wider text-[#A0AEC0]/70">Finance</span>
+</div>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="client-credit" href="#">Credit</a>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="client-billing" href="#">Billing</a>
+<a class="flex items-center px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-all" data-path="client-team" href="#">Team</a>
+</nav>
+</div>
+<div class="p-3.5 flex flex-col gap-2.5">
+<div class="flex items-center justify-between p-2 rounded-[14px] bg-white/[0.03] border border-white/[0.05]">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-full bg-[#0075FF] flex items-center justify-center shrink-0 font-bold text-xs text-white shadow-[0_2px_8px_rgba(0,117,255,0.4)]">
+            AV
+          </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-sm font-semibold text-white truncate">Alex Vance</span>
+<span class="px-1.5 py-0.5 rounded bg-[#0075FF]/25 text-[#0075FF] text-[9px] font-bold uppercase tracking-wider">CLIENT</span>
+</div>
+<span class="text-xs text-[#A0AEC0] truncate">Apex Growth Workspace</span>
+</div>
+</div>
+<a class="text-[#A0AEC0] hover:text-white p-1 rounded-lg hover:bg-white/[0.06] transition-colors shrink-0" href="#" title="Logout">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+</a>
+</div>
+<div class="pt-1 text-center">
+<span class="text-[11px] text-[#A0AEC0]/60 tracking-wider flex items-center justify-center gap-1.5 font-medium">
+          Powered by <strong class="text-[#A0AEC0] font-semibold">BizzMoney</strong>
+</span>
+</div>
+</div>
+</aside>
+<div class="pl-[290px] pr-5 py-5 min-h-screen flex flex-col">
+<header class="h-[72px] glass-card px-6 flex items-center justify-between sticky top-5 z-40 mb-6">
+<div class="flex items-center gap-2">
+<span class="text-xs text-[#A0AEC0] font-medium tracking-wide uppercase">Apex Growth Client Workspace</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-[#A0AEC0] text-[18px] pointer-events-none">search</span>
+<input class="w-64 bg-black/25 text-white placeholder:text-[#A0AEC0] text-sm pl-10 pr-12 py-2 rounded-[12px] border border-white/10 focus:outline-none focus:border-[#0075FF] transition-all" placeholder="Search..." type="text"/>
+<span class="absolute right-3 px-1.5 py-0.5 rounded bg-white/[0.08] text-[#A0AEC0] text-[10px] font-semibold border border-white/[0.08] pointer-events-none">⌘K</span>
+</div>
+<button aria-label="Notifications" class="relative p-2 rounded-[10px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.06] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#0075FF] ring-2 ring-[#0B1437]"></span>
+</button>
+<button aria-label="Settings" class="p-2 rounded-[10px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.06] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<button aria-label="Profile" class="w-8 h-8 rounded-full bg-[#0075FF] flex items-center justify-center shrink-0 font-bold text-xs text-white shadow-[0_2px_8px_rgba(0,117,255,0.4)] hover:brightness-110 transition-all" type="button">
+          AV
+        </button>
+</div>
+</header>
+<main class="flex-1 flex flex-col gap-6 pt-[72px]"><div class="flex flex-col w-full gap-6">
+<!-- Top Command & Action Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+<span>Ads</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-semibold">Campaigns</span>
+</div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface tracking-tight">Campaigns</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="h-11 px-4 rounded-xl bg-surface-container-high/60 hover:bg-surface-container-high text-on-surface text-label-md font-label-md flex items-center gap-2 backdrop-blur-md transition-all" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">tune</span>
+<span>Custom Columns</span>
+</button>
+<button class="h-11 px-5 rounded-xl bg-primary-container text-on-primary-container hover:brightness-110 shadow-[0_4px_20px_0_rgba(81,141,255,0.40)] text-label-md font-label-md flex items-center gap-2 transition-all" type="button">
+<span class="material-symbols-outlined text-[20px] font-bold">add</span>
+<span>Create campaign</span>
+</button>
+</div>
+</div>
+<!-- KPI Strip (4 Dark Glass Stat Cards) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+<!-- Spend Card -->
+<div class="glass-card p-5 relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Spend this month</span>
+<div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+</div>
+<div class="mt-4 flex flex-col gap-1.5">
+<span class="text-headline-md font-headline-md text-on-surface tracking-tight tabular-nums">$18,450.00</span>
+<div class="flex items-center gap-2 font-label-sm text-label-sm">
+<span class="text-tertiary flex items-center gap-0.5 font-semibold">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>+12.4%
+          </span>
+<span class="text-outline">vs prior month ($16,410)</span>
+</div>
+</div>
+</div>
+<!-- Conversions Card -->
+<div class="glass-card p-5 relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Conversions</span>
+<div class="w-10 h-10 rounded-xl bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">ads_click</span>
+</div>
+</div>
+<div class="mt-4 flex flex-col gap-1.5">
+<span class="text-headline-md font-headline-md text-on-surface tracking-tight tabular-nums">1,248</span>
+<div class="flex items-center gap-2 font-label-sm text-label-sm">
+<span class="text-tertiary flex items-center gap-0.5 font-semibold">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>+18.2%
+          </span>
+<span class="text-outline">Target: 1,150</span>
+</div>
+</div>
+</div>
+<!-- CPA Card -->
+<div class="glass-card p-5 relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">CPA</span>
+<div class="w-10 h-10 rounded-xl bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">price_check</span>
+</div>
+</div>
+<div class="mt-4 flex flex-col gap-1.5">
+<span class="text-headline-md font-headline-md text-on-surface tracking-tight tabular-nums">$14.78</span>
+<div class="flex items-center gap-2 font-label-sm text-label-sm">
+<span class="text-tertiary flex items-center gap-0.5 font-semibold">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span>-4.3%
+          </span>
+<span class="text-outline">Target ceiling: &lt; $16.50</span>
+</div>
+</div>
+</div>
+<!-- ROAS Card -->
+<div class="glass-card p-5 relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">ROAS</span>
+<div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary-fixed">
+<span class="material-symbols-outlined text-[20px]">monitoring</span>
+</div>
+</div>
+<div class="mt-4 flex flex-col gap-1.5">
+<span class="text-headline-md font-headline-md text-tertiary tracking-tight tabular-nums">2.84x</span>
+<div class="flex items-center gap-2 font-label-sm text-label-sm">
+<span class="text-tertiary flex items-center gap-0.5 font-semibold">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>+0.32x
+          </span>
+<span class="text-outline">Target minimum: 2.20x</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Unified Control Toolbar -->
+<div class="glass-card p-4 flex flex-col gap-4">
+<!-- Row 1: Search, Date Range, Actions -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+<!-- Search Input -->
+<div class="relative flex-1 min-w-[280px] max-w-xl">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full bg-surface-container-lowest/80 text-on-surface placeholder:text-outline text-body-sm font-body-sm pl-10 pr-4 py-2.5 rounded-xl border border-white/10 focus:outline-none focus:border-primary-container transition-all" placeholder="Search campaigns, ad groups, or ads..." type="text"/>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<!-- Date Range Filter -->
+<button class="h-10 px-3.5 rounded-xl bg-surface-container-lowest/80 border border-white/10 text-on-surface hover:bg-surface-container-high transition-colors flex items-center gap-2 text-label-md font-label-md" type="button">
+<span class="material-symbols-outlined text-outline text-[18px]">calendar_today</span>
+<span>Nov 01 – Nov 28</span>
+<span class="material-symbols-outlined text-outline text-[16px]">expand_more</span>
+</button>
+<!-- Quick Export / Sync -->
+<button aria-label="Export Data" class="h-10 w-10 rounded-xl bg-surface-container-lowest/80 border border-white/10 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+</button>
+<button aria-label="Refresh Data" class="h-10 w-10 rounded-xl bg-surface-container-lowest/80 border border-white/10 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+</button>
+</div>
+</div>
+<!-- Row 2: Status Tabs & Platform Chips -->
+<div class="flex flex-col 2xl:flex-row 2xl:items-center justify-between gap-4 pt-3 border-t border-white/[0.06]">
+<!-- Status Segmented Control -->
+<div class="flex items-center gap-1 p-1 bg-surface-container-lowest/80 rounded-xl overflow-x-auto">
+<button class="px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md shadow-sm" type="button">All</button>
+<button class="px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" type="button">Active (8)</button>
+<button class="px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" type="button">Paused (2)</button>
+<button class="px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" type="button">Draft (1)</button>
+<button class="px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" type="button">In review (1)</button>
+</div>
+<!-- Platform Filter Chips -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1 2xl:pb-0">
+<button class="px-3 py-1 rounded-full bg-primary/20 text-primary border border-primary/30 font-label-sm text-label-sm flex items-center gap-1.5" type="button">
+<span>All (12)</span>
+</button>
+<button class="px-3 py-1 rounded-full bg-surface-container-lowest/90 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-white/10 font-label-sm text-label-sm flex items-center gap-1.5 transition-colors" type="button">
+<span class="w-4 h-4 rounded-full bg-[#1877F2] text-white flex items-center justify-center font-bold text-[9px]">M</span>
+<span>Meta (6)</span>
+</button>
+<button class="px-3 py-1 rounded-full bg-surface-container-lowest/90 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-white/10 font-label-sm text-label-sm flex items-center gap-1.5 transition-colors" type="button">
+<span class="w-4 h-4 rounded-full bg-[#EA4335] text-white flex items-center justify-center font-bold text-[9px]">G</span>
+<span>Google (4)</span>
+</button>
+<button class="px-3 py-1 rounded-full bg-surface-container-lowest/90 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-white/10 font-label-sm text-label-sm flex items-center gap-1.5 transition-colors" type="button">
+<span class="w-4 h-4 rounded-full bg-black text-white flex items-center justify-center font-bold text-[9px]">T</span>
+<span>TikTok (2)</span>
+</button>
+<button class="px-3 py-1 rounded-full bg-surface-container-lowest/90 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-white/10 font-label-sm text-label-sm flex items-center gap-1.5 transition-colors" type="button">
+<span class="w-4 h-4 rounded-full bg-[#E60023] text-white flex items-center justify-center font-bold text-[9px]">P</span>
+<span>Pinterest</span>
+</button>
+<button class="px-3 py-1 rounded-full bg-surface-container-lowest/90 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-white/10 font-label-sm text-label-sm flex items-center gap-1.5 transition-colors" type="button">
+<span class="w-4 h-4 rounded-full bg-[#0A66C2] text-white flex items-center justify-center font-bold text-[9px]">in</span>
+<span>LinkedIn</span>
+</button>
+<button class="px-3 py-1 rounded-full bg-surface-container-lowest/90 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-white/10 font-label-sm text-label-sm flex items-center gap-1.5 transition-colors" type="button">
+<span class="w-4 h-4 rounded-full bg-[#FFFC00] text-black flex items-center justify-center font-bold text-[9px]">S</span>
+<span>Snapchat</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Hierarchical Data Grid -->
+<div class="glass-card overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[1080px]">
+<thead>
+<tr class="border-b border-white/[0.08] bg-surface-container-lowest/40 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+<th class="py-3.5 pl-6 pr-4 min-w-[340px]">Name &amp; Platform</th>
+<th class="py-3.5 px-3">Status</th>
+<th class="py-3.5 px-3 text-right">Budget</th>
+<th class="py-3.5 px-3 text-right">Spend</th>
+<th class="py-3.5 px-3 text-right">Results</th>
+<th class="py-3.5 px-3 text-right">CPA</th>
+<th class="py-3.5 px-3 text-right">ROAS</th>
+<th class="py-3.5 px-3 text-center">Active</th>
+<th class="py-3.5 pr-6 pl-3 text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/[0.04] text-body-md font-body-md">
+<!-- ROW 1: Draft Campaign -->
+<tr class="hover:bg-white/[0.02] transition-colors group">
+<td class="py-4 pl-6 pr-4">
+<div class="flex items-center gap-3">
+<button aria-label="Expand campaign" class="w-6 h-6 rounded flex items-center justify-center text-outline/50 cursor-not-allowed" type="button">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+<div class="w-6 h-6 rounded-md bg-[#1877F2]/20 text-[#1877F2] flex items-center justify-center font-bold text-[11px] shrink-0">M</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-[15px] font-semibold text-on-surface group-hover:text-primary transition-colors truncate">
+                    Holiday Catalog Retargeting
+                  </span>
+<a class="text-primary-container text-body-sm font-label-md hover:underline flex items-center gap-1 mt-0.5" href="#">
+                    Continue editing <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</td>
+<td class="py-4 px-3">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-white/[0.08] text-on-surface-variant uppercase tracking-wider">
+                Draft
+              </span>
+</td>
+<td class="py-4 px-3 text-right tabular-nums text-on-surface">$500.00 / day</td>
+<td class="py-4 px-3 text-right tabular-nums text-on-surface">$0.00</td>
+<td class="py-4 px-3 text-right tabular-nums text-outline">—</td>
+<td class="py-4 px-3 text-right tabular-nums text-outline">—</td>
+<td class="py-4 px-3 text-right tabular-nums text-outline">—</td>
+<td class="py-4 px-3 text-center">
+<div class="inline-block w-9 h-5 bg-white/10 rounded-full relative opacity-50 cursor-not-allowed">
+<div class="w-3.5 h-3.5 bg-outline rounded-full absolute top-[3px] left-[3px]"></div>
+</div>
+</td>
+<td class="py-4 pr-6 pl-3 text-center">
+<button aria-label="Row menu" class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-white/[0.06] transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- ROW 2: Expanded Campaign -->
+<!-- Level 0 (Campaign Header) -->
+<tr class="bg-surface-container-high/40 hover:bg-surface-container-high/60 transition-colors">
+<td class="py-4 pl-6 pr-4">
+<div class="flex items-center gap-3">
+<button aria-label="Collapse campaign" class="w-6 h-6 rounded flex items-center justify-center text-primary bg-primary/10 hover:bg-primary/20 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<div class="w-6 h-6 rounded-md bg-[#1877F2] text-white flex items-center justify-center font-bold text-[11px] shrink-0 shadow-sm">M</div>
+<div class="flex items-center gap-2 min-w-0">
+<span class="font-headline-sm text-[15px] font-semibold text-on-surface truncate">
+                    Black Friday Early Access
+                  </span>
+<span class="px-1.5 py-0.2 rounded text-[10px] bg-primary/20 text-primary font-bold uppercase tracking-wider">CMP</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-container/20 text-tertiary uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+                Active
+              </span>
+</td>
+<td class="py-4 px-3 text-right tabular-nums text-on-surface font-medium">$300.00 / day</td>
+<td class="py-4 px-3 text-right tabular-nums text-on-surface font-semibold">$6,420.00</td>
+<td class="py-4 px-3 text-right tabular-nums text-on-surface font-medium">452 Conv</td>
+<td class="py-4 px-3 text-right tabular-nums text-on-surface">$14.20</td>
+<td class="py-4 px-3 text-right tabular-nums text-tertiary font-bold">3.10x</td>
+<td class="py-4 px-3 text-center">
+<div class="inline-block w-9 h-5 bg-primary-container rounded-full relative cursor-pointer shadow-[0_2px_8px_rgba(81,141,255,0.4)]">
+<div class="w-3.5 h-3.5 bg-white rounded-full absolute top-[3px] right-[3px]"></div>
+</div>
+</td>
+<td class="py-4 pr-6 pl-3 text-center">
+<button aria-label="Row menu" class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-white/[0.06] transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Level 1: Ad Group 1 (Expanded) -->
+<tr class="bg-surface-container-low/40 hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 pl-12 pr-4">
+<div class="flex items-center gap-3">
+<button aria-label="Collapse ad group" class="w-5 h-5 rounded flex items-center justify-center text-primary/80 hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<div class="flex items-center gap-2 min-w-0">
+<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-white/10 text-on-surface-variant uppercase tracking-wider">AD GROUP</span>
+<span class="font-headline-sm text-body-md font-medium text-on-surface truncate">
+                    High-Intent Purchasers LTV
+                  </span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-container/20 text-tertiary uppercase tracking-wider">Active</span>
+</td>
+<td class="py-3.5 px-3 text-right tabular-nums text-on-surface-variant">$200.00 / day</td>
+<td class="py-3.5 px-3 text-right tabular-nums text-on-surface">$4,280.00</td>
+<td class="py-3.5 px-3 text-right tabular-nums text-on-surface">310 Conv</td>
+<td class="py-3.5 px-3 text-right tabular-nums text-on-surface">$13.80</td>
+<td class="py-3.5 px-3 text-right tabular-nums text-tertiary font-semibold">3.35x</td>
+<td class="py-3.5 px-3 text-center">
+<div class="inline-block w-8 h-4.5 bg-primary-container rounded-full relative cursor-pointer">
+<div class="w-3 h-3 bg-white rounded-full absolute top-[3px] right-[3px]"></div>
+</div>
+</td>
+<td class="py-3.5 pr-6 pl-3 text-center">
+<button aria-label="Row menu" class="p-1 rounded-lg text-outline hover:text-on-surface hover:bg-white/[0.06] transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Level 2: Ad 1 -->
+<tr class="bg-surface-container-lowest/30 hover:bg-surface-container-lowest/60 transition-colors">
+<td class="py-3 pl-20 pr-4">
+<div class="flex items-center gap-2.5">
+<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-secondary-container/20 text-secondary uppercase tracking-wider">AD</span>
+<span class="text-on-surface text-body-sm font-body-sm truncate">
+                  Hero Jacket Dynamic Video (1:1)
+                </span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-tertiary-container/15 text-tertiary">Active</span>
+</td>
+<td class="py-3 px-3 text-right tabular-nums text-outline text-body-sm">—</td>
+<td class="py-3 px-3 text-right tabular-nums text-on-surface text-body-sm">$2,140.00</td>
+<td class="py-3 px-3 text-right tabular-nums text-on-surface text-body-sm">160 Conv</td>
+<td class="py-3 px-3 text-right tabular-nums text-on-surface text-body-sm">$13.37</td>
+<td class="py-3 px-3 text-right tabular-nums text-tertiary font-medium text-body-sm">3.50x</td>
+<td class="py-3 px-3 text-center">
+<div class="inline-block w-7 h-4 bg-primary-container rounded-full relative cursor-pointer">
+<div class="w-2.5 h-2.5 bg-white rounded-full absolute top-[3px] right-[3px]"></div>
+</div>
+</td>
+<td class="py-3 pr-6 pl-3 text-center">
+<button aria-label="Row menu" class="p-1 text-outline hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Level 2: Ad 2 -->
+<tr class="bg-surface-container-lowest/30 hover:bg-surface-container-lowest/60 transition-colors">
+<td class="py-3 pl-20 pr-4">
+<div class="flex items-center gap-2.5">
+<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-secondary-container/20 text-secondary uppercase tracking-wider">AD</span>
+<span class="text-on-surface text-body-sm font-body-sm truncate">
+                  Lifestyle Carousel Winter
+                </span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-tertiary-container/15 text-tertiary">Active</span>
+</td>
+<td class="py-3 px-3 text-right tabular-nums text-outline text-body-sm">—</td>
+<td class="py-3 px-3 text-right tabular-nums text-on-surface text-body-sm">$1,840.00</td>
+<td class="py-3 px-3 text-right tabular-nums text-on-surface text-body-sm">125 Conv</td>
+<td class="py-3 px-3 text-right tabular-nums text-on-surface text-body-sm">$14.72</td>
+<td class="py-3 px-3 text-right tabular-nums text-tertiary font-medium text-body-sm">3.15x</td>
+<td class="py-3 px-3 text-center">
+<div class="inline-block w-7 h-4 bg-primary-container rounded-full relative cursor-pointer">
+<div class="w-2.5 h-2.5 bg-white rounded-full absolute top-[3px] right-[3px]"></div>
+</div>
+</td>
+<td class="py-3 pr-6 pl-3 text-center">
+<button aria-label="Row menu" class="p-1 text-outline hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Level 2: Ad 3 (Rejected with Policy Reason) -->
+<tr class="bg-error-container/10 hover:bg-error-container/15 transition-colors">
+<td class="py-3 pl-20 pr-4">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-2.5">
+<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-error/20 text-error uppercase tracking-wider">AD</span>
+<span class="text-on-surface text-body-sm font-body-sm truncate font-medium">
+                    Story Banner Promo 20% Off
+                  </span>
+</div>
+<div class="text-[11px] text-error flex items-center gap-1.5 pl-6 pt-0.5">
+<span class="material-symbols-outlined text-[13px]">error</span>
+<span>Rejected by Meta: Headline violates capitalization policy</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-error-container/40 text-error uppercase">
+                Rejected
+              </span>
+</td>
+<td class="py-3 px-3 text-right tabular-nums text-outline text-body-sm">—</td>
+<td class="py-3 px-3 text-right tabular-nums text-on-surface text-body-sm">$300.00</td>
+<td class="py-3 px-3 text-right tabular-nums text-on-surface text-body-sm">25 Conv</td>
+<td class="py-3 px-3 text-right tabular-nums text-on-surface text-body-sm">$12.00</td>
+<td class="py-3 px-3 text-right tabular-nums text-tertiary font-medium text-body-sm">3.40x</td>
+<td class="py-3 px-3 text-center">
+<div class="inline-block w-7 h-4 bg-white/10 rounded-full relative cursor-pointer">
+<div class="w-2.5 h-2.5 bg-outline rounded-full absolute top-[3px] left-[3px]"></div>
+</div>
+</td>
+<td class="py-3 pr-6 pl-3 text-center">
+<button aria-label="Row menu" class="p-1 text-outline hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Level 1: Ad Group 2 (Collapsed) -->
+<tr class="bg-surface-container-low/40 hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 pl-12 pr-4">
+<div class="flex items-center gap-3">
+<button aria-label="Expand ad group" class="w-5 h-5 rounded flex items-center justify-center text-outline hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+<div class="flex items-center gap-2 min-w-0">
+<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-white/10 text-on-surface-variant uppercase tracking-wider">AD GROUP</span>
+<span class="font-headline-sm text-body-md font-medium text-on-surface truncate">
+                    Lookalike 1% Outdoor Enthusiasts
+                  </span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-container/20 text-tertiary uppercase tracking-wider">Active</span>
+</td>
+<td class="py-3.5 px-3 text-right tabular-nums text-on-surface-variant">$100.00 / day</td>
+<td class="py-3.5 px-3 text-right tabular-nums text-on-surface">$2,140.00</td>
+<td class="py-3.5 px-3 text-right tabular-nums text-on-surface">142 Conv</td>
+<td class="py-3.5 px-3 text-right tabular-nums text-on-surface">$15.07</td>
+<td class="py-3.5 px-3 text-right tabular-nums text-tertiary font-semibold">2.80x</td>
+<td class="py-3.5 px-3 text-center">
+<div class="inline-block w-8 h-4.5 bg-primary-container rounded-full relative cursor-pointer">
+<div class="w-3 h-3 bg-white rounded-full absolute top-[3px] right-[3px]"></div>
+</div>
+</td>
+<td class="py-3.5 pr-6 pl-3 text-center">
+<button aria-label="Row menu" class="p-1 rounded-lg text-outline hover:text-on-surface hover:bg-white/[0.06] transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- ROW 3: Collapsed Campaign (Google) -->
+<tr class="hover:bg-white/[0.02] transition-colors group">
+<td class="py-4 pl-6 pr-4">
+<div class="flex items-center gap-3">
+<button aria-label="Expand campaign" class="w-6 h-6 rounded flex items-center justify-center text-outline hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+<div class="w-6 h-6 rounded-md bg-[#EA4335] text-white flex items-center justify-center font-bold text-[11px] shrink-0 shadow-sm">G</div>
+<div class="flex items-center gap-2 min-w-0">
+<span class="font-headline-sm text-[15px] font-semibold text-on-surface group-hover:text-primary transition-colors truncate">
+                    Fall Apparel PMax Scaled
+                  </span>
+<span class="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-on-surface-variant font-bold uppercase tracking-wider">CMP</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-container/20 text-tertiary uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Active
+              </span>
+</td>
+<td class="py-4 px-3 text-right tabular-nums text-on-surface">$250.00 / day</td>
+<td class="py-4 px-3 text-right tabular-nums text-on-surface font-semibold">$5,180.00</td>
+<td class="py-4 px-3 text-right tabular-nums text-on-surface font-medium">230 Conv</td>
+<td class="py-4 px-3 text-right tabular-nums text-on-surface">$22.50</td>
+<td class="py-4 px-3 text-right tabular-nums text-tertiary font-semibold">2.75x</td>
+<td class="py-4 px-3 text-center">
+<div class="inline-block w-9 h-5 bg-primary-container rounded-full relative cursor-pointer shadow-[0_2px_8px_rgba(81,141,255,0.4)]">
+<div class="w-3.5 h-3.5 bg-white rounded-full absolute top-[3px] right-[3px]"></div>
+</div>
+</td>
+<td class="py-4 pr-6 pl-3 text-center">
+<button aria-label="Row menu" class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-white/[0.06] transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- ROW 4: Collapsed Campaign (TikTok, Paused) -->
+<tr class="hover:bg-white/[0.02] transition-colors group">
+<td class="py-4 pl-6 pr-4">
+<div class="flex items-center gap-3">
+<button aria-label="Expand campaign" class="w-6 h-6 rounded flex items-center justify-center text-outline hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+<div class="w-6 h-6 rounded-md bg-black text-white border border-white/20 flex items-center justify-center font-bold text-[11px] shrink-0">T</div>
+<div class="flex items-center gap-2 min-w-0">
+<span class="font-headline-sm text-[15px] font-semibold text-on-surface group-hover:text-primary transition-colors truncate">
+                    Cold Prospecting - TikTok Video
+                  </span>
+<span class="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-on-surface-variant font-bold uppercase tracking-wider">CMP</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-yellow-500/20 text-yellow-300 uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
+                Paused
+              </span>
+</td>
+<td class="py-4 px-3 text-right tabular-nums text-on-surface">$150.00 / day</td>
+<td class="py-4 px-3 text-right tabular-nums text-on-surface font-semibold">$1,720.00</td>
+<td class="py-4 px-3 text-right tabular-nums text-on-surface font-medium">45 Conv</td>
+<td class="py-4 px-3 text-right tabular-nums text-on-surface">$38.40</td>
+<td class="py-4 px-3 text-right tabular-nums text-yellow-300 font-semibold">1.45x</td>
+<td class="py-4 px-3 text-center">
+<div class="inline-block w-9 h-5 bg-white/15 rounded-full relative cursor-pointer">
+<div class="w-3.5 h-3.5 bg-outline rounded-full absolute top-[3px] left-[3px]"></div>
+</div>
+</td>
+<td class="py-4 pr-6 pl-3 text-center">
+<button aria-label="Row menu" class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-white/[0.06] transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer with Pagination -->
+<div class="py-4 px-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 bg-surface-container-lowest/30">
+<span class="text-body-sm font-body-sm text-on-surface-variant">
+        Showing <strong class="text-on-surface font-semibold">1 to 4</strong> of <strong class="text-on-surface font-semibold">12</strong> campaigns
+      </span>
+<div class="flex items-center gap-2">
+<button aria-label="Previous Page" class="h-9 px-3 rounded-lg bg-white/[0.04] text-on-surface-variant hover:text-on-surface hover:bg-white/[0.08] border border-white/10 text-body-sm font-body-sm flex items-center gap-1 transition-colors disabled:opacity-40" disabled="" type="button">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Previous</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="w-9 h-9 rounded-lg bg-primary-container text-on-primary-container text-body-sm font-label-md" type="button">1</button>
+<button class="w-9 h-9 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/[0.06] text-body-sm font-label-md transition-colors" type="button">2</button>
+<button class="w-9 h-9 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/[0.06] text-body-sm font-label-md transition-colors" type="button">3</button>
+</div>
+<button aria-label="Next Page" class="h-9 px-3 rounded-lg bg-white/[0.04] text-on-surface hover:bg-white/[0.08] border border-white/10 text-body-sm font-body-sm flex items-center gap-1 transition-colors" type="button">
+<span>Next</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div></main>
+</div>
+</div>
+</body></html>

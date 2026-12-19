@@ -1,0 +1,144 @@
+/* Clients — docs/design/stitch/e1-clients-list (fixes in its README). */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  container: clients / inline-size;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.headText {
+  font-size: var(--fs-14);
+  color: var(--text-muted);
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+@container clients (width >= 520px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container clients (width >= 1000px) {
+  .kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-5) var(--space-6);
+}
+
+@media (width < 640px) {
+  .panel {
+    padding: var(--space-4);
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.toolbar > :last-child {
+  margin-left: auto;
+}
+
+.search {
+  position: relative;
+  display: flex;
+  flex: 0 1 320px;
+  align-items: center;
+  min-width: 0;
+}
+
+@media (width < 640px) {
+  .search {
+    flex-basis: 100%;
+  }
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px 0 40px;
+  font-size: 13px;
+  background: rgb(0 0 0 / 25%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.searchInput:focus-visible {
+  border-color: var(--brand);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand) 25%, transparent);
+}
+
+.client {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-width: 0;
+}
+
+.clientText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.clientName {
+  font-weight: 600;
+}
+
+.clientName:hover {
+  color: var(--brand-ink);
+}
+
+.clientSub {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.spend {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.change {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--success);
+}
+
+.change[data-down] {
+  color: color-mix(in oklab, var(--danger) 70%, #fff);
+}

@@ -1,0 +1,167 @@
+/* Shared bits for agency clients (UI-6) — docs/design/stitch/e1…e5. */
+
+.mark {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--tint);
+  border-radius: var(--radius-md);
+}
+
+.mark[data-size="lg"] {
+  width: 56px;
+  height: 56px;
+  font-size: var(--fs-18);
+  border-radius: var(--radius-lg);
+}
+
+.mark[data-tint="1"] {
+  --tint: color-mix(in oklab, var(--chart-1) 85%, #000);
+}
+
+.mark[data-tint="2"] {
+  --tint: color-mix(in oklab, var(--chart-2) 75%, #000);
+}
+
+.mark[data-tint="3"] {
+  --tint: color-mix(in oklab, var(--chart-3) 85%, #000);
+}
+
+.mark[data-tint="4"] {
+  --tint: color-mix(in oklab, var(--chart-4) 80%, #000);
+}
+
+.platforms {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.platformRow {
+  display: inline-flex;
+}
+
+.platform + .platform {
+  margin-left: -6px;
+}
+
+.score {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+/* ---------- Dialog bits ---------- */
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.row2 {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (width >= 640px) {
+  .row2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: color-mix(in oklab, var(--text) 3%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.boxTitle {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.toggleRow {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toggleText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.toggleText label {
+  font-size: var(--fs-14);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.impact {
+  display: flex;
+  flex-direction: column;
+}
+
+.impactRow {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3) 0;
+  font-size: var(--fs-14);
+}
+
+.impactRow + .impactRow {
+  border-top: 1px solid var(--border);
+}
+
+.impactIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--brand-ink);
+  background: var(--brand-soft);
+  border-radius: var(--radius-sm);
+}
+
+.impactLabel {
+  flex: 1;
+  min-width: 0;
+}
+
+.impactValue {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.impactValue strong[data-up] {
+  color: var(--success);
+}
+
+.note {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}

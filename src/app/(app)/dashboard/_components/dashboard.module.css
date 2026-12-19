@@ -1,0 +1,304 @@
+/* Dashboard sections — follows docs/design/stitch/c1-home-dashboard. */
+
+/* ---------- Welcome ---------- */
+.welcome {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  justify-content: space-between;
+  min-height: 300px;
+  padding: 28px;
+  overflow: hidden;
+}
+
+.welcomeGlow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--brand) 15%, transparent),
+    transparent 55%,
+    color-mix(in oklab, var(--info) 10%, transparent)
+  );
+}
+
+.welcomeArt {
+  position: absolute;
+  right: -20px;
+  bottom: -10px;
+  width: min(70%, 420px);
+  pointer-events: none;
+  fill: none;
+  stroke: color-mix(in oklab, var(--brand) 55%, transparent);
+  stroke-width: 18;
+  stroke-linecap: round;
+  opacity: 0.5;
+  filter: blur(1px);
+}
+
+.welcomeArt circle {
+  fill: color-mix(in oklab, var(--brand) 25%, transparent);
+  stroke: none;
+  filter: blur(18px);
+}
+
+.welcomeText {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 560px;
+}
+
+.welcomeTitle {
+  font-size: var(--fs-40);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.welcomeBody {
+  font-size: var(--fs-14);
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.welcomeBody strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.welcomeBody .positive {
+  color: var(--success);
+}
+
+.welcomeActions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ---------- Cashback ---------- */
+.iconLink {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--text-muted);
+  background: color-mix(in oklab, var(--text) 6%, transparent);
+  border-radius: 10px;
+  transition: color var(--transition);
+}
+
+.iconLink:hover {
+  color: var(--text);
+}
+
+.gaugeWrap {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: var(--space-2) 0 var(--space-4);
+}
+
+.gaugeValue {
+  font-size: var(--fs-24);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.gaugeLabel {
+  margin-top: var(--space-1);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.capBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 14px;
+  font-size: var(--fs-12);
+}
+
+.capRow {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.capRow strong {
+  font-weight: 600;
+}
+
+.capTrack {
+  height: 6px;
+  overflow: hidden;
+  background: var(--chart-track);
+  border-radius: var(--radius-full);
+}
+
+.capFill {
+  display: block;
+  height: 100%;
+  background: var(--info);
+  border-radius: var(--radius-full);
+}
+
+.nextTier {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  font-weight: 600;
+  color: var(--success);
+}
+
+/* ---------- Platforms ---------- */
+.grow {
+  flex: 1;
+}
+
+.totalRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-3);
+  margin-top: var(--space-4);
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+  border-top: 1px solid color-mix(in oklab, var(--text) 6%, transparent);
+}
+
+.totalRow strong {
+  font-size: var(--fs-14);
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ---------- Spend overview ---------- */
+.positiveSmall {
+  font-size: var(--fs-12);
+  font-weight: 700;
+  color: var(--success);
+}
+
+/* ---------- Cards utilization ---------- */
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  margin-top: var(--space-3);
+  border-top: 1px solid color-mix(in oklab, var(--text) 6%, transparent);
+}
+
+/* ---------- Shared text helpers (ActivityFeed) ---------- */
+.stack {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.sub {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.viewAll {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--brand-ink);
+  transition: color var(--transition);
+}
+
+.viewAll:hover {
+  color: var(--text);
+}
+
+/* ---------- Activity timeline ---------- */
+.timeline {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-left: var(--space-1);
+}
+
+.timeline::before {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 17px;
+  width: 2px;
+  content: "";
+  background: color-mix(in oklab, var(--text) 10%, transparent);
+}
+
+.timelineItem {
+  position: relative;
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.timelineDot {
+  z-index: 1;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: #fff;
+  border-radius: 50%;
+}
+
+.dotBrand {
+  background: var(--brand-fill);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--brand) 60%, transparent);
+}
+
+.dotInfo {
+  color: #04121f;
+  background: var(--info);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--info) 50%, transparent);
+}
+
+.dotSuccess {
+  background: var(--success);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--success) 50%, transparent);
+}
+
+.dotNeutral {
+  color: var(--text-muted);
+  background: color-mix(in oklab, var(--surface) 70%, #fff 10%);
+}
+
+.time {
+  margin-top: 2px;
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.time[data-fresh] {
+  font-weight: 700;
+  color: var(--brand-ink);
+}
+
+.fullButton {
+  width: 100%;
+  margin-top: var(--space-5);
+}

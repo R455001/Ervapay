@@ -1,0 +1,157 @@
+/* =========================================================
+   BizzMoney styles — entry point (imported once in app/layout.js)
+   ---------------------------------------------------------
+   Tailwind CSS v4 with our own design tokens.
+   Layer order (low → high): theme · base · components · utilities.
+   - tokens.css stays plain :root variables (Branding changes them at runtime).
+   - globals.css (reset, body glow, focus) → base layer.
+   - utilities.css (bm_glass, fs_*, fw_*) → components layer, so a Tailwind
+     class always wins over them.
+   - Tailwind's preflight is NOT loaded: globals.css is our reset, and the
+     look must not change.
+   - CSS Modules still used by pages are unlayered, so they win over all of
+     this (pages move to Tailwind as they are redesigned).
+   ========================================================= */
+
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./tokens.css";
+@import "./globals.css" layer(base);
+@import "./utilities.css" layer(components);
+
+/* hover: same as plain CSS :hover (Tailwind's default only applies on devices
+   that can hover — keep the old behaviour exactly). */
+@custom-variant hover (&:hover);
+
+/* Tailwind scans the app's code only. */
+@source "../";
+
+/* ---------- Theme: Tailwind names → our tokens ----------
+   `inline` makes classes use var(--brand) etc. directly, so a business's
+   Branding colors apply to Tailwind classes too. Only our palette exists:
+   no stray Tailwind colors (rule: colors only from tokens). */
+/* stylelint-disable custom-property-pattern, custom-property-empty-line-before -- Tailwind theme namespaces */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentcolor;
+  --color-white: #fff;
+  --color-black: #000;
+
+  --color-brand: var(--brand);
+  --color-brand-fill: var(--brand-fill);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-bg: var(--bg);
+  --color-sidebar: var(--sidebar);
+  --color-surface: var(--surface);
+  --color-fg: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-overlay: var(--overlay);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-track: var(--chart-track);
+
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-sub: 14px;
+  --radius-lg: 20px;
+
+  --shadow-panel: 0 8px 32px rgb(0 0 0 / 37%);
+  --shadow-glow: 0 0 20px color-mix(in oklab, var(--brand) 45%, transparent);
+
+  --ease-std: ease;
+
+  --animate-spin-fast: spin 0.7s linear infinite;
+  --animate-fade-in: fadeIn 0.2s ease;
+  --animate-fade-in-fast: fadeIn 0.18s ease;
+  --animate-slide-in: slideIn 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-sheet-in: sheetIn 0.26s cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-pop-in: popIn 0.2s ease;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      transform: translateX(40px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes sheetIn {
+    from {
+      transform: translateY(40px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  @keyframes popIn {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -48%) scale(0.98);
+    }
+  }
+}
+/* stylelint-enable custom-property-pattern, custom-property-empty-line-before */
+
+/* ---------- Font sizes: text-12 … text-40 ----------
+   Font size only (Tailwind's text-* would also reset line-height). */
+
+@utility text-12 {
+  font-size: var(--fs-12);
+}
+
+@utility text-14 {
+  font-size: var(--fs-14);
+}
+
+@utility text-16 {
+  font-size: var(--fs-16);
+}
+
+@utility text-18 {
+  font-size: var(--fs-18);
+}
+
+@utility text-24 {
+  font-size: var(--fs-24);
+}
+
+@utility text-32 {
+  font-size: var(--fs-32);
+}
+
+@utility text-40 {
+  font-size: var(--fs-40);
+}

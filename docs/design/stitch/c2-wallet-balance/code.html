@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<title>BizzMoney - Balance</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "bm-bg": "#060B26",
+            "bm-glass": "rgba(11, 20, 55, 0.64)",
+            "bm-glass-border": "rgba(255, 255, 255, 0.10)",
+            "bm-blue": "#0075FF",
+            "bm-text-muted": "#A0AEC0",
+            "bm-green": "#01B574",
+            "bm-red": "#E31A1A",
+            "bm-amber": "#FFB547",
+            "bm-cyan": "#2CD9FF"
+          },
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #060B26;
+        color: #FFFFFF;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-feature-settings: 'tnum' on, 'lnum' on;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    .glass-card {
+      background-color: rgba(11, 20, 55, 0.64);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-[#060B26] text-white min-h-screen relative selection:bg-[#0075FF] selection:text-white antialiased">
+<!-- Multi-point electric blue radial glow overlays -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute -top-[10%] left-[10%] w-[550px] h-[550px] rounded-full bg-[#0075FF]/20 blur-[130px]"></div>
+<div class="absolute top-[25%] right-[10%] w-[650px] h-[650px] rounded-full bg-[#0075FF]/18 blur-[150px]"></div>
+<div class="absolute -bottom-[10%] left-[20%] w-[600px] h-[600px] rounded-full bg-[#0075FF]/20 blur-[140px]"></div>
+</div>
+<div class="relative z-10 w-full min-h-screen flex">
+<!-- Sidebar: 260px wide, fixed height to viewport left-0 top-0, overflow-y-auto -->
+<aside class="fixed left-5 top-5 bottom-5 w-[260px] z-50 flex flex-col glass-card overflow-hidden">
+<!-- Brand Header -->
+<div class="px-5 pt-6 pb-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-[12px] bg-[#0075FF] flex items-center justify-center shrink-0 shadow-[0_4px_14px_rgba(0,117,255,0.45)]">
+<span class="font-bold text-[18px] text-white tracking-tight">BM</span>
+</div>
+<span class="font-bold text-[18px] text-white tracking-tight">BizzMoney</span>
+</div>
+<!-- Navigation List -->
+<div class="flex-1 overflow-y-auto px-4 py-2">
+<nav class="flex flex-col gap-1.5">
+<!-- Home -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+<span>Home</span>
+</a>
+<!-- Wallet (Expanded) -->
+<div class="flex flex-col gap-1">
+<a class="flex items-center justify-between px-3.5 py-2 rounded-[12px] text-white font-semibold text-sm hover:bg-white/[0.04] transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-[#0075FF]">account_balance_wallet</span>
+<span class="text-white">Wallet</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-white">expand_more</span>
+</a>
+<div class="flex flex-col gap-1 pl-4 ml-3 border-l border-white/10">
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-[10px] bg-[#0075FF] text-white font-semibold text-[13px] shadow-[0_4px_14px_rgba(0,117,255,0.45)] transition-all" href="#">
+<span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+<span>Balance</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-[10px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-[13px] font-medium transition-colors" href="#">
+<span class="w-1.5 h-1.5 rounded-full bg-[#A0AEC0]/40"></span>
+<span>Funding</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-[10px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-[13px] font-medium transition-colors" href="#">
+<span class="w-1.5 h-1.5 rounded-full bg-[#A0AEC0]/40"></span>
+<span>Banks</span>
+</a>
+</div>
+</div>
+<!-- Cards -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">credit_card</span>
+<span>Cards</span>
+</a>
+<!-- Transactions -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Transactions</span>
+</a>
+<!-- Media Hub (Collapsed) -->
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">campaign</span>
+<span>Media Hub</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-[#A0AEC0]">chevron_right</span>
+</a>
+<!-- Marketplaces -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+<span>Marketplaces</span>
+</a>
+<!-- Rewards (Collapsed) -->
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">featured_seasonal_and_gifts</span>
+<span>Rewards</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-[#A0AEC0]">chevron_right</span>
+</a>
+<!-- Invoices -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>Invoices</span>
+</a>
+<!-- Team & Access -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-[12px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Team &amp; Access</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Info Section -->
+<div class="p-3.5 flex flex-col gap-2.5">
+<!-- Glass help card -->
+<div class="p-3.5 rounded-[16px] bg-white/[0.04] border border-white/[0.06] relative">
+<div class="w-7 h-7 rounded-[10px] bg-[#0075FF]/20 flex items-center justify-center text-[#0075FF] mb-2">
+<span class="material-symbols-outlined text-[16px]">help</span>
+</div>
+<span class="text-white text-[13px] font-semibold block leading-tight">Need help?</span>
+<span class="text-[#A0AEC0] text-[11px] block mt-0.5 mb-2.5">Check our documentation</span>
+<a class="block text-center py-1.5 px-3 rounded-[8px] bg-white/[0.08] hover:bg-white/[0.12] text-white text-[11px] font-semibold uppercase tracking-wider transition-colors" href="#">
+View Docs
+</a>
+</div>
+<!-- Signed-in user block -->
+<div class="flex items-center justify-between p-2 rounded-[14px] bg-white/[0.03] border border-white/[0.05]">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-full bg-[#0075FF] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white text-[18px]">person</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-[13px] font-semibold text-white truncate">Alex Vance</span>
+<span class="px-1.5 py-0.2 rounded bg-[#0075FF]/25 text-[#0075FF] text-[9px] font-bold uppercase tracking-wide">ADMIN</span>
+</div>
+<span class="text-[11px] text-[#A0AEC0] truncate">Apex Growth Media</span>
+</div>
+</div>
+<a class="text-[#A0AEC0] hover:text-white p-1 rounded-lg hover:bg-white/[0.06] transition-colors shrink-0" href="#" title="Logout">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Wrapper (Sidebar offset: 260px + margin) -->
+<div class="pl-[290px] pr-5 py-5 min-h-screen flex-1 flex flex-col">
+<!-- Top Bar: Floating glass panel -->
+<header class="h-[72px] glass-card px-6 flex items-center justify-between sticky top-5 z-40">
+<!-- Left: Breadcrumb and Title -->
+<div class="flex flex-col justify-center">
+<span class="text-xs text-[#A0AEC0] leading-none mb-1 font-medium">BizzMoney / Wallet / Balance</span>
+<h1 class="text-lg font-bold text-white leading-tight tracking-tight">Balance</h1>
+</div>
+<!-- Right: Search, Notifications, Settings, Profile -->
+<div class="flex items-center gap-4">
+<!-- Search box with command k -->
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-[#A0AEC0] text-[18px] pointer-events-none">search</span>
+<input class="w-64 bg-black/25 text-white placeholder:text-[#A0AEC0] text-xs pl-10 pr-12 py-2 rounded-[12px] border border-white/10 focus:outline-none focus:border-[#0075FF] transition-all" placeholder="Search..." type="text"/>
+<span class="absolute right-3 px-1.5 py-0.5 rounded bg-white/[0.08] text-[#A0AEC0] text-[10px] font-semibold border border-white/[0.08] pointer-events-none">⌘K</span>
+</div>
+<!-- Notification button with unread dot -->
+<button aria-label="Notifications" class="relative p-2 rounded-[10px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.06] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#0075FF] ring-2 ring-[#0B1437]"></span>
+</button>
+<!-- Settings button -->
+<button aria-label="Settings" class="p-2 rounded-[10px] text-[#A0AEC0] hover:text-white hover:bg-white/[0.06] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<!-- Profile avatar button -->
+<button aria-label="Profile" class="w-8 h-8 rounded-full bg-[#0075FF] flex items-center justify-center shrink-0 shadow-[0_2px_8px_rgba(0,117,255,0.4)] hover:brightness-110 transition-all" type="button">
+<span class="material-symbols-outlined text-white text-[18px]">person</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 mt-5 flex flex-col gap-6">
+<!-- TOP SECTION: Balance Hero Card -->
+<section class="glass-card p-6 lg:p-7 flex flex-col gap-6 relative overflow-hidden">
+<!-- Soft background ambient radial highlight -->
+<div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-[#0075FF]/15 blur-[90px] pointer-events-none"></div>
+<!-- Header & Action Row -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
+<div class="flex flex-col">
+<div class="flex items-center gap-2 mb-1.5">
+<span class="w-2 h-2 rounded-full bg-[#01B574] shadow-[0_0_8px_#01B574]"></span>
+<span class="text-xs uppercase tracking-wider text-[#A0AEC0] font-semibold">AVAILABLE BALANCE</span>
+<span class="px-2 py-0.5 rounded-full bg-white/[0.06] text-[#A0AEC0] text-xs font-semibold tracking-wide">Live • USD</span>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="text-4xl font-bold text-white tabular-nums tracking-tight leading-none">$53,000.00</span>
+<span class="text-xs font-semibold text-[#01B574] flex items-center gap-0.5 tabular-nums">
+<span class="material-symbols-outlined text-[16px]">arrow_drop_up</span>+8.4% this week
+</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-wrap items-center gap-3">
+<button class="h-10 px-5 rounded-xl bg-[#0075FF] hover:bg-[#0065df] text-white text-sm font-semibold flex items-center gap-2 shadow-[0_4px_16px_rgba(0,117,255,0.45)] active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Add funds</span>
+</button>
+<button class="h-10 px-5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 text-sm font-semibold flex items-center gap-2 active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_outward</span>
+<span>Withdraw</span>
+</button>
+<button class="h-10 px-4 rounded-xl hover:bg-white/5 text-[#A0AEC0] hover:text-white text-sm font-medium flex items-center gap-1.5 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+<span>Transfer</span>
+</button>
+</div>
+</div>
+<!-- Sub-metrics Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 relative z-10 pt-1">
+<!-- Metric 1: Pending Inflow -->
+<div class="p-4 rounded-xl bg-white/[0.03] border border-white/[0.05] hover:bg-white/[0.05] transition-colors flex items-start gap-4">
+<div class="w-10 h-10 rounded-xl bg-[#0075FF]/15 border border-[#0075FF]/20 flex items-center justify-center shrink-0 text-[#0075FF]">
+<span class="material-symbols-outlined text-[20px]">pending_actions</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs uppercase tracking-wider text-[#A0AEC0] font-semibold">Pending inflow</span>
+<span class="text-2xl font-bold text-white tabular-nums mt-0.5">$2,400.00</span>
+<span class="text-xs text-[#A0AEC0] truncate mt-1">Clearing in 1-2 business days</span>
+</div>
+</div>
+<!-- Metric 2: Reserved For Cards -->
+<div class="p-4 rounded-xl bg-white/[0.03] border border-white/[0.05] hover:bg-white/[0.05] transition-colors flex items-start gap-4">
+<div class="w-10 h-10 rounded-xl bg-[#2CD9FF]/15 border border-[#2CD9FF]/20 flex items-center justify-center shrink-0 text-[#2CD9FF]">
+<span class="material-symbols-outlined text-[20px]">lock_clock</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs uppercase tracking-wider text-[#A0AEC0] font-semibold">Reserved for cards</span>
+<span class="text-2xl font-bold text-white tabular-nums mt-0.5">$8,000.00</span>
+<span class="text-xs text-[#A0AEC0] truncate mt-1">Allocated to active ad spend</span>
+</div>
+</div>
+<!-- Metric 3: Total Net Assets -->
+<div class="p-4 rounded-xl bg-white/[0.03] border border-white/[0.05] hover:bg-white/[0.05] transition-colors flex items-start gap-4">
+<div class="w-10 h-10 rounded-xl bg-[#01B574]/15 border border-[#01B574]/20 flex items-center justify-center shrink-0 text-[#01B574]">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs uppercase tracking-wider text-[#A0AEC0] font-semibold">Total net assets</span>
+<span class="text-2xl font-bold text-white tabular-nums mt-0.5">$63,400.00</span>
+<span class="text-xs text-[#01B574] truncate mt-1">+14.2% overall this quarter</span>
+</div>
+</div>
+</div>
+</section>
+<!-- MIDDLE SECTION: Operational Bank Account Details -->
+<section class="glass-card p-6 lg:p-7 flex flex-col gap-5 relative">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#0075FF] text-[22px]">assured_workload</span>
+<h2 class="text-lg font-bold text-white leading-tight">BizzMoney Operational Account Details</h2>
+</div>
+<p class="text-sm text-[#A0AEC0] mt-1">Use these verified treasury credentials for domestic wires, ACH credits, and marketplace payouts.</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-[#01B574] text-xs font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px]">verified</span>FDIC Insured Up To $250,000
+</span>
+</div>
+</div>
+<!-- Credential Fields Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+<!-- Beneficiary -->
+<div class="p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.05] hover:bg-white/[0.05] flex items-center justify-between transition-colors">
+<div class="flex flex-col min-w-0 pr-2">
+<span class="text-xs uppercase tracking-wider text-[#A0AEC0] font-semibold">Beneficiary / Account Holder</span>
+<span class="text-base font-semibold text-white truncate mt-0.5">Apex Growth Media LLC</span>
+</div>
+<button class="p-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-[#A0AEC0] hover:text-white transition-colors shrink-0" onclick="navigator.clipboard?.writeText('Apex Growth Media LLC'); this.querySelector('.copy-icon').textContent = 'check';" title="Copy Beneficiary Name" type="button">
+<span class="material-symbols-outlined text-[16px] copy-icon">content_copy</span>
+</button>
+</div>
+<!-- Bank Partner -->
+<div class="p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.05] hover:bg-white/[0.05] flex items-center justify-between transition-colors">
+<div class="flex flex-col min-w-0 pr-2">
+<span class="text-xs uppercase tracking-wider text-[#A0AEC0] font-semibold">Bank Partner</span>
+<span class="text-base font-semibold text-white truncate mt-0.5">Evolve Bank &amp; Trust</span>
+</div>
+<span class="p-2 rounded-lg bg-[#0075FF]/10 text-[#0075FF] shrink-0">
+<span class="material-symbols-outlined text-[16px]">domain</span>
+</span>
+</div>
+<!-- Routing Number -->
+<div class="p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.05] hover:bg-white/[0.05] flex items-center justify-between transition-colors">
+<div class="flex flex-col min-w-0 pr-2">
+<span class="text-xs uppercase tracking-wider text-[#A0AEC0] font-semibold">Routing Number (ABA)</span>
+<span class="text-base font-semibold text-white tracking-wider tabular-nums mt-0.5">084108745</span>
+</div>
+<button class="p-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-[#A0AEC0] hover:text-white transition-colors shrink-0" onclick="navigator.clipboard?.writeText('084108745'); this.querySelector('.copy-icon').textContent = 'check';" title="Copy Routing Number" type="button">
+<span class="material-symbols-outlined text-[16px] copy-icon">content_copy</span>
+</button>
+</div>
+<!-- Account Number -->
+<div class="p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.05] hover:bg-white/[0.05] flex items-center justify-between transition-colors">
+<div class="flex flex-col min-w-0 pr-2">
+<span class="text-xs uppercase tracking-wider text-[#A0AEC0] font-semibold">Account Number</span>
+<span class="text-base font-semibold text-white tracking-widest tabular-nums mt-0.5" id="acc-num-display">•••• •••• 8912</span>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button class="p-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-[#A0AEC0] hover:text-white transition-colors" id="toggle-acc-btn" title="Reveal Account Number" type="button">
+<span class="material-symbols-outlined text-[16px]" id="eye-icon">visibility</span>
+</button>
+<button class="p-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-[#A0AEC0] hover:text-white transition-colors" onclick="navigator.clipboard?.writeText('490188238912'); this.querySelector('.copy-icon').textContent = 'check';" title="Copy Account Number" type="button">
+<span class="material-symbols-outlined text-[16px] copy-icon">content_copy</span>
+</button>
+</div>
+</div>
+<!-- Account Classification with checking badge -->
+<div class="p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.05] hover:bg-white/[0.05] flex items-center justify-between transition-colors">
+<div class="flex flex-col min-w-0 pr-2">
+<span class="text-xs uppercase tracking-wider text-[#A0AEC0] font-semibold">Account Classification</span>
+<span class="text-base font-semibold text-white truncate mt-0.5">Commercial Operating</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-[#0075FF]/15 text-[#0075FF] border border-[#0075FF]/30 text-xs font-semibold shrink-0">Checking</span>
+</div>
+<!-- SWIFT / BIC -->
+<div class="p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.05] hover:bg-white/[0.05] flex items-center justify-between transition-colors">
+<div class="flex flex-col min-w-0 pr-2">
+<span class="text-xs uppercase tracking-wider text-[#A0AEC0] font-semibold">SWIFT / BIC Code</span>
+<span class="text-base font-semibold text-white tracking-wider tabular-nums mt-0.5">EVLVUS33</span>
+</div>
+<button class="p-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-[#A0AEC0] hover:text-white transition-colors shrink-0" onclick="navigator.clipboard?.writeText('EVLVUS33'); this.querySelector('.copy-icon').textContent = 'check';" title="Copy SWIFT Code" type="button">
+<span class="material-symbols-outlined text-[16px] copy-icon">content_copy</span>
+</button>
+</div>
+</div>
+<!-- Settlement Advisory Notice Banner -->
+<div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center gap-3">
+<span class="material-symbols-outlined text-[#0075FF] text-[20px] shrink-0">info</span>
+<p class="text-xs text-[#A0AEC0] leading-relaxed">
+<strong class="text-white font-semibold">Settlement Notice:</strong> Inbound ACH deposits initiated before 2:00 PM ET settle next business day. Fedwire deposits credit continuously within 15 minutes during Federal Reserve operational windows.
+</p>
+</div>
+</section>
+<!-- BOTTOM SECTION: Bento Grid (Liquidity History Chart + Activity Ledger) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start pb-6">
+<!-- LEFT: Liquidity History Chart (7 cols) -->
+<section class="xl:col-span-7 glass-card p-6 flex flex-col gap-5">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h3 class="text-lg font-bold text-white">Liquidity Trendline</h3>
+<p class="text-sm text-[#A0AEC0] mt-0.5">Available working balance vs. reserve safety floor</p>
+</div>
+<!-- Date range segmented control -->
+<div class="inline-flex p-1 rounded-xl bg-white/[0.04] border border-white/10 self-start sm:self-auto">
+<button class="range-btn px-3 py-1 rounded-lg text-[#A0AEC0] hover:text-white text-xs font-semibold transition-colors" type="button">Today</button>
+<button class="range-btn px-3 py-1 rounded-lg text-[#A0AEC0] hover:text-white text-xs font-semibold transition-colors" type="button">7D</button>
+<button class="range-btn px-3 py-1 rounded-lg bg-[#0075FF] text-white text-xs font-semibold shadow-sm" type="button">30D</button>
+<button class="range-btn px-3 py-1 rounded-lg text-[#A0AEC0] hover:text-white text-xs font-semibold transition-colors" type="button">90D</button>
+<button class="range-btn px-3 py-1 rounded-lg text-[#A0AEC0] hover:text-white text-xs font-semibold transition-colors" type="button">YTD</button>
+</div>
+</div>
+<!-- High-Precision Metric Callouts -->
+<div class="flex items-center gap-6 pt-1 flex-wrap">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#0075FF] shadow-[0_0_8px_#0075FF]"></span>
+<span class="text-xs text-[#A0AEC0]">Peak Balance:</span>
+<span class="text-xs font-bold text-white tabular-nums">$58,400.00</span>
+<span class="text-xs text-[#A0AEC0]">(Oct 18)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-0.5 border-t-2 border-dashed border-[#A0AEC0]"></span>
+<span class="text-xs text-[#A0AEC0]">Reserve Floor:</span>
+<span class="text-xs font-bold text-white tabular-nums">$15,000.00</span>
+</div>
+</div>
+<!-- Area Chart -->
+<div class="w-full h-64 relative mt-2">
+<svg class="w-full h-full overflow-visible" fill="none" preserveaspectratio="none" viewbox="0 0 600 240">
+<defs>
+<lineargradient id="balanceAreaGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#0075FF" stop-opacity="0.45"></stop>
+<stop offset="50%" stop-color="#2CD9FF" stop-opacity="0.18"></stop>
+<stop offset="100%" stop-color="#0075FF" stop-opacity="0.0"></stop>
+</lineargradient>
+<lineargradient id="balanceLineGrad" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0%" stop-color="#2CD9FF"></stop>
+<stop offset="50%" stop-color="#0075FF"></stop>
+<stop offset="100%" stop-color="#2CD9FF"></stop>
+</lineargradient>
+<filter height="140%" id="neonGlow" width="140%" x="-20%" y="-20%">
+<fegaussianblur result="glow" stddeviation="3"></fegaussianblur>
+<femerge>
+<femergenode in="glow"></femergenode>
+<femergenode in="SourceGraphic"></femergenode>
+</femerge>
+</filter>
+</defs>
+<!-- Horizontal Reference Gridlines -->
+<line stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" x1="0" x2="600" y1="40" y2="40"></line>
+<line stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" x1="0" x2="600" y1="95" y2="95"></line>
+<line stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" x1="0" x2="600" y1="150" y2="150"></line>
+<!-- Reserve Threshold Reference Line ($15k) -->
+<line stroke="#A0AEC0" stroke-dasharray="6 4" stroke-opacity="0.4" stroke-width="1.5" x1="0" x2="600" y1="185" y2="185"></line>
+<text fill="#A0AEC0" font-family="Plus Jakarta Sans" font-size="10" font-weight="600" text-anchor="end" x="595" y="180">RESERVE $15,000</text>
+<!-- Area Fill Path -->
+<path d="M 0 160 Q 45 155, 90 145 T 180 120 T 270 85 T 360 30 T 450 65 T 540 50 L 600 68 L 600 220 L 0 220 Z" fill="url(#balanceAreaGrad)"></path>
+<!-- Main Liquidity Line -->
+<path d="M 0 160 Q 45 155, 90 145 T 180 120 T 270 85 T 360 30 T 450 65 T 540 50 L 600 68" fill="none" filter="url(#neonGlow)" stroke="url(#balanceLineGrad)" stroke-width="3"></path>
+<!-- Interactive Peak Point Marker (Oct 18: $58.4k) -->
+<g>
+<line stroke="rgba(0,117,255,0.4)" stroke-dasharray="3 3" stroke-width="1" x1="360" x2="360" y1="30" y2="220"></line>
+<circle cx="360" cy="30" fill="#060B26" r="6" stroke="#2CD9FF" stroke-width="3"></circle>
+<circle cx="360" cy="30" fill="#2CD9FF" fill-opacity="0.25" r="12"></circle>
+</g>
+<!-- Current Balance Marker (Right End: $53.0k) -->
+<g>
+<circle cx="600" cy="68" fill="#0075FF" r="5" stroke="#FFFFFF" stroke-width="2"></circle>
+</g>
+</svg>
+<!-- Tooltip overlay card placed over peak -->
+<div class="absolute top-0 left-[60%] -translate-x-1/2 px-3 py-1.5 rounded-lg bg-[#060B26]/90 border border-white/10 backdrop-blur-md shadow-xl flex flex-col pointer-events-none">
+<span class="text-xs text-[#A0AEC0] tabular-nums">Oct 18 • High</span>
+<span class="text-sm text-white font-bold tabular-nums">$58,400.00</span>
+</div>
+</div>
+<!-- X-Axis Timeline Markers -->
+<div class="flex items-center justify-between text-xs text-[#A0AEC0] tabular-nums uppercase px-1 pt-1">
+<span>Oct 01</span>
+<span>Oct 07</span>
+<span>Oct 14</span>
+<span class="text-[#0075FF] font-bold">Oct 18 (Peak)</span>
+<span>Oct 24</span>
+<span class="text-white font-semibold">Today (Oct 28)</span>
+</div>
+</section>
+<!-- RIGHT: Activity Ledger (5 cols) -->
+<section class="xl:col-span-5 glass-card p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="text-lg font-bold text-white">Activity Ledger</h3>
+<p class="text-sm text-[#A0AEC0] mt-0.5">Recent settlement stream</p>
+</div>
+<button class="p-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-[#A0AEC0] hover:text-white transition-colors" title="Filter activity" type="button">
+<span class="material-symbols-outlined text-[19px]">tune</span>
+</button>
+</div>
+<!-- Quick Filter Tabs Segmented Control -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+<button class="ledger-pill px-3 py-1 rounded-full bg-[#0075FF] text-white text-xs font-semibold shrink-0" type="button">All</button>
+<button class="ledger-pill px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 hover:bg-white/[0.08] text-[#A0AEC0] hover:text-white text-xs font-medium shrink-0 transition-colors" type="button">Inflows</button>
+<button class="ledger-pill px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 hover:bg-white/[0.08] text-[#A0AEC0] hover:text-white text-xs font-medium shrink-0 transition-colors" type="button">Outflows</button>
+<button class="ledger-pill px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 hover:bg-white/[0.08] text-[#A0AEC0] hover:text-white text-xs font-medium shrink-0 transition-colors" type="button">Card Float</button>
+</div>
+<!-- Transaction Rows List -->
+<div class="flex flex-col gap-2.5 mt-1">
+<!-- Row 1: ACH Inflow Chase -->
+<div class="p-3 rounded-xl bg-white/[0.025] border border-white/[0.05] hover:bg-white/[0.05] flex items-center justify-between gap-3 transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-[#01B574]/15 border border-[#01B574]/20 text-[#01B574] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">south_west</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-sm text-white font-semibold truncate">ACH Inflow — Chase Checking</span>
+<span class="text-xs text-[#A0AEC0] tabular-nums truncate">Today, 10:14 AM • Acc •••• 6789</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="text-sm font-bold text-[#01B574] tabular-nums">+$10,000.00</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] bg-[#01B574]/15 text-[#01B574] font-bold uppercase tracking-wider">Cleared</span>
+</div>
+</div>
+<!-- Row 2: Wire Outflow Vendor Payout -->
+<div class="p-3 rounded-xl bg-white/[0.025] border border-white/[0.05] hover:bg-white/[0.05] flex items-center justify-between gap-3 transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-[#E31A1A]/15 border border-[#E31A1A]/20 text-[#E31A1A] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">north_east</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-sm text-white font-semibold truncate">Wire Outflow — Vendor Payout</span>
+<span class="text-xs text-[#A0AEC0] tabular-nums truncate">Yesterday, 3:20 PM • Fedwire</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="text-sm font-bold text-white tabular-nums">-$4,500.00</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] bg-white/[0.06] text-[#A0AEC0] font-semibold uppercase tracking-wider">Settled</span>
+</div>
+</div>
+<!-- Row 3: Merchant Settlement Stripe -->
+<div class="p-3 rounded-xl bg-white/[0.025] border border-white/[0.05] hover:bg-white/[0.05] flex items-center justify-between gap-3 transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-[#01B574]/15 border border-[#01B574]/20 text-[#01B574] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-sm text-white font-semibold truncate">Merchant Settlement — Stripe</span>
+<span class="text-xs text-[#A0AEC0] tabular-nums truncate">Oct 22, 2024 • Ad Revenue</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="text-sm font-bold text-[#01B574] tabular-nums">+$8,240.00</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] bg-[#01B574]/15 text-[#01B574] font-bold uppercase tracking-wider">Settled</span>
+</div>
+</div>
+<!-- Row 4: Card Float Top-up -->
+<div class="p-3 rounded-xl bg-white/[0.025] border border-white/[0.05] hover:bg-white/[0.05] flex items-center justify-between gap-3 transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-[#2CD9FF]/15 border border-[#2CD9FF]/20 text-[#2CD9FF] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-sm text-white font-semibold truncate">Card Float Top-up</span>
+<span class="text-xs text-[#A0AEC0] tabular-nums truncate">Oct 20, 2024 • Internal Float</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="text-sm font-bold text-[#2CD9FF] tabular-nums">$5,000.00</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] bg-[#2CD9FF]/15 text-[#2CD9FF] font-semibold uppercase tracking-wider">Allocated</span>
+</div>
+</div>
+<!-- Row 5: Wire Deposit Omni Brands -->
+<div class="p-3 rounded-xl bg-white/[0.025] border border-white/[0.05] hover:bg-white/[0.05] flex items-center justify-between gap-3 transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-[#01B574]/15 border border-[#01B574]/20 text-[#01B574] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">savings</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-sm text-white font-semibold truncate">Wire Deposit — Omni Brands</span>
+<span class="text-xs text-[#A0AEC0] tabular-nums truncate">Oct 19, 2024 • Q4 Retainer</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="text-sm font-bold text-[#01B574] tabular-nums">+$25,000.00</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] bg-[#01B574]/15 text-[#01B574] font-bold uppercase tracking-wider">Cleared</span>
+</div>
+</div>
+</div>
+<!-- Statement Export Button -->
+<button class="w-full mt-2 py-2.5 px-4 rounded-xl bg-white/[0.04] border border-white/10 hover:bg-white/[0.08] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download Monthly Statement (PDF / CSV)</span>
+</button>
+</section>
+</div>
+</main>
+</div>
+</div>
+<script>
+  // Simple Reveal / Hide toggle for operational account number
+  const toggleBtn = document.getElementById('toggle-acc-btn');
+  const accDisplay = document.getElementById('acc-num-display');
+  const eyeIcon = document.getElementById('eye-icon');
+  let revealed = false;
+
+  if (toggleBtn && accDisplay && eyeIcon) {
+    toggleBtn.addEventListener('click', () => {
+      revealed = !revealed;
+      if (revealed) {
+        accDisplay.textContent = '4901 8823 8912';
+        eyeIcon.textContent = 'visibility_off';
+        toggleBtn.setAttribute('title', 'Hide Account Number');
+      } else {
+        accDisplay.textContent = '•••• •••• 8912';
+        eyeIcon.textContent = 'visibility';
+        toggleBtn.setAttribute('title', 'Reveal Account Number');
+      }
+    });
+  }
+
+  // Interactive range toggle
+  document.querySelectorAll('.range-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      document.querySelectorAll('.range-btn').forEach(b => {
+        b.className = 'range-btn px-3 py-1 rounded-lg text-[#A0AEC0] hover:text-white text-xs font-semibold transition-colors';
+      });
+      e.currentTarget.className = 'range-btn px-3 py-1 rounded-lg bg-[#0075FF] text-white text-xs font-semibold shadow-sm';
+    });
+  });
+
+  // Interactive ledger filter toggle
+  document.querySelectorAll('.ledger-pill').forEach(pill => {
+    pill.addEventListener('click', (e) => {
+      document.querySelectorAll('.ledger-pill').forEach(p => {
+        p.className = 'ledger-pill px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 hover:bg-white/[0.08] text-[#A0AEC0] hover:text-white text-xs font-medium shrink-0 transition-colors';
+      });
+      e.currentTarget.className = 'ledger-pill px-3 py-1 rounded-full bg-[#0075FF] text-white text-xs font-semibold shrink-0';
+    });
+  });
+</script>
+</body></html>

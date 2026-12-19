@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-tertiary-container":"#00311c","on-background":"#dee1ff","surface-container-lowest":"#070c27","outline":"#8b90a1","on-primary-fixed-variant":"#004397","surface-tint":"#afc6ff","on-secondary-container":"#005363","on-tertiary-fixed-variant":"#005232","secondary-fixed":"#b0ecff","on-surface":"#dee1ff","surface-bright":"#323754","inverse-surface":"#dee1ff","on-primary":"#002d6c","error-container":"#93000a","primary-fixed-dim":"#afc6ff","on-tertiary":"#003921","background":"#0c112c","tertiary-container":"#00a56a","primary":"#afc6ff","primary-fixed":"#d9e2ff","primary-container":"#518dff","tertiary-fixed-dim":"#4fdf99","tertiary-fixed":"#6ffcb4","on-secondary-fixed-variant":"#004e5e","on-secondary":"#003641","on-primary-fixed":"#001a43","surface-container-high":"#232844","secondary-container":"#00cdf2","surface-container-low":"#141a35","secondary":"#88e4ff","surface-container-highest":"#2e334f","on-surface-variant":"#c1c6d7","outline-variant":"#414755","on-tertiary-fixed":"#002111","tertiary":"#4fdf99","on-error-container":"#ffdad6","surface-variant":"#2e334f","secondary-fixed-dim":"#2ad8fe","inverse-primary":"#0059c6","surface-dim":"#0c112c","surface":"#0c112c","on-error":"#690005","surface-container":"#191e39","error":"#ffb4ab","inverse-on-surface":"#2a2f4b","on-primary-container":"#00275f","on-secondary-fixed":"#001f27"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"1.5rem","space-lg":"1.5rem","space-md":"1rem","space-xs":"0.25rem","margin":"2rem","space-sm":"0.5rem","space-xl":"2rem"},"fontFamily":{"headline-lg":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"]},"fontSize":{"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"700"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.005em","fontWeight":"600"}],"label-sm":["10px",{"lineHeight":"14px","letterSpacing":"0.05em","fontWeight":"700"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-xl":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low/60 backdrop-blur-xl z-50 flex flex-col justify-between py-6 px-4 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col gap-6"><div class="flex items-center gap-3 px-2"><div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center shadow-[0_4px_14px_rgba(0,117,255,0.39)]"><span class="font-headline-sm text-headline-sm text-on-primary-container font-bold">BM</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">BizzMoney</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Agency OS</span></div></div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-xl"><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-[20px]">home</span><span class="font-label-md text-label-md">Home</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="wallet" href="#"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span class="font-label-md text-label-md">Wallet</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="cards" href="#"><span class="material-symbols-outlined text-[20px]">credit_card</span><span class="font-label-md text-label-md">Cards</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="transactions" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="font-label-md text-label-md">Transactions</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="media-hub" href="#"><span class="material-symbols-outlined text-[20px]">hub</span><span class="font-label-md text-label-md">Media Hub</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="ads" href="#"><span class="material-symbols-outlined text-[20px]">campaign</span><span class="font-label-md text-label-md">Ads</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="marketplaces" href="#"><span class="material-symbols-outlined text-[20px]">storefront</span><span class="font-label-md text-label-md">Marketplaces</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="rewards" href="#"><span class="material-symbols-outlined text-[20px]">military_tech</span><span class="font-label-md text-label-md">Rewards</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="invoices" href="#"><span class="material-symbols-outlined text-[20px]">request_quote</span><span class="font-label-md text-label-md">Invoices</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="clients" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span class="font-label-md text-label-md">Clients</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="team-and-access" href="#"><span class="material-symbols-outlined text-[20px]">admin_panel_settings</span><span class="font-label-md text-label-md">Team &amp; Access</span></a></nav></div><div class="flex flex-col gap-4"><div class="p-3.5 rounded-xl bg-surface-container/70 backdrop-blur-md"><div class="flex items-center gap-2 mb-1.5"><span class="material-symbols-outlined text-primary text-[18px]">help</span><span class="font-label-md text-label-md text-on-surface font-semibold">Need help?</span></div><p class="font-body-sm text-body-sm text-on-surface-variant mb-2.5 leading-snug">Check our documentation for guides and API specs.</p><a class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:text-on-surface transition-colors" data-path="documentation" href="#">View Docs <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a></div><div class="p-2.5 rounded-xl bg-surface-container-high/40 flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="font-label-md text-label-md font-bold text-on-primary">AV</span></div><div class="flex flex-col min-w-0"><span class="font-label-md text-label-md text-on-surface font-semibold truncate">Alex Vance</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">ADMIN • Apex Growth Media</span></div></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-low/70 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-space-xl flex items-center justify-between gap-6"><div class="flex items-center gap-6"><span class="font-label-lg text-label-lg font-bold tracking-wider text-on-surface uppercase">BIZZMONEY OPERATIONS PLATFORM</span></div><div class="flex items-center gap-4"><div class="relative flex items-center w-72"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px]">search</span><input class="w-full bg-surface-container-lowest/80 text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm pl-10 pr-4 py-2 rounded-xl focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search campaigns, cards, ledger..." type="text"/></div><button class="w-9 h-9 rounded-xl bg-surface-container/60 hover:bg-surface-container-high hover:text-on-surface text-on-surface-variant flex items-center justify-center transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><button class="w-9 h-9 rounded-xl bg-surface-container/60 hover:bg-surface-container-high hover:text-on-surface text-on-surface-variant flex items-center justify-center transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">settings</span></button><div class="flex items-center gap-3 pl-2"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden xl:flex flex-col"><span class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Alex Vance</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Apex Growth Media</span></div></div></div></div></header><main class="relative pt-16 w-full px-space-xl min-h-screen bg-background"><div class="flex flex-col w-full pb-16">
+<!-- Top Ambient Glow Field -->
+<div class="relative w-full">
+<div class="absolute -top-10 right-1/4 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-20 left-10 w-72 h-72 bg-secondary-container/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+</div>
+<!-- Breadcrumb & Top Page Header -->
+<div class="flex flex-col gap-6 pt-6 mb-8">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">BizzMoney</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">chevron_right</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Rewards</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">chevron_right</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Refer &amp; Earn</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Refer &amp; Earn</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 max-w-2xl">
+          Invite fellow marketing agencies to BizzMoney and earn ad credits for your agency.
+        </p>
+</div>
+<!-- Segmented Navigation Tabs -->
+<div class="flex items-center bg-surface-container-low/80 backdrop-blur-xl p-1 rounded-xl self-start md:self-auto shadow-sm">
+<button class="px-5 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200">
+          Cashback
+        </button>
+<button class="px-5 py-2 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary font-semibold shadow-md shadow-primary-container/20 transition-all duration-200">
+          Refer &amp; Earn
+        </button>
+</div>
+</div>
+</div>
+<!-- Hero Card: Referral Link & Quick Share Bar -->
+<section class="w-full mb-8 relative rounded-2xl bg-surface-container-low/75 backdrop-blur-xl p-8 shadow-xl overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-primary-container/10 via-transparent to-secondary-container/5 pointer-events-none"></div>
+<div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-8">
+<div class="flex flex-col gap-2 max-w-lg">
+<div class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-secondary-container shadow-[0_0_8px_currentColor]"></div>
+<span class="font-label-sm text-label-sm tracking-widest text-secondary-container uppercase">Agency Partnership Program</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Your unique referral link</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Share this dedicated tracking link with agency founders and media buyers across your network to attribute credit milestones.
+        </p>
+</div>
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full xl:w-auto">
+<div class="relative flex-1 min-w-[280px] lg:min-w-[420px]">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">link</span>
+<input class="w-full bg-surface-container-lowest/90 text-primary font-body-sm text-body-sm pl-11 pr-4 py-3 rounded-xl focus:outline-none focus:ring-1 focus:ring-primary shadow-inner select-all" id="refLinkInput" readonly="" type="text" value="https://bizzmoney.io/ref/apexgrowth-media"/>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg font-bold shadow-[0_4px_18px_rgba(81,141,255,0.35)] hover:brightness-110 active:scale-95 transition-all duration-150 whitespace-nowrap" id="copyBtn" onclick="navigator.clipboard.writeText('https://bizzmoney.io/ref/apexgrowth-media'); const t = this.querySelector('span:last-child'); t.textContent = 'Copied!'; setTimeout(() =&gt; t.textContent = 'Copy link', 2000);">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+<span>Copy link</span>
+</button>
+<div class="flex items-center gap-2 pt-2 sm:pt-0">
+<button class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-surface-container-high/60 hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">mail</span>
+<span>Email</span>
+</button>
+<button class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-surface-container-high/60 hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">share</span>
+<span>LinkedIn</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works: 3-Step Walkthrough Card -->
+<section class="w-full mb-10">
+<div class="flex items-center justify-between mb-4 px-1">
+<div class="flex items-center gap-3">
+<span class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface font-bold">Reward Mechanics</span>
+<span class="text-on-surface-variant/40">•</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">How it works for both agencies</span>
+</div>
+<div class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm font-bold bg-surface-container-low px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>Dual $500 Distribution</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Step 1 -->
+<div class="group relative rounded-2xl bg-surface-container-low/70 backdrop-blur-xl p-6 shadow-md hover:bg-surface-container-high/40 transition-all duration-200">
+<div class="flex items-start justify-between mb-5">
+<div class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">send</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-surface-container-highest font-bold tabular-nums">01</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2 font-semibold">Share your link</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Send your link to other digital agencies managing paid media campaigns across programmatic and ad ecosystems.
+        </p>
+</div>
+<!-- Step 2 -->
+<div class="group relative rounded-2xl bg-surface-container-low/70 backdrop-blur-xl p-6 shadow-md hover:bg-surface-container-high/40 transition-all duration-200">
+<div class="flex items-start justify-between mb-5">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">shield</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-surface-container-highest font-bold tabular-nums">02</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2 font-semibold">Agency verifies</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          The agency signs up and completes KYB onboarding verification, unlocking their ad cards workspace.
+        </p>
+</div>
+<!-- Step 3 -->
+<div class="group relative rounded-2xl bg-surface-container-low/70 backdrop-blur-xl p-6 shadow-md hover:bg-surface-container-high/40 transition-all duration-200">
+<div class="flex items-start justify-between mb-5">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[24px]">celebration</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-surface-container-highest font-bold tabular-nums">03</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2 font-semibold">Earn $500 ad credits</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          You both get $500 in ad credits after their clients spend $10,000 on ad cards. Seamlessly credited to balance.
+        </p>
+</div>
+</div>
+</section>
+<!-- Performance Metric Strip (4 Glass Stat Cards) -->
+<section class="w-full mb-10">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1: Invited -->
+<div class="rounded-2xl bg-surface-container-low/75 backdrop-blur-xl p-6 shadow-md flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Invited</span>
+<div class="w-10 h-10 rounded-xl bg-surface-container-high/70 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">outgoing_mail</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-xl text-headline-xl text-on-surface font-bold tabular-nums">6</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sent invites</span>
+</div>
+</div>
+<!-- Card 2: Signed up -->
+<div class="rounded-2xl bg-surface-container-low/75 backdrop-blur-xl p-6 shadow-md flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Signed up</span>
+<div class="w-10 h-10 rounded-xl bg-surface-container-high/70 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-xl text-headline-xl text-on-surface font-bold tabular-nums">3</span>
+<span class="font-label-sm text-label-sm text-secondary">50% conversion</span>
+</div>
+</div>
+<!-- Card 3: Rewarded -->
+<div class="rounded-2xl bg-surface-container-low/75 backdrop-blur-xl p-6 shadow-md flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Rewarded</span>
+<div class="w-10 h-10 rounded-xl bg-surface-container-high/70 flex items-center justify-center text-primary-fixed">
+<span class="material-symbols-outlined text-[20px]">workspace_premium</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-xl text-headline-xl text-on-surface font-bold tabular-nums">1</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Qualified spent</span>
+</div>
+</div>
+<!-- Card 4: Credits earned -->
+<div class="rounded-2xl bg-surface-container-low/75 backdrop-blur-xl p-6 shadow-md flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-tertiary-container/10 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between mb-4 relative z-10">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Credits earned</span>
+<div class="w-10 h-10 rounded-xl bg-tertiary-container/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between relative z-10">
+<span class="font-headline-xl text-headline-xl text-tertiary font-bold tabular-nums">$500</span>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold">Available for ads</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Referrals Table Section -->
+<section class="w-full mb-10 rounded-2xl bg-surface-container-low/75 backdrop-blur-xl shadow-xl overflow-hidden">
+<div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-surface-container/40">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Referred Agencies</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Real-time tracking of agency milestones and credit status</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant bg-surface-container-lowest/60 px-3 py-1.5 rounded-lg tabular-nums">
+          Showing 6 agencies
+        </span>
+</div>
+</div>
+<!-- Responsive Table Container -->
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest/40">
+<th class="py-4 px-6 font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Agency Name</th>
+<th class="py-4 px-6 font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Invited On</th>
+<th class="py-4 px-6 font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Status</th>
+<th class="py-4 px-6 font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold min-w-[220px]">Progress to $10k Spend</th>
+<th class="py-4 px-6 font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold text-right">Reward Status</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md divide-y-0">
+<!-- Row 1: Kinetic Brand Partners -->
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-container/20 text-primary flex items-center justify-center font-bold text-[13px]">
+                  KB
+                </div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">Kinetic Brand Partners</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Performance Marketing</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-on-surface-variant font-body-sm text-body-sm whitespace-nowrap">
+              Oct 14
+            </td>
+<td class="py-4 px-6 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-tertiary-container/20 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+                Spending
+              </span>
+</td>
+<td class="py-4 px-6">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-tertiary font-bold tabular-nums">$10,000</span>
+<span class="text-on-surface-variant tabular-nums">/ $10,000</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-tertiary rounded-full w-full"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-right whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-sm text-label-sm font-bold bg-tertiary-container/30 text-tertiary shadow-sm">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Earned $500
+              </span>
+</td>
+</tr>
+<!-- Row 2: Horizon Scale Media -->
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-secondary-container/20 text-secondary flex items-center justify-center font-bold text-[13px]">
+                  HS
+                </div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">Horizon Scale Media</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Omnichannel Growth</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-on-surface-variant font-body-sm text-body-sm whitespace-nowrap">
+              Nov 02
+            </td>
+<td class="py-4 px-6 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-primary-container/20 text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                Spending
+              </span>
+</td>
+<td class="py-4 px-6">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold tabular-nums">$6,450</span>
+<span class="text-on-surface-variant tabular-nums">/ $10,000</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 64.5%;"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-right whitespace-nowrap">
+<span class="font-label-md text-label-md text-primary-fixed">In progress ($3,550 left)</span>
+</td>
+</tr>
+<!-- Row 3: Beacon Digital Labs -->
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface-variant flex items-center justify-center font-bold text-[13px]">
+                  BD
+                </div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">Beacon Digital Labs</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">B2B Lead Generation</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-on-surface-variant font-body-sm text-body-sm whitespace-nowrap">
+              Nov 15
+            </td>
+<td class="py-4 px-6 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-surface-container-high text-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                Verifying
+              </span>
+</td>
+<td class="py-4 px-6">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant tabular-nums">$0</span>
+<span class="text-on-surface-variant tabular-nums">/ $10,000</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-surface-container-high rounded-full w-0"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-right whitespace-nowrap">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Pending verification</span>
+</td>
+</tr>
+<!-- Row 4: VibeGrowth Collective -->
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-container/20 text-primary flex items-center justify-center font-bold text-[13px]">
+                  VG
+                </div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">VibeGrowth Collective</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Social Ad Lab</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-on-surface-variant font-body-sm text-body-sm whitespace-nowrap">
+              Nov 20
+            </td>
+<td class="py-4 px-6 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-primary-container/15 text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Signed up
+              </span>
+</td>
+<td class="py-4 px-6">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant tabular-nums">$0</span>
+<span class="text-on-surface-variant tabular-nums">/ $10,000</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-surface-container-high rounded-full w-0"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-right whitespace-nowrap">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Pending setup</span>
+</td>
+</tr>
+<!-- Row 5: Lumina Ad Studio -->
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface-variant flex items-center justify-center font-bold text-[13px]">
+                  LA
+                </div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">Lumina Ad Studio</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Creative Strategy</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-on-surface-variant font-body-sm text-body-sm whitespace-nowrap">
+              Nov 24
+            </td>
+<td class="py-4 px-6 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-surface-container text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                Invited
+              </span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant font-body-sm text-body-sm">
+              —
+            </td>
+<td class="py-4 px-6 text-right whitespace-nowrap">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Invitation sent</span>
+</td>
+</tr>
+<!-- Row 6: Nexus Commerce Agency -->
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface-variant flex items-center justify-center font-bold text-[13px]">
+                  NC
+                </div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">Nexus Commerce Agency</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Direct-to-Consumer</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-on-surface-variant font-body-sm text-body-sm whitespace-nowrap">
+              Nov 26
+            </td>
+<td class="py-4 px-6 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-surface-container text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                Invited
+              </span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant font-body-sm text-body-sm">
+              —
+            </td>
+<td class="py-4 px-6 text-right whitespace-nowrap">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Invitation sent</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Fine Print Footer Card -->
+<footer class="w-full">
+<div class="rounded-xl bg-surface-container-low/50 backdrop-blur-md p-4 sm:p-5 flex items-start gap-3.5 shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] mt-0.5 shrink-0">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+<strong class="text-on-surface font-semibold">Rewards policy note:</strong> 
+        Referral rewards are paid out as ad credits. Credits expire after 12 months from issue date. Fraud checks and client spend verification are performed before reward credit distribution.
+      </p>
+</div>
+</footer>
+</div></main></div></body></html>

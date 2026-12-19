@@ -1,0 +1,357 @@
+/* Wallet sections — follows docs/design/stitch/c2-wallet-balance. */
+
+/* ---------- Balance hero ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  overflow: hidden;
+}
+
+@media (width >= 768px) {
+  .hero {
+    padding: 28px;
+  }
+}
+
+.heroGlow {
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 320px;
+  height: 320px;
+  pointer-events: none;
+  background: color-mix(in oklab, var(--brand) 15%, transparent);
+  border-radius: 50%;
+  filter: blur(90px);
+}
+
+.heroTop {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.heroLabelRow {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  background: var(--success);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--success);
+}
+
+.heroLabel {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.chip {
+  padding: 2px var(--space-2);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text-muted);
+  background: color-mix(in oklab, var(--text) 6%, transparent);
+  border-radius: var(--radius-full);
+}
+
+.heroValueRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+.heroValue {
+  font-size: var(--fs-40);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.heroChange {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--success);
+}
+
+.heroChange[data-down] {
+  color: color-mix(in oklab, var(--danger) 70%, #fff);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.heroStats {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+
+/* ---------- Account details ---------- */
+.verified {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: var(--space-1) 10px;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--success);
+  background: color-mix(in oklab, var(--text) 4%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.panelIntro {
+  margin: calc(-1 * var(--space-2)) 0 var(--space-5);
+  font-size: var(--fs-14);
+  color: var(--text-muted);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 14px;
+  background: color-mix(in oklab, var(--text) 2.5%, transparent);
+  border: 1px solid color-mix(in oklab, var(--text) 5%, transparent);
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition);
+}
+
+.field:hover {
+  background: color-mix(in oklab, var(--text) 5%, transparent);
+}
+
+.fieldText {
+  min-width: 0;
+}
+
+.fieldLabel {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.fieldValue {
+  display: flex;
+  min-width: 0;
+  margin-top: 2px;
+  font-size: var(--fs-16);
+  font-weight: 600;
+}
+
+.digits {
+  letter-spacing: 0.06em;
+}
+
+.fieldActions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+  align-items: center;
+}
+
+.fieldIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--brand-ink);
+  background: color-mix(in oklab, var(--brand) 10%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--text-muted);
+  background: color-mix(in oklab, var(--text) 4%, transparent);
+  border-radius: var(--radius-sm);
+  transition:
+    color var(--transition),
+    background-color var(--transition);
+}
+
+.iconButton:hover {
+  color: var(--text);
+  background: color-mix(in oklab, var(--text) 10%, transparent);
+}
+
+.notice {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-4);
+  margin-top: var(--space-5);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  background: color-mix(in oklab, var(--text) 2.5%, transparent);
+  border: 1px solid color-mix(in oklab, var(--text) 5%, transparent);
+  border-radius: var(--radius-md);
+}
+
+.notice strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.noticeIcon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--brand-ink);
+}
+
+/* ---------- Balance trend ---------- */
+.chartFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin-bottom: var(--space-2);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.chartFacts li {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.chartFacts strong {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.factDot {
+  width: 10px;
+  height: 10px;
+  background: var(--chart-1);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--chart-1) 25%, transparent);
+}
+
+.factDash {
+  width: 14px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--text-muted) 0 4px, transparent 4px 7px);
+}
+
+/* ---------- Activity ledger ---------- */
+.ledger {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: var(--space-4);
+}
+
+.ledgerRow {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-width: 0;
+  padding: var(--space-3);
+  background: color-mix(in oklab, var(--text) 3%, transparent);
+  border: 1px solid color-mix(in oklab, var(--text) 5%, transparent);
+  border-radius: var(--radius-md);
+}
+
+.ledgerIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.success {
+  color: var(--success);
+  background: color-mix(in oklab, var(--success) 15%, transparent);
+}
+
+.danger {
+  color: color-mix(in oklab, var(--danger) 70%, #fff);
+  background: color-mix(in oklab, var(--danger) 15%, transparent);
+}
+
+.info {
+  color: var(--info);
+  background: color-mix(in oklab, var(--info) 15%, transparent);
+}
+
+.ledgerText {
+  flex: 1;
+  min-width: 0;
+}
+
+.ledgerTitle {
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.ledgerMeta {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.ledgerAmount {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: flex-end;
+  font-size: var(--fs-14);
+  font-weight: 700;
+}
+
+.credit {
+  color: var(--success);
+}
+
+.ledgerEmpty {
+  padding: var(--space-8) 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.fullButton {
+  width: 100%;
+  margin-top: var(--space-4);
+}

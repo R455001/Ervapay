@@ -1,0 +1,140 @@
+/* Reports — docs/design/stitch/f9-reports (fixes in its README). */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  container: reports / inline-size;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
+  padding: var(--space-4);
+}
+
+.toggle {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  margin-left: auto;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* 2 → 4 + 3 → all 7 in one row; never a single orphan tile */
+@container reports (width >= 640px) {
+  .kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container reports (width >= 1080px) {
+  .kpis {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .kpiValue {
+    font-size: var(--fs-18);
+  }
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: var(--space-4);
+}
+
+.kpiLabel {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.kpiValue {
+  font-size: var(--fs-24);
+  font-weight: 700;
+}
+
+.change {
+  font-size: var(--fs-12);
+  font-weight: 600;
+}
+
+.change[data-good] {
+  color: var(--success);
+}
+
+.change[data-bad] {
+  color: color-mix(in oklab, var(--danger) 70%, #fff);
+}
+
+.charts {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@container reports (width >= 980px) {
+  .charts {
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  }
+}
+
+.name {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.tile {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  font-size: 10px;
+  font-weight: 800;
+  background: color-mix(in oklab, var(--text) 8%, transparent);
+  border-radius: 6px;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+.totals dt {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.totals dd {
+  font-size: var(--fs-18);
+  font-weight: 700;
+}

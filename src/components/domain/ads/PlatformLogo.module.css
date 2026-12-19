@@ -1,0 +1,12 @@
+.tile {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 28%;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--text) 10%, transparent);
+}
+
+.tile[data-round] {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--surface) 80%, #000);
+}

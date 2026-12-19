@@ -1,0 +1,610 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q7 — Business · Finance (Ivy Chen)</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "bm-bg": "#060B26",
+            "bm-glass": "rgba(11, 20, 55, 0.64)",
+            "bm-blue": "#0075FF",
+            "bm-muted": "#A0AEC0",
+            "bm-green": "#01B574",
+            "bm-red": "#E31A1A",
+            "bm-amber": "#FFB547",
+            "bm-cyan": "#0EA5C9"
+          },
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-feature-settings: 'tnum' on, 'lnum' on; }
+      body { overscroll-behavior: none; }
+    }
+    ::-webkit-scrollbar { display: none; }
+    .glass-card {
+      background-color: rgba(11, 20, 55, 0.64);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+    }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      overflow: hidden; white-space: nowrap; vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-bm-bg text-white min-h-[1024px] relative selection:bg-[#0064DB] selection:text-white antialiased overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-[10%] left-[10%] w-[550px] h-[550px] rounded-full bg-bm-blue/20 blur-[130px]"></div>
+    <div class="absolute top-[25%] right-[10%] w-[650px] h-[650px] rounded-full bg-bm-blue/15 blur-[150px]"></div>
+    <div class="absolute -bottom-[10%] left-[20%] w-[600px] h-[600px] rounded-full bg-bm-blue/20 blur-[140px]"></div>
+  </div>
+  <div class="relative z-10 w-full min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside id="mobile-drawer" class="fixed left-5 top-5 bottom-5 w-[260px] z-50 flex flex-col glass-card overflow-hidden">
+      <div class="px-5 pt-6 pb-4 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#0064DB] flex items-center justify-center shrink-0 shadow-[0_4px_14px_rgba(0,117,255,0.45)]">
+          <span class="font-bold text-[18px] text-white tracking-tight">BM</span>
+        </div>
+        <span class="font-bold text-[18px] text-white tracking-tight">BizzMoney</span>
+      </div>
+      <div class="flex-1 overflow-y-auto px-4 py-2">
+        <nav class="flex flex-col gap-1">
+          <a aria-current="page" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#0064DB] text-white font-semibold text-sm shadow-[0_4px_14px_rgba(0,117,255,0.45)]" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>Home</span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-bm-muted hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-colors" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span>Wallet</span></div><span class="material-symbols-outlined text-[18px]">chevron_right</span></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-bm-muted hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-colors" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">credit_card</span><span>Cards</span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-bm-muted hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-colors" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>Transactions</span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-bm-muted hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-colors" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">featured_seasonal_and_gifts</span><span>Rewards</span></div><span class="material-symbols-outlined text-[18px]">chevron_right</span></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-bm-muted hover:text-white hover:bg-white/[0.04] text-sm font-medium transition-colors" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">description</span><span>Invoices</span></div></a>
+        </nav>
+      </div>
+      <div class="p-3.5 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between p-2 rounded-xl bg-white/[0.03] border border-white/[0.05]">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-full bg-[#0064DB] flex items-center justify-center shrink-0 font-bold text-xs text-white">IC</div>
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm font-semibold text-white truncate">Ivy Chen</span>
+                <span class="px-1.5 py-0.5 rounded bg-bm-blue/25 text-[#4DA3FF] text-[9px] font-bold uppercase tracking-wider">Finance</span>
+              </div>
+              <span class="text-xs text-bm-muted truncate">Brightline Goods Co.</span>
+            </div>
+          </div>
+          <a class="text-bm-muted hover:text-white p-1 rounded-lg hover:bg-white/[0.06] shrink-0" href="#" title="Logout"><span class="material-symbols-outlined text-[18px]">logout</span></a>
+        </div>
+        
+      </div>
+    </aside>
+    <div class="pl-72 pr-5 py-5 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="h-[72px] glass-card px-6 flex items-center justify-between sticky top-5 z-40 mb-6">
+        <div class="flex items-center gap-2 text-sm">
+          <span class="text-bm-muted font-medium">Brightline Goods Co.</span>
+          <span class="text-bm-muted/50">/</span>
+          <span class="text-white font-semibold">Home</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3.5 text-bm-muted text-[18px] pointer-events-none">search</span>
+            <input class="w-64 bg-black/25 text-white placeholder:text-bm-muted text-sm pl-10 pr-12 py-2 rounded-xl border border-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-bm-blue" placeholder="Search..." type="text">
+            <span class="absolute right-3 px-1.5 py-0.5 rounded bg-white/[0.08] text-bm-muted text-[10px] font-semibold border border-white/[0.08] pointer-events-none">⌘K</span>
+          </div>
+          <button aria-label="Notifications" class="relative p-2 rounded-lg text-bm-muted hover:text-white hover:bg-white/[0.06]" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#0064DB] ring-2 ring-bm-bg"></span></button>
+          <div class="w-8 h-8 rounded-full bg-[#0064DB] flex items-center justify-center shrink-0 font-bold text-xs text-white">IC</div>
+        </div>
+      </header>
+      <main class="flex-1 flex flex-col gap-6 pb-8">
+        <!-- A. Page Header -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <h1 class="text-2xl font-bold text-white tracking-tight">Good afternoon, Ivy</h1>
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="openRewardsDrawer()" class="h-10 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-white text-sm font-semibold flex items-center gap-2 transition-colors" type="button">
+              <span class="w-4 h-4 rounded-full bg-bm-amber/20 border border-bm-amber/60 flex items-center justify-center text-bm-amber text-[11px] font-bold">$</span>
+              <span>Cashback accrued <span class="tabular-nums">$1,284</span></span>
+            </button>
+            
+          </div>
+        </section>
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- B. Overview Card -->
+          <div class="lg:col-span-8 glass-card p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="inline-flex p-1 rounded-xl bg-black/30 border border-white/10">
+                <button id="tab-balance" onclick="switchOverviewTab(&#39;balance&#39;)" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors bg-[#0064DB] text-white" type="button">Balance</button>
+                <button id="tab-spend" onclick="switchOverviewTab(&#39;spend&#39;)" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors text-bm-muted hover:text-white" type="button">Card spend</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-1">
+                <button onclick="selectRange(this)" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors text-bm-muted hover:text-white hover:bg-white/[0.05] border border-transparent" type="button">1 Week</button><button onclick="selectRange(this)" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors bg-bm-blue/25 text-[#4DA3FF] border border-bm-blue/40" type="button">1 Month</button><button onclick="selectRange(this)" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors text-bm-muted hover:text-white hover:bg-white/[0.05] border border-transparent" type="button">3 Months</button><button onclick="selectRange(this)" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors text-bm-muted hover:text-white hover:bg-white/[0.05] border border-transparent" type="button">1 Year</button><button onclick="selectRange(this)" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors text-bm-muted hover:text-white hover:bg-white/[0.05] border border-transparent" type="button">This Week</button><button onclick="selectRange(this)" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors text-bm-muted hover:text-white hover:bg-white/[0.05] border border-transparent" type="button">This Month</button><button onclick="selectRange(this)" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors text-bm-muted hover:text-white hover:bg-white/[0.05] border border-transparent" type="button">This Quarter</button><button onclick="selectRange(this)" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors text-bm-muted hover:text-white hover:bg-white/[0.05] border border-transparent" type="button">This Year</button>
+              </div>
+            </div>
+
+            <div class="flex items-baseline justify-between gap-4">
+              <div>
+                <div class="flex items-baseline">
+                  <span id="headline-dollars" class="text-3xl sm:text-4xl font-bold text-white tabular-nums">$248,910</span>
+                  <span id="headline-cents" class="text-lg sm:text-xl font-semibold text-bm-muted tabular-nums">.42</span>
+                </div>
+                <span id="headline-date" class="text-xs text-bm-muted">As of Dec 18 · Hover chart to inspect daily figure</span>
+              </div>
+            </div>
+
+            <!-- Daily Area Chart (Blue #0075FF) -->
+            <div class="relative w-full h-44" onmouseleave="resetHeadline()">
+              <svg class="w-full h-full overflow-visible" viewBox="0 0 640 160" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="overviewGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0075FF" stop-opacity="0.38"></stop>
+                    <stop offset="100%" stop-color="#0075FF" stop-opacity="0.0"></stop>
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="35" x2="640" y2="35" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4"></line>
+                <line x1="0" y1="80" x2="640" y2="80" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4"></line>
+                <line x1="0" y1="125" x2="640" y2="125" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4"></line>
+                <path d="M 0 112 C 60 105, 110 88, 160 92 C 220 96, 260 64, 320 68 C 380 72, 430 42, 490 48 C 545 53, 595 28, 640 22 L 640 160 L 0 160 Z" fill="url(#overviewGrad)"></path>
+                <path d="M 0 112 C 60 105, 110 88, 160 92 C 220 96, 260 64, 320 68 C 380 72, 430 42, 490 48 C 545 53, 595 28, 640 22" fill="none" stroke="#0075FF" stroke-width="2.5" stroke-linecap="round"></path>
+                <circle cx="640" cy="22" r="4.5" fill="#0075FF" stroke="#FFFFFF" stroke-width="1.5"></circle>
+              </svg>
+              <!-- Invisible hover columns for daily inspection -->
+              <div class="absolute inset-0 grid grid-cols-7">
+                <div onmouseenter="setHeadline(&#39;$231,400&#39;,&#39;.10&#39;,&#39;Dec 12&#39;)" class="h-full cursor-crosshair hover:bg-white/[0.02] border-r border-transparent hover:border-white/10"></div>
+                <div onmouseenter="setHeadline(&#39;$236,820&#39;,&#39;.55&#39;,&#39;Dec 13&#39;)" class="h-full cursor-crosshair hover:bg-white/[0.02] border-r border-transparent hover:border-white/10"></div>
+                <div onmouseenter="setHeadline(&#39;$234,190&#39;,&#39;.00&#39;,&#39;Dec 14&#39;)" class="h-full cursor-crosshair hover:bg-white/[0.02] border-r border-transparent hover:border-white/10"></div>
+                <div onmouseenter="setHeadline(&#39;$241,650&#39;,&#39;.80&#39;,&#39;Dec 15&#39;)" class="h-full cursor-crosshair hover:bg-white/[0.02] border-r border-transparent hover:border-white/10"></div>
+                <div onmouseenter="setHeadline(&#39;$240,120&#39;,&#39;.15&#39;,&#39;Dec 16&#39;)" class="h-full cursor-crosshair hover:bg-white/[0.02] border-r border-transparent hover:border-white/10"></div>
+                <div onmouseenter="setHeadline(&#39;$245,380&#39;,&#39;.90&#39;,&#39;Dec 17&#39;)" class="h-full cursor-crosshair hover:bg-white/[0.02] border-r border-transparent hover:border-white/10"></div>
+                <div onmouseenter="setHeadline(&#39;$248,910&#39;,&#39;.42&#39;,&#39;Dec 18&#39;)" class="h-full cursor-crosshair hover:bg-white/[0.02]"></div>
+              </div>
+            </div>
+
+            <div id="metrics-balance" class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-white/10 ">
+              <div class="flex flex-col gap-0.5">
+                <span class="text-xs text-bm-muted">In your wallet</span>
+                <span class="text-base font-bold text-white tabular-nums">$248,910.42</span>
+                <span class="text-[11px] text-bm-muted/80">Everything you have on deposit</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="text-xs text-bm-muted">Set aside for cards</span>
+                <span class="text-base font-bold text-white tabular-nums">$94,200.00</span>
+                <span class="text-[11px] text-bm-muted/80">Loaded onto cards and not spent yet</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="text-xs text-bm-muted">Free to allocate</span>
+                <span class="text-base font-bold text-white tabular-nums">$154,710.42</span>
+                <span class="text-[11px] text-bm-muted/80">What you can load onto cards or pay out today</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="text-xs text-bm-muted">Awaiting funds</span>
+                <span class="text-base font-bold text-white tabular-nums">$15,000.00</span>
+                <a href="#" class="text-[11px] text-[#4DA3FF] hover:underline">1 crypto deposit on its way</a>
+              </div>
+            </div>
+            <div id="metrics-spend" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-white/10 hidden">
+              <div class="flex flex-col gap-0.5">
+                <span class="text-xs text-bm-muted">Spent on cards</span>
+                <span class="text-base font-bold text-white tabular-nums">$142,680.80</span>
+                <span class="text-[11px] text-bm-muted/80">Settled card spend in the last 3 months</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="text-xs text-bm-muted">Last 7 days</span>
+                <span class="text-base font-bold text-white tabular-nums">$31,450.20</span>
+                <span class="text-[11px] text-bm-muted/80">Settled card spend, today included</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="text-xs text-bm-muted">Earned back</span>
+                <span class="text-base font-bold text-bm-green tabular-nums">$1,284.00</span>
+                <span class="text-[11px] text-bm-muted/80">Cashback on this spend</span>
+              </div>
+            </div>
+          </div>
+          <!-- C. Transactions Feed -->
+          <div class="lg:col-span-4 glass-card p-6 flex flex-col justify-between max-h-[430px]">
+            <div class="flex items-center justify-between mb-3 shrink-0">
+              <h2 class="text-base font-bold text-white">Transactions</h2>
+              <a href="#" class="text-xs font-semibold text-[#4DA3FF] hover:underline">View ledger</a>
+            </div>
+            <div class="flex-1 overflow-y-auto pr-1">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-bm-muted pt-2 pb-1">Today, Dec 18</div><div class="flex items-center justify-between gap-3 py-2.5 border-b border-white/[0.06] last:border-0 ">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-8 h-8 rounded-lg bg-white/[0.08] border border-white/10 flex items-center justify-center text-xs font-bold text-white shrink-0">M</div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="text-sm font-semibold text-white truncate">Meta Ads</span>
+                    <span class="text-xs text-bm-muted truncate">Northwind •• 4412</span>
+                  </div>
+                </div>
+                <span class="text-sm font-semibold tabular-nums shrink-0 text-white">-$3,420.00</span>
+              </div><div class="flex items-center justify-between gap-3 py-2.5 border-b border-white/[0.06] last:border-0 ">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-8 h-8 rounded-lg bg-white/[0.08] border border-white/10 flex items-center justify-center text-xs font-bold text-white shrink-0">NB</div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="text-sm font-semibold text-white truncate">Funds Added — Northwind Bank</span>
+                    <span class="text-xs text-bm-muted truncate">ACH Deposit</span>
+                  </div>
+                </div>
+                <span class="text-sm font-semibold tabular-nums shrink-0 text-bm-green">+$25,000.00</span>
+              </div><div class="flex items-center justify-between gap-3 py-2.5 border-b border-white/[0.06] last:border-0">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-8 h-8 rounded-lg bg-white/[0.08] border border-white/10 flex items-center justify-center text-xs font-bold text-white shrink-0">G</div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="text-sm font-semibold text-white truncate">Google Ads<span class="ml-1.5 px-1.5 py-0.5 rounded bg-white/10 text-bm-muted text-[10px] font-semibold">Pending</span></span>
+                    <span class="text-xs text-bm-muted truncate">Search •• 8801 · Pending</span>
+                  </div>
+                </div>
+                <span class="text-sm font-semibold tabular-nums shrink-0 text-bm-muted">-$1,180.00</span>
+              </div><div class="text-[11px] font-semibold uppercase tracking-wider text-bm-muted pt-2 pb-1">Yesterday</div><div class="flex items-center justify-between gap-3 py-2.5 border-b border-white/[0.06] last:border-0 ">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-8 h-8 rounded-lg bg-white/[0.08] border border-white/10 flex items-center justify-center text-xs font-bold text-white shrink-0">CB</div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="text-sm font-semibold text-white truncate">Cashback Redeemed</span>
+                    <span class="text-xs text-bm-muted truncate">Rewards Wallet</span>
+                  </div>
+                </div>
+                <span class="text-sm font-semibold tabular-nums shrink-0 text-bm-green">+$640.00</span>
+              </div><div class="flex items-center justify-between gap-3 py-2.5 border-b border-white/[0.06] last:border-0 ">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-8 h-8 rounded-lg bg-white/[0.08] border border-white/10 flex items-center justify-center text-xs font-bold text-white shrink-0">T</div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="text-sm font-semibold text-white truncate">TikTok Ads</span>
+                    <span class="text-xs text-bm-muted truncate">Growth •• 3190</span>
+                  </div>
+                </div>
+                <span class="text-sm font-semibold tabular-nums shrink-0 text-white">-$2,140.00</span>
+              </div><div class="text-[11px] font-semibold uppercase tracking-wider text-bm-muted pt-2 pb-1">Dec 15</div><div class="flex items-center justify-between gap-3 py-2.5 border-b border-white/[0.06] last:border-0 ">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-8 h-8 rounded-lg bg-white/[0.08] border border-white/10 flex items-center justify-center text-xs font-bold text-white shrink-0">L</div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="text-sm font-semibold text-white truncate">LinkedIn Ads</span>
+                    <span class="text-xs text-bm-muted truncate">B2B •• 5520</span>
+                  </div>
+                </div>
+                <span class="text-sm font-semibold tabular-nums shrink-0 text-white">-$980.00</span>
+              </div><div class="flex items-center justify-between gap-3 py-2.5 border-b border-white/[0.06] last:border-0 ">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-8 h-8 rounded-lg bg-white/[0.08] border border-white/10 flex items-center justify-center text-xs font-bold text-white shrink-0">S</div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="text-sm font-semibold text-white truncate">Snapchat Ads</span>
+                    <span class="text-xs text-bm-muted truncate">Retargeting •• 7741</span>
+                  </div>
+                </div>
+                <span class="text-sm font-semibold tabular-nums shrink-0 text-white">-$540.00</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- D. Cards (Full width) -->
+        <section class="glass-card p-6 flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <h2 class="text-base font-bold text-white">Cards</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/[0.08] text-bm-muted text-xs font-semibold tabular-nums">18 active of 24</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-bm-muted text-[16px] pointer-events-none">search</span>
+                <input oninput="filterCards(this.value)" class="w-56 sm:w-64 bg-black/25 text-white placeholder:text-bm-muted text-xs pl-9 pr-3 py-2 rounded-xl border border-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-bm-blue" placeholder="Search card, holder, platform..." type="text">
+              </div>
+              <a href="#" class="text-xs font-semibold text-[#4DA3FF] hover:underline">View all cards</a>
+              
+            </div>
+          </div>
+          <div id="cards-list" class="flex flex-col gap-2.5">
+            <div onclick="openCardDrawer(&#39;Meta Prospecting&#39;, &#39;4412&#39;, &#39;Omar Diaz&#39;, &#39;Meta, Instagram&#39;, &#39;$18,400&#39;, &#39;$20,000&#39;, &#39;Active&#39;)" data-card="meta prospecting 4412 omar diaz meta, instagram " class="card-row p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] cursor-pointer transition-colors grid grid-cols-1 md:grid-cols-12 items-center gap-4">
+              <div class="md:col-span-4 flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-8 rounded-lg bg-gradient-to-br from-[#0052B4] to-[#0064DB] border border-white/20 flex items-end justify-between p-1.5 shrink-0">
+                  <span class="w-2 h-1.5 rounded-sm bg-bm-amber/80"></span>
+                  <span class="text-[9px] font-bold text-white/90 tabular-nums">4412</span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="text-sm font-bold text-white truncate">Meta Prospecting <span class="text-bm-muted font-medium tabular-nums">•••• 4412</span></span>
+                  <div class="flex flex-wrap items-center gap-x-2 text-xs text-bm-muted">
+                    <span>Omar Diaz</span>
+                    
+                  </div>
+                </div>
+              </div>
+              <div class="md:col-span-3 flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs text-bm-muted">Meta, Instagram</span>
+              </div>
+              <div class="md:col-span-3 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between text-xs tabular-nums">
+                  <span class="text-white font-semibold">$18,400 <span class="text-bm-muted font-normal">/ $20,000</span></span>
+                  <span class="text-bm-muted">92%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full bg-bm-red rounded-full" style="width:92%"></div>
+                </div>
+              </div>
+              <div class="md:col-span-2 flex items-center justify-end gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-bm-green/15 text-[#2EE59D]">Active</span>
+                <span class="material-symbols-outlined text-bm-muted text-[18px]">chevron_right</span>
+              </div>
+            </div><div onclick="openCardDrawer(&#39;Google Search Core&#39;, &#39;8801&#39;, &#39;Clara Jensen&#39;, &#39;Google&#39;, &#39;$13,200&#39;, &#39;$15,000&#39;, &#39;Active&#39;)" data-card="google search core 8801 clara jensen google " class="card-row p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] cursor-pointer transition-colors grid grid-cols-1 md:grid-cols-12 items-center gap-4">
+              <div class="md:col-span-4 flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-8 rounded-lg bg-gradient-to-br from-[#0052B4] to-[#0064DB] border border-white/20 flex items-end justify-between p-1.5 shrink-0">
+                  <span class="w-2 h-1.5 rounded-sm bg-bm-amber/80"></span>
+                  <span class="text-[9px] font-bold text-white/90 tabular-nums">8801</span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="text-sm font-bold text-white truncate">Google Search Core <span class="text-bm-muted font-medium tabular-nums">•••• 8801</span></span>
+                  <div class="flex flex-wrap items-center gap-x-2 text-xs text-bm-muted">
+                    <span>Clara Jensen</span>
+                    
+                  </div>
+                </div>
+              </div>
+              <div class="md:col-span-3 flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs text-bm-muted">Google</span>
+              </div>
+              <div class="md:col-span-3 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between text-xs tabular-nums">
+                  <span class="text-white font-semibold">$13,200 <span class="text-bm-muted font-normal">/ $15,000</span></span>
+                  <span class="text-bm-muted">88%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full bg-bm-amber rounded-full" style="width:88%"></div>
+                </div>
+              </div>
+              <div class="md:col-span-2 flex items-center justify-end gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-bm-green/15 text-[#2EE59D]">Active</span>
+                <span class="material-symbols-outlined text-bm-muted text-[18px]">chevron_right</span>
+              </div>
+            </div><div onclick="openCardDrawer(&#39;TikTok Creators&#39;, &#39;3190&#39;, &#39;Raj Mehta&#39;, &#39;TikTok&#39;, &#39;$8,500&#39;, &#39;$10,000&#39;, &#39;Active&#39;)" data-card="tiktok creators 3190 raj mehta tiktok " class="card-row p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] cursor-pointer transition-colors grid grid-cols-1 md:grid-cols-12 items-center gap-4">
+              <div class="md:col-span-4 flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-8 rounded-lg bg-gradient-to-br from-[#0052B4] to-[#0064DB] border border-white/20 flex items-end justify-between p-1.5 shrink-0">
+                  <span class="w-2 h-1.5 rounded-sm bg-bm-amber/80"></span>
+                  <span class="text-[9px] font-bold text-white/90 tabular-nums">3190</span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="text-sm font-bold text-white truncate">TikTok Creators <span class="text-bm-muted font-medium tabular-nums">•••• 3190</span></span>
+                  <div class="flex flex-wrap items-center gap-x-2 text-xs text-bm-muted">
+                    <span>Raj Mehta</span>
+                    
+                  </div>
+                </div>
+              </div>
+              <div class="md:col-span-3 flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs text-bm-muted">TikTok</span>
+              </div>
+              <div class="md:col-span-3 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between text-xs tabular-nums">
+                  <span class="text-white font-semibold">$8,500 <span class="text-bm-muted font-normal">/ $10,000</span></span>
+                  <span class="text-bm-muted">85%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full bg-bm-amber rounded-full" style="width:85%"></div>
+                </div>
+              </div>
+              <div class="md:col-span-2 flex items-center justify-end gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-bm-green/15 text-[#2EE59D]">Active</span>
+                <span class="material-symbols-outlined text-bm-muted text-[18px]">chevron_right</span>
+              </div>
+            </div><div onclick="openCardDrawer(&#39;Q4 Retargeting&#39;, &#39;5520&#39;, &#39;Ben Okafor&#39;, &#39;Meta, LinkedIn&#39;, &#39;$7,900&#39;, &#39;$10,000&#39;, &#39;Active&#39;)" data-card="q4 retargeting 5520 ben okafor meta, linkedin " class="card-row p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] cursor-pointer transition-colors grid grid-cols-1 md:grid-cols-12 items-center gap-4">
+              <div class="md:col-span-4 flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-8 rounded-lg bg-gradient-to-br from-[#0052B4] to-[#0064DB] border border-white/20 flex items-end justify-between p-1.5 shrink-0">
+                  <span class="w-2 h-1.5 rounded-sm bg-bm-amber/80"></span>
+                  <span class="text-[9px] font-bold text-white/90 tabular-nums">5520</span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="text-sm font-bold text-white truncate">Q4 Retargeting <span class="text-bm-muted font-medium tabular-nums">•••• 5520</span></span>
+                  <div class="flex flex-wrap items-center gap-x-2 text-xs text-bm-muted">
+                    <span>Ben Okafor</span>
+                    
+                  </div>
+                </div>
+              </div>
+              <div class="md:col-span-3 flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs text-bm-muted">Meta, LinkedIn</span>
+              </div>
+              <div class="md:col-span-3 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between text-xs tabular-nums">
+                  <span class="text-white font-semibold">$7,900 <span class="text-bm-muted font-normal">/ $10,000</span></span>
+                  <span class="text-bm-muted">79%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full bg-bm-blue rounded-full" style="width:79%"></div>
+                </div>
+              </div>
+              <div class="md:col-span-2 flex items-center justify-end gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-bm-green/15 text-[#2EE59D]">Active</span>
+                <span class="material-symbols-outlined text-bm-muted text-[18px]">chevron_right</span>
+              </div>
+            </div><div onclick="openCardDrawer(&#39;Pinterest Seasonal&#39;, &#39;7741&#39;, &#39;Sarah Chen&#39;, &#39;Pinterest, Snapchat&#39;, &#39;$3,100&#39;, &#39;$5,000&#39;, &#39;Frozen&#39;)" data-card="pinterest seasonal 7741 sarah chen pinterest, snapchat " class="card-row p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] cursor-pointer transition-colors grid grid-cols-1 md:grid-cols-12 items-center gap-4">
+              <div class="md:col-span-4 flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-8 rounded-lg bg-gradient-to-br from-[#0052B4] to-[#0064DB] border border-white/20 flex items-end justify-between p-1.5 shrink-0">
+                  <span class="w-2 h-1.5 rounded-sm bg-bm-amber/80"></span>
+                  <span class="text-[9px] font-bold text-white/90 tabular-nums">7741</span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="text-sm font-bold text-white truncate">Pinterest Seasonal <span class="text-bm-muted font-medium tabular-nums">•••• 7741</span></span>
+                  <div class="flex flex-wrap items-center gap-x-2 text-xs text-bm-muted">
+                    <span>Sarah Chen</span>
+                    
+                  </div>
+                </div>
+              </div>
+              <div class="md:col-span-3 flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs text-bm-muted">Pinterest, Snapchat</span>
+              </div>
+              <div class="md:col-span-3 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between text-xs tabular-nums">
+                  <span class="text-white font-semibold">$3,100 <span class="text-bm-muted font-normal">/ $5,000</span></span>
+                  <span class="text-bm-muted">62%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full bg-bm-blue rounded-full" style="width:62%"></div>
+                </div>
+              </div>
+              <div class="md:col-span-2 flex items-center justify-end gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/10 text-bm-muted">Frozen</span>
+                <span class="material-symbols-outlined text-bm-muted text-[18px]">chevron_right</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- E. Cashback (Full width) -->
+        <section class="glass-card p-6 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="text-base font-bold text-white">Cashback</h2>
+            <div class="flex items-center gap-3">
+              <select aria-label="Select month" class="bg-black/25 text-white text-xs font-semibold px-3 py-2 rounded-xl border border-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-bm-blue">
+                <option>December</option>
+                <option>November</option>
+                <option>October</option>
+                <option>September</option>
+              </select>
+              <button onclick="openRewardsDrawer()" class="h-9 px-3.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/10 text-white text-xs font-semibold transition-colors" type="button">Open rewards</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-8 overflow-x-auto">
+              <table class="w-full text-left">
+                <thead>
+                  <tr class="border-b border-white/10 text-[11px] font-semibold uppercase tracking-wider text-bm-muted">
+                    <th class="pb-2.5">Top platforms</th>
+                    <th class="pb-2.5 text-right">Spend</th>
+                    <th class="pb-2.5 text-right">Cashback earned</th>
+                    <th class="pb-2.5 text-right">Rate</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-white/[0.06] last:border-0">
+              <td class="py-3 text-sm font-semibold text-white">Meta</td>
+              <td class="py-3 text-sm text-white tabular-nums text-right">$64,200</td>
+              <td class="py-3 text-sm font-semibold text-bm-green tabular-nums text-right">+$642.00</td>
+              <td class="py-3 text-sm text-bm-muted tabular-nums text-right">1.0%</td>
+            </tr><tr class="border-b border-white/[0.06] last:border-0">
+              <td class="py-3 text-sm font-semibold text-white">Google</td>
+              <td class="py-3 text-sm text-white tabular-nums text-right">$42,800</td>
+              <td class="py-3 text-sm font-semibold text-bm-green tabular-nums text-right">+$428.00</td>
+              <td class="py-3 text-sm text-bm-muted tabular-nums text-right">1.0%</td>
+            </tr><tr class="border-b border-white/[0.06] last:border-0">
+              <td class="py-3 text-sm font-semibold text-white">TikTok</td>
+              <td class="py-3 text-sm text-white tabular-nums text-right">$21,400</td>
+              <td class="py-3 text-sm font-semibold text-bm-green tabular-nums text-right">+$214.00</td>
+              <td class="py-3 text-sm text-bm-muted tabular-nums text-right">1.0%</td>
+            </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="lg:col-span-4 p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex flex-col gap-3">
+              <div class="flex items-center justify-between"><span class="text-xs text-bm-muted">Spent this month</span><span class="text-sm font-bold text-white tabular-nums">$142,680.80</span></div>
+              <div class="flex items-center justify-between"><span class="text-xs text-bm-muted">Earned back</span><span class="text-sm font-bold text-bm-green tabular-nums">$1,284.00</span></div>
+              <div class="flex items-center justify-between"><span class="text-xs text-bm-muted">Average rate</span><span class="text-sm font-bold text-white tabular-nums">1.0%</span></div>
+              
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <!-- Card Detail Drawer -->
+  <div id="card-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-md h-full glass-card rounded-none rounded-l-2xl p-6 flex flex-col justify-between overflow-y-auto">
+      <div class="flex flex-col gap-5">
+        <div class="flex items-center justify-between">
+          <h3 id="drawer-card-name" class="text-lg font-bold text-white">Card details</h3>
+          <button onclick="document.getElementById(&#39;card-drawer&#39;).classList.add(&#39;hidden&#39;)" class="p-1.5 rounded-lg text-bm-muted hover:text-white hover:bg-white/10" type="button"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <div class="p-5 rounded-2xl bg-gradient-to-br from-[#0052B4] to-[#0064DB] border border-white/20 flex flex-col gap-6">
+          <div class="flex items-center justify-between"><span class="text-xs font-semibold text-white/80 uppercase tracking-wider">Virtual Card</span><span id="drawer-card-status" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-semibold">Active</span></div>
+          <div class="text-xl font-bold text-white tracking-widest tabular-nums" id="drawer-card-num">•••• •••• •••• 4412</div>
+          <div class="flex items-center justify-between text-xs text-white/85"><span id="drawer-card-holder">Holder</span><span id="drawer-card-platforms">Meta</span></div>
+        </div>
+        <div class="flex flex-col gap-2 text-sm">
+          <div class="flex justify-between py-2 border-b border-white/10"><span class="text-bm-muted">Spend / Limit</span><span id="drawer-card-spend" class="font-bold text-white tabular-nums">$18,400 / $20,000</span></div>
+        </div>
+      </div>
+      <div class="flex gap-3 pt-4">
+        <button onclick="document.getElementById(&#39;card-drawer&#39;).classList.add(&#39;hidden&#39;)" class="flex-1 h-10 rounded-xl bg-white/10 hover:bg-white/15 text-white text-sm font-semibold" type="button">Freeze card</button>
+        <button onclick="document.getElementById(&#39;card-drawer&#39;).classList.add(&#39;hidden&#39;)" class="flex-1 h-10 rounded-xl bg-[#0064DB] text-white text-sm font-semibold" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rewards Drawer -->
+  <div id="rewards-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-md h-full glass-card rounded-none rounded-l-2xl p-6 flex flex-col justify-between overflow-y-auto">
+      <div class="flex flex-col gap-5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold text-white">Cashback rewards</h3>
+          <button onclick="document.getElementById(&#39;rewards-drawer&#39;).classList.add(&#39;hidden&#39;)" class="p-1.5 rounded-lg text-bm-muted hover:text-white hover:bg-white/10" type="button"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col gap-2">
+          <span class="text-xs text-bm-muted">Accrued this month</span>
+          <span class="text-2xl font-bold text-bm-green tabular-nums">$1,284.00</span>
+        </div>
+        <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-bm-muted">View-only statement. Contact an Admin to redeem cashback.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const defaultDollars = "$248,910";
+    const defaultCents = ".42";
+    function setHeadline(d, c, dt) {
+      document.getElementById('headline-dollars').textContent = d;
+      document.getElementById('headline-cents').textContent = c;
+      document.getElementById('headline-date').textContent = dt + ' · Daily figure';
+    }
+    function resetHeadline() {
+      document.getElementById('headline-dollars').textContent = defaultDollars;
+      document.getElementById('headline-cents').textContent = defaultCents;
+      document.getElementById('headline-date').textContent = 'As of Dec 18 · Hover chart to inspect daily figure';
+    }
+    function switchOverviewTab(tab) {
+      const bBtn = document.getElementById('tab-balance');
+      const sBtn = document.getElementById('tab-spend');
+      const bMet = document.getElementById('metrics-balance');
+      const sMet = document.getElementById('metrics-spend');
+      if (!bBtn || !sBtn) return;
+      if (tab === 'balance') {
+        bBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors bg-[#0064DB] text-white';
+        sBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors text-bm-muted hover:text-white';
+        bMet.classList.remove('hidden'); sMet.classList.add('hidden');
+        setHeadline('$248,910', '.42', 'As of Dec 18');
+      } else {
+        sBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors bg-[#0064DB] text-white';
+        bBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors text-bm-muted hover:text-white';
+        sMet.classList.remove('hidden'); bMet.classList.add('hidden');
+        setHeadline('$142,680', '.80', 'Last 3 months');
+      }
+    }
+    function selectRange(el) {
+      el.parentElement.querySelectorAll('button').forEach(b => {
+        b.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors text-bm-muted hover:text-white hover:bg-white/[0.05] border border-transparent';
+      });
+      el.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors bg-bm-blue/25 text-[#4DA3FF] border border-bm-blue/40';
+    }
+    function filterCards(q) {
+      const term = q.toLowerCase().trim();
+      document.querySelectorAll('.card-row').forEach(row => {
+        row.style.display = row.dataset.card.includes(term) ? '' : 'none';
+      });
+    }
+    function openCardDrawer(name, last4, holder, platforms, spent, limit, status) {
+      document.getElementById('drawer-card-name').textContent = name;
+      document.getElementById('drawer-card-num').textContent = '•••• •••• •••• ' + last4;
+      document.getElementById('drawer-card-holder').textContent = holder;
+      document.getElementById('drawer-card-platforms').textContent = platforms;
+      document.getElementById('drawer-card-spend').textContent = spent + ' / ' + limit;
+      document.getElementById('drawer-card-status').textContent = status;
+      document.getElementById('card-drawer').classList.remove('hidden');
+    }
+    function openRewardsDrawer() {
+      document.getElementById('rewards-drawer').classList.remove('hidden');
+    }
+    function toggleDrawer() {
+      const d = document.getElementById('mobile-drawer');
+      if (d) d.classList.toggle('-translate-x-full');
+    }
+  </script>
+
+</body></html>
